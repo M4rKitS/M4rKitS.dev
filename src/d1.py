@@ -1229,7 +1229,11 @@ def header(kind):
     if kind == 'home':
         logo, cta = '#portfolio', WEBP + '#contacto'
         links = ('<a class="on" href="#portfolio">%(n_home)s</a><a href="#master">%(n_master)s</a>'
-                 '<a href="#certificados">%(n_certs)s</a><a href="' + WEBP + '">%(n_web)s</a>')
+                 '<a href="#proyectos">%(n_projects)s</a><a href="#certificados">%(n_certs)s</a><a href="' + WEBP + '">%(n_web)s</a>')
+    elif kind == 'proj':
+        logo, cta = HOME, WEBP + '#contacto'
+        links = ('<a href="' + HOME + '">%(n_portfolio)s</a><a class="on" href="' + HOME + '#proyectos">%(n_projects)s</a>'
+                 '<a href="' + WEBP + '">%(n_web)s</a>')
     elif kind == 'legal':
         logo, cta = HOME, WEBP + '#contacto'
         links = '<a href="' + HOME + '">%(n_portfolio)s</a><a href="' + WEBP + '">%(n_web)s</a>'
@@ -1338,7 +1342,7 @@ def values():
         tags=''.join('<li>%s</li>' % T('tag%d' % i) for i in (1, 2, 3)),
         webp=WEBP, home=HOME))
     d.update(DEVICO)
-    d.update(mq=marquee_html(), know=know_html(), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
+    d.update(mq=marquee_html(), know=know_html(), pj=proyectos.card_html(ONLY_LANG), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
     return d
 
 
@@ -1577,6 +1581,9 @@ def build_home():
 <section class="sec" id="conocimientos"><div class="wrap center"><h2 class="h2">%(k_title)s</h2></div>
 <div class="wrap">%(know)s</div></section>
 
+<section class="sec" id="proyectos"><div class="wrap center"><h2 class="h2">%(pj_title)s</h2></div>
+%(pj)s</section>
+
 <section class="sec"><div class="gh"><h2 class="h2">%(g_title)s</h2></div>
 <div class="goal"><div class="ph"><img src="%(f3)s" alt="%(a3)s" width="1024" height="1536" loading="lazy"></div><div class="gc"><h3>%(g_card)s</h3><p>%(g_text)s</p><p>%(g_text2)s</p>""" + SIG + """</div></div></section>
 
@@ -1677,6 +1684,14 @@ def build_notfound():
     main = '<section class="lg"><div class="lg-w">' + (es if ONLY_LANG != 'en' else '') + (en if ONLY_LANG != 'es' else '') + '</div></section>'
     body = '<div class="frame">' + header('legal') + '<main>' + main + '</main>' + footer('legal') + '</div>'
     return page_data(body % values(), 'basic', meta=dict(t='mt_gracias', d='md_gracias', img='https://m4rkits.dev/img/og-portfolio.png?v=2', alt='M4rKitS.dev'))
+
+
+def build_proyecto(key='qva'):
+    lang = ONLY_LANG or 'es'
+    main = proyectos.detail_main(lang, HOME, HOME + '#proyectos')
+    body = '<div class="frame">' + (header('proj') % values()) + '<main>' + main + '</main>' + (footer('proj') % values()) + '</div>'
+    return page_data(body, 'basic', meta=dict(t='mt_qva', d='md_qva', img='https://m4rkits.dev/img/og-que-veo-ahora.jpg',
+                                              alt='¿Qué veo ahora?, recomendador de Netflix con Python'))
 
 
 if __name__ == '__main__':

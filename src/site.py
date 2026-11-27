@@ -22,9 +22,10 @@ URLS = {
     'priv': ('/privacidad/', '/en/privacy/'),
     'cook': ('/cookies/', '/en/cookies/'),
     'gracias': ('/gracias/', '/en/thanks/'),
+    'qva': ('/proyectos/que-veo-ahora/', '/en/projects/que-veo-ahora/'),
 }
 TOKENS = [('web', '1-aire-web-development.html'), ('aviso', '1-aire-aviso-legal.html'), ('priv', '1-aire-privacidad.html'),
-          ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('home', '1-aire.html')]
+          ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('qva', '1-aire-que-veo-ahora.html'), ('home', '1-aire.html')]
 
 # Textos que las propuestas llevan solo en castellano dentro del marcado (se traducen en las paginas en ingles)
 EN_LITERALS = [
@@ -44,7 +45,8 @@ EN_LITERALS = [
     ('&gt; resume esta documentación', '&gt; summarize this documentation'), ('> resume esta documentación', '> summarize this documentation'),
 ]
 OG_ALT = {'home': ('Marcos Rodríguez, desarrollador de software Full Stack', 'Marcos Rodríguez, Full Stack software developer'),
-          'web': ('M4rKitS.dev, desarrollo web para pequeños negocios', 'M4rKitS.dev, web development for small businesses')}
+          'web': ('M4rKitS.dev, desarrollo web para pequeños negocios', 'M4rKitS.dev, web development for small businesses'),
+          'qva': ('¿Qué veo ahora?, recomendador de Netflix con Python', '¿Qué veo ahora?, a Netflix recommender in Python')}
 
 JSONLD = {
     'home': lambda lang: {
@@ -65,6 +67,12 @@ JSONLD = {
         'availableLanguage': ['es', 'en'], 'serviceType': 'Web design and development',
         'founder': {'@type': 'Person', 'name': 'Marcos Rodríguez'},
         'sameAs': ['https://github.com/M4rKitS', 'https://www.linkedin.com/in/mrodriguezhdz', 'https://www.instagram.com/m4rkits.dev/']},
+    'qva': lambda lang: {
+        '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': '¿Qué veo ahora?',
+        'description': 'Content-based Netflix Spain recommender written in Python.' if lang == 'en' else 'Recomendador de Netflix España basado en contenido, escrito en Python.',
+        'url': SITE + URLS['qva'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.QVA_REPO,
+        'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': '¿Qué veo ahora?', 'url': proyectos.QVA_WEB, 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
+        'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}},
 }
 
 def absolutize(h):
@@ -205,12 +213,12 @@ def static_files(outdir, css_name, pages):
         shutil.copy(src, dst)
     shutil.copy(SRC + '/img/favicon.ico', outdir + '/favicon.ico')
     # 2) sitemap con alternativas de idioma
-    idx = [k for k in ('home', 'web', 'aviso', 'priv', 'cook')]
+    idx = [k for k in ('home', 'web', 'qva', 'aviso', 'priv', 'cook')]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for k in idx:
         es_u, en_u = SITE + URLS[k][0], SITE + URLS[k][1]
         for loc in (es_u, en_u):
-            pr = '1.0' if k == 'home' and loc == es_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else '0.3'))
+            pr = '1.0' if k == 'home' and loc == es_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k == 'qva' else '0.3')))
             xml.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>'
                        '<xhtml:link rel="alternate" hreflang="es" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                        '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>' % (loc, LASTMOD.get(k, LASTMOD_DEFAULT), pr, es_u, en_u, es_u))
@@ -231,6 +239,7 @@ The site has two sections, each available in Spanish and in English:
 
 - [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
 - [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
+- [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a content-based Netflix Spain recommender in Python, his project for the Advanced Python module ([live site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
 - [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
 
 ## Links
@@ -269,7 +278,7 @@ HEADERS = """/*
 
 # Fecha de la última modificación de cada página (formato AAAA-MM-DD). Se actualiza al cambiar el contenido de esa página.
 LASTMOD_DEFAULT = '2026-11-05'
-LASTMOD = {'home': '2026-11-10', 'web': '2026-11-10'}
+LASTMOD = {'home': '2026-11-27', 'web': '2026-11-10', 'qva': '2026-11-27'}
 
 REDIRECTS = """https://m4rkits.pages.dev/* https://m4rkits.dev/:splat 301
 /index.html / 301
@@ -303,7 +312,7 @@ def main(outdir):
         if lang == 'en':
             ES.update(common.EN)
         builders = [('home', d1.build_home), ('web', d1.build_web), ('aviso', lambda: d1.build_legal('aviso')),
-                    ('priv', lambda: d1.build_legal('priv')), ('cook', lambda: d1.build_legal('cook')), ('gracias', d1.build_gracias)]
+                    ('priv', lambda: d1.build_legal('priv')), ('cook', lambda: d1.build_legal('cook')), ('gracias', d1.build_gracias), ('qva', d1.build_proyecto)]
         for key, fn in builders:
             cap = fn()
             if lang == 'en' and key in ('aviso', 'priv', 'cook'):
