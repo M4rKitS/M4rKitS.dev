@@ -69,9 +69,9 @@ JSONLD = {
         'sameAs': ['https://github.com/M4rKitS', 'https://www.linkedin.com/in/mrodriguezhdz', 'https://www.instagram.com/m4rkits.dev/']},
     'qva': lambda lang: {
         '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': '¿Qué veo ahora?',
-        'description': 'Content-based Netflix Spain recommender written in Python.' if lang == 'en' else 'Recomendador de Netflix España basado en contenido, escrito en Python.',
+        'description': 'Hybrid Netflix recommender written in Python, with the Netflix Spain and Netflix USA catalogues.' if lang == 'en' else 'Recomendador híbrido de Netflix escrito en Python, con los catálogos de Netflix España y Netflix USA.',
         'url': SITE + URLS['qva'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.QVA_REPO,
-        'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': '¿Qué veo ahora?', 'url': proyectos.QVA_WEB, 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
+        'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': '¿Qué veo ahora?', 'url': proyectos.QVA_WEB_EN if lang == 'en' else proyectos.QVA_WEB, 'inLanguage': ['es', 'en'], 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
         'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}},
 }
 
@@ -239,7 +239,7 @@ The site has two sections, each available in Spanish and in English:
 
 - [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
 - [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
-- [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a content-based Netflix Spain recommender in Python, his project for the Advanced Python module ([live site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
 - [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
 
 ## Links

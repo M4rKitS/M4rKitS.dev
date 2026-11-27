@@ -6,7 +6,7 @@ The site has two sections, each available in Spanish and in English:
 
 - [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
 - [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
-- [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a content-based Netflix Spain recommender in Python, his project for the Advanced Python module ([live site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
 - [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
 
 ## Links
