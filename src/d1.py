@@ -4,6 +4,7 @@ import re
 import re as _re
 from urllib.parse import quote as _quote
 from wbdata import AREAS
+import proyectos
 
 ES['c9'] = 'SOLID y Bases de datos'
 EN['c9'] = 'SOLID and Databases'
@@ -930,8 +931,6 @@ p{text-wrap:pretty}
 .wk-m{display:block}
 .wk-t{display:block;font-size:clamp(2rem,4vw,3.1rem);font-weight:500;line-height:1.05;letter-spacing:-.01em;color:var(--acc)}
 .wk-d{display:block;margin-top:12px;max-width:26em;color:#33506B;font-size:1.08rem;line-height:1.5}
-.wk-tg{display:flex;flex-wrap:wrap;gap:8px}
-.wk-p{display:inline-flex;align-items:center;padding:5px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:#33506B;font-size:.88rem;line-height:1.3}
 .wk-cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:18px;height:54px;margin-top:4px;padding:0 8px 0 24px;border-radius:99px;background:#fff;border:1.5px solid #C9D3E3;color:var(--ink);font-weight:500;font-size:1.02rem;--c1:#0B1F3A;--c2:#1B46C8;transition:color .3s .2s,border-color .3s .1s,box-shadow .4s}
 .wk-cta::before{content:"";position:absolute;top:0;bottom:0;left:0;width:250%;z-index:-1;background:linear-gradient(100deg,var(--c1) 0,var(--c2) 40%);-webkit-mask-image:linear-gradient(100deg,#000 56%,transparent 100%);mask-image:linear-gradient(100deg,#000 56%,transparent 100%);transform:translateX(-100%);transition:transform .7s cubic-bezier(.22,.7,.2,1)}
 .wk-cta i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;transition:background .3s .2s,color .3s .2s,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -985,8 +984,6 @@ html[data-theme=dark] .hero::after{background:radial-gradient(30% 45% at 6% 30%,
 html[data-theme=dark] .tb{background:#1B2A47}
 html[data-theme=dark] .wk{background:linear-gradient(140deg,#0F1A30 0%,#0E1A33 55%,#12244A 100%);border-color:rgba(255,255,255,.1);box-shadow:0 30px 50px -40px rgba(0,0,0,.9)}
 html[data-theme=dark] .wk::after{background:radial-gradient(circle,rgba(56,189,248,.16),rgba(36,87,230,0) 68%)}
-html[data-theme=dark] .wk-p{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#B4C5E0}
-html[data-theme=dark] .wk-p.wk-b{background:rgba(91,141,255,.15);border-color:rgba(91,141,255,.35);color:#9DB8FF}
 html[data-theme=dark] .wk-cta{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#EAF1FF}
 html[data-theme=dark] .wk-wm{-webkit-text-stroke:1.5px rgba(125,170,255,.14)}
 html[data-theme=dark] .plc{background:#0F1A30}
@@ -1341,7 +1338,7 @@ def values():
         tags=''.join('<li>%s</li>' % T('tag%d' % i) for i in (1, 2, 3)),
         webp=WEBP, home=HOME))
     d.update(DEVICO)
-    d.update(mq=marquee_html(), know=know_html())
+    d.update(mq=marquee_html(), know=know_html(), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
     return d
 
 
@@ -1608,8 +1605,8 @@ def build_web():
 
 <section class="sec" id="proyectos"><div class="center wrap"><h2 class="h2">%(pr_title)s</h2></div>
 <ul class="wl" id="wl">
-<li><button type="button" class="wk" data-win="1" data-src="1-aire.html" data-host="m4rkits.dev" data-ext="%(gh)s" data-extk="own_cta" data-desc="own_d"><span class="wk-wm" aria-hidden="true">01</span><span class="wk-body"><span class="wk-m"><span class="wk-t">M4rKitS.dev</span><span class="wk-d">%(w_r2)s</span></span><span class="wk-tg"><span class="wk-p">HTML</span><span class="wk-p">CSS</span><span class="wk-p">JavaScript</span></span><span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>m4rkits.dev</span></span><img class="cap-es" src="img/portfolio-captura.jpg" alt="" width="1200" height="750" loading="lazy"><img class="cap-en" src="img/portfolio-captura-en.jpg" alt="" width="1200" height="750" loading="lazy"></span></span></button></li>
-<li><button type="button" class="wk" data-win="1" data-src="https://tbhstrategy.com/" data-host="tbhstrategy.com" data-ext="https://www.tbhstrategy.com" data-extk="tbh_cta" data-desc="tbh_desc"><span class="wk-wm" aria-hidden="true">02</span><span class="wk-body"><span class="wk-m"><span class="wk-t">TBH Strategy</span><span class="wk-d">%(w_r1)s</span></span><span class="wk-tg"><span class="wk-p">%(tag1)s</span><span class="wk-p">%(tag2)s</span><span class="wk-p">%(tag3)s</span></span><span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>tbhstrategy.com</span></span><img src="img/tbh-inicio.webp" alt="" width="2000" height="919" loading="lazy"></span></span></button></li>
+<li><button type="button" class="wk" data-win="1" data-src="1-aire.html" data-host="m4rkits.dev" data-ext="%(gh)s" data-extk="own_cta" data-desc="own_d"><span class="wk-wm" aria-hidden="true">01</span><span class="wk-body"><span class="wk-m"><span class="wk-t">M4rKitS.dev</span><span class="wk-d">%(w_r2)s</span></span>%(own_ly)s<span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>m4rkits.dev</span></span><img class="cap-es" src="img/portfolio-captura.jpg" alt="" width="1200" height="750" loading="lazy"><img class="cap-en" src="img/portfolio-captura-en.jpg" alt="" width="1200" height="750" loading="lazy"></span></span></button></li>
+<li><button type="button" class="wk" data-win="1" data-src="https://tbhstrategy.com/" data-host="tbhstrategy.com" data-ext="https://www.tbhstrategy.com" data-extk="tbh_cta" data-desc="tbh_desc"><span class="wk-wm" aria-hidden="true">02</span><span class="wk-body"><span class="wk-m"><span class="wk-t">TBH Strategy</span><span class="wk-d">%(w_r1)s</span></span>%(tbh_ly)s<span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>tbhstrategy.com</span></span><img src="img/tbh-inicio.webp" alt="" width="2000" height="919" loading="lazy"></span></span></button></li>
 </ul>
 <dialog class="bw" id="bw"><div class="bw-win" tabindex="-1" autofocus>
 <div class="bw-bar"><div class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></div><h3 class="bw-url"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="bw-host"></span></h3><a class="bw-ext" id="bw-ext" target="_blank" rel="noopener noreferrer"><span id="bw-extt" data-t="w_open">Abrir en pestaña nueva</span>%(ur)s</a><button type="button" class="bw-x" id="bw-x"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>

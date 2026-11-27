@@ -7,6 +7,7 @@ import common
 import d1
 import legal
 import motion
+import proyectos
 from common import ES, EN
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -111,7 +112,7 @@ def build_js(outdir):
 
 def build_css():
     fonts = open(HERE + '/fonts.css', encoding='utf-8').read().replace('url(', 'url(/fonts/')
-    css = fonts + common.COMMON_CSS + d1.full_css()
+    css = fonts + common.COMMON_CSS + d1.full_css() + proyectos.CSS
     css = re.sub(r'(?<![\w/.\-])(img)/', r'/\1/', css)
     return css
 
