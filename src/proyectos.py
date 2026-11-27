@@ -72,7 +72,7 @@ def card_html(lang):
         '<div class="pj-act"><a class="wk-cta" href="' + QVA + '"><span>%(qva_cta)s</span><i>' + ic('ur', 18) + '</i></a>'
         + '<span class="pj-lks">' + webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh') + '</span></div></div>'
         '<span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>queveoahora.pages.dev</span></span>'
-        '<img src="img/qva-portada-1000.webp" alt="" width="1000" height="625" loading="lazy"></span></span>'
+        '<img src="img/qva2-portada-1000.webp" alt="" width="1000" height="625" loading="lazy"></span></span>'
         '</article></li></ul>') % {k: ES[k] for k in ('qva_t', 'qva_d', 'qva_d2', 'qva_cta', 'qva_web', 'qva_web_en', 'qva_code')}
 
 
@@ -85,7 +85,7 @@ TXT = {
         lead='Dime una película o serie que te encantó y te digo qué ver esta noche en Netflix, y por qué. En castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
         ctx='Proyecto de portfolio del módulo de Python Avanzado del Máster Full Stack de Conquer Blocks.',
         open='Abrir la web', other='Versión en inglés', code='Ver el código en GitHub',
-        hero_alt='Portada de ¿Qué veo ahora?: una pared de carteles, el buscador y sugerencias para empezar',
+        hero_alt='Portada de ¿Qué veo ahora?: una pared de carteles, el selector de idioma con banderas, el buscador y sugerencias para empezar',
         facts=[('~9.000', 'títulos en Netflix España'), ('~7.600', 'títulos en Netflix USA'), ('36', 'pruebas unitarias'), ('Día 1', 'se actualiza solo')],
         p_h='El <em>problema</em>',
         p_body=['Abres Netflix, pasas 20 minutos haciendo scroll y no te decides. Esta web acaba con eso: escribes un título que te gustó y busca los más parecidos en el catálogo real y actual de Netflix, unos 9.000 títulos en la versión en castellano (Netflix España) y unos 7.600 en la inglesa (Netflix USA).',
@@ -104,7 +104,7 @@ TXT = {
         scale_h='Cómo leer la afinidad',
         scale=[('40 % o más', 'De la misma familia', ''), ('25–40 %', 'Muy parecida', ''), ('Menos del 25 %', 'Del mismo estilo', '')],
         scale_note='«De la misma familia» agrupa secuelas y spin-offs.',
-        decide_alt='Sección «Cómo decide»: el medidor de afinidad, la escala de lectura y los cuatro pasos del motor',
+        decide_alt='Sección «Cómo decide»: el peso de cada grupo de etiquetas y por qué Better Call Saul es la primera recomendación para Breaking Bad',
         t_h='El detalle técnico',
         t_items=[('Datos reales y actuales', '<code>descargar_catalogo.py</code> descarga los catálogos de Netflix España y de Netflix USA de la API de TMDb, con la disponibilidad por país de JustWatch. Hace las peticiones en paralelo con <code>urllib</code> y <code>concurrent.futures</code>, con reintentos. Los datasets de Kaggle se quedaron en 2021.'),
                  ('Limpieza', 'Con <code>pandas</code> y <code>re</code>, cada título se convierte en grupos de etiquetas: géneros, temas, dirección, reparto, país, clasificación por edades, tipo y palabras clave de la sinopsis. Con <code>nltk</code> se quitan las palabras vacías y se reducen las palabras a su raíz.'),
@@ -127,8 +127,8 @@ TXT = {
                 '<b>«Esta noche»</b>, con una barra de tiempo libre que te dice cuántas películas te da tiempo a ver.',
                 '<b>Enlaces para compartir</b> del tipo <code>?t=Breaking Bad</code>.',
                 '<b>Icono propio</b> al añadir la web a la pantalla de inicio del iPhone, con <code>apple-touch-icon</code> y <code>manifest</code>, y maquetación revisada en el móvil.'],
-        rec_alt='Recomendaciones para Breaking Bad: la más parecida, con su afinidad, sus motivos y su ficha',
-        mob_alt=('Portada en el móvil', 'Resultados en el móvil'),
+        rec_alt='Recomendaciones para Breaking Bad: la más parecida, con su afinidad, su nota, el aviso «Recomendada por el público» y sus motivos',
+        mob_alt=('Portada en el móvil', 'Resultados en el móvil: Better Call Saul, recomendada por el público'),
         a_h='La <em>automatización</em>',
         a_lead='Un flujo de GitHub Actions se ejecuta el día 1 de cada mes y con cada cambio en la web o en el motor:',
         a_steps=['Pasa las pruebas.', 'Descarga los dos catálogos.', 'Valida cada uno con <code>comprobar_catalogo.py</code>: si está incompleto, no publica.',
@@ -150,7 +150,7 @@ TXT = {
         lead="Tell me a film or series you loved and I'll tell you what to watch tonight on Netflix, and why. In English with the Netflix USA catalogue and in Spanish with the Netflix Spain one.",
         ctx='Portfolio project for the Advanced Python module of the Full Stack Master at Conquer Blocks.',
         open='Open the site', other='Spanish version', code='See the code on GitHub',
-        hero_alt='Home page of ¿Qué veo ahora?: a wall of posters, the search box and suggestions to start with',
+        hero_alt='Home page of ¿Qué veo ahora?: a wall of posters, the language switcher with flags, the search box and suggestions to start with',
         facts=[('~7,600', 'Netflix USA titles'), ('~9,000', 'Netflix Spain titles'), ('36', 'unit tests'), ('Day 1', 'monthly auto-update')],
         p_h='The <em>problem</em>',
         p_body=["You open Netflix, scroll for 20 minutes and still can't decide. This site puts an end to that: you type a title you liked and it searches the real, current Netflix catalogue for the closest ones, about 7,600 titles in the English version (Netflix USA) and about 9,000 in the Spanish one (Netflix Spain).",
@@ -169,7 +169,7 @@ TXT = {
         scale_h='How to read affinity',
         scale=[('40% or more', 'Same family', ''), ('25–40%', 'Very similar', ''), ('Under 25%', 'Same style', '')],
         scale_note='«Same family» covers sequels and spin-offs.',
-        decide_alt='The «Cómo decide» section: the affinity meter, the reading scale and the four steps of the engine',
+        decide_alt='The «Cómo decide» section: the weight of each tag group and why Better Call Saul is the top recommendation for Breaking Bad',
         t_h='The technical detail',
         t_items=[('Real, current data', '<code>descargar_catalogo.py</code> downloads the Netflix Spain and Netflix USA catalogues from the TMDb API, with country availability from JustWatch. It runs the requests in parallel with <code>urllib</code> and <code>concurrent.futures</code>, with retries. The Kaggle datasets stopped in 2021.'),
                  ('Cleaning', 'With <code>pandas</code> and <code>re</code>, each title becomes groups of tags: genres, themes, direction, cast, country, age rating, type and synopsis keywords. <code>nltk</code> removes stop words and reduces words to their stem.'),
@@ -192,8 +192,8 @@ TXT = {
                 '<b>«Esta noche»</b> (tonight), with a free-time bar that tells you how many films you have time to watch.',
                 '<b>Share links</b> such as <code>?t=Breaking Bad</code>.',
                 '<b>Its own icon</b> when you add the site to the iPhone home screen, with <code>apple-touch-icon</code> and <code>manifest</code>, and a reviewed mobile layout.'],
-        rec_alt='Recommendations for Breaking Bad: the closest match, with its affinity, its reasons and its detail card',
-        mob_alt=('Home page on a phone', 'Results on a phone'),
+        rec_alt='Recommendations for Breaking Bad: the closest match, with its affinity, its rating, the «Recomendada por el público» badge and its reasons',
+        mob_alt=('Home page on a phone', 'Results on a phone: Better Call Saul, recommended by the audience'),
         a_h='The <em>automation</em>',
         a_lead='A GitHub Actions workflow runs on the 1st of every month and with every change to the site or the engine:',
         a_steps=['Runs the tests.', 'Downloads both catalogues.', 'Checks each one with <code>comprobar_catalogo.py</code>: if it is incomplete, it does not publish.',
@@ -258,15 +258,15 @@ def detail_main(lang, home, home_projects):
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
-        _fig('img/qva-portada-1440.webp', 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True), facts,
+        _fig('img/qva2-portada-1440.webp', 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True), facts,
         t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']), t['p_end'],
         t['m_h'], t['m_lead'], steps, t['scale_h'], scale, t['scale_note'],
-        _fig('img/qva-como-decide-1440.webp', 1440, 900, t['decide_alt']),
+        _fig('img/qva2-como-decide-1440.webp', 1440, 900, t['decide_alt']),
         t['t_h'], titems,
         t['f_h'], fbody, ul(t['f_list']),
-        _fig('img/qva-recomendaciones-1440.webp', 1440, 900, t['rec_alt']),
-        _fig('img/qva-movil-600.webp', 600, 1298, t['mob_alt'][0], 'pj-phone', False),
-        _fig('img/qva-movil-resultado-600.webp', 600, 1298, t['mob_alt'][1], 'pj-phone', False),
+        _fig('img/qva2-recomendaciones-1440.webp', 1440, 900, t['rec_alt']),
+        _fig('img/qva2-movil-600.webp', 600, 1298, t['mob_alt'][0], 'pj-phone', False),
+        _fig('img/qva2-movil-resultado-600.webp', 600, 1298, t['mob_alt'][1], 'pj-phone', False),
         t['a_h'], t['a_lead'], ol, t['a_end'],
         t['r_h'], retos,
         t['s_h'], tags, btns, t['credit'], home_projects, t['back'])

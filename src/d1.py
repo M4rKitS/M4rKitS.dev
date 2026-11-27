@@ -1690,7 +1690,7 @@ def build_proyecto(key='qva'):
     lang = ONLY_LANG or 'es'
     main = proyectos.detail_main(lang, HOME, HOME + '#proyectos')
     body = '<div class="frame">' + (header('proj') % values()) + '<main>' + main + '</main>' + (footer('proj') % values()) + '</div>'
-    return page_data(body, 'basic', meta=dict(t='mt_qva', d='md_qva', img='https://m4rkits.dev/img/og-que-veo-ahora.jpg',
+    return page_data(body, 'basic', meta=dict(t='mt_qva', d='md_qva', img='https://m4rkits.dev/img/og-que-veo-ahora-2.jpg',
                                               alt='¿Qué veo ahora?, recomendador de Netflix con Python'))
 
 
