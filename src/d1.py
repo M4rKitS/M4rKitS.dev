@@ -927,9 +927,6 @@ p{text-wrap:pretty}
 .wk::after{content:"";position:absolute;right:-130px;top:-150px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.2),rgba(36,87,230,0) 68%);z-index:-1;pointer-events:none}
 .wk-wm{position:absolute;left:16px;bottom:-64px;z-index:-1;font:italic 400 clamp(130px,17vw,220px)/1 var(--s);color:transparent;-webkit-text-stroke:1.5px rgba(36,87,230,.11);letter-spacing:-.04em;pointer-events:none;user-select:none}
 .wk-body{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:clamp(24px,3.4vw,42px);min-width:0}
-.wk-st{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 11px;border-radius:99px;background:rgba(255,255,255,.88);border:1px solid #C5D2EC;color:#1B46C8;font-size:.88rem;font-weight:500;box-shadow:0 8px 16px -12px rgba(36,87,230,.5)}
-.wk-st i{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:wkp 2.2s ease-out infinite}
-@keyframes wkp{0%{box-shadow:0 0 0 0 rgba(56,189,248,.55)}70%{box-shadow:0 0 0 9px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
 .wk-m{display:block}
 .wk-t{display:block;font-size:clamp(2rem,4vw,3.1rem);font-weight:500;line-height:1.05;letter-spacing:-.01em;color:var(--acc)}
 .wk-d{display:block;margin-top:12px;max-width:26em;color:#33506B;font-size:1.08rem;line-height:1.5}
@@ -955,18 +952,7 @@ p{text-wrap:pretty}
 .wk:not(.ghost):hover .wk-cta i{background:#fff;color:#1B46C8;transform:rotate(45deg)}
 }
 .wk:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.wk.ghost{cursor:default;border-style:dashed;border-color:#C5D2EC;background:linear-gradient(140deg,rgba(255,255,255,.7),rgba(238,243,255,.55));box-shadow:none}
-.wk.ghost::before{opacity:.25}
-.wk.ghost .wk-t{opacity:.72}
-.wk.ghost .wk-st{color:#5B6F82;border-color:#D5DCE8}
-.wk.ghost .wk-st i{background:#5F6E83;animation:none}
-.wk.ghost .wk-mock{transform:perspective(1200px) rotateY(-9deg) rotateX(3deg) rotate(-1.2deg);box-shadow:0 30px 50px -36px rgba(11,31,58,.35),0 0 0 1px rgba(11,31,58,.06)}
-.sk-b{display:grid;gap:12px;align-content:start;padding:20px 18px 24px;aspect-ratio:16/10;background:linear-gradient(180deg,#fff,#F4F7FC)}
-.sk-b i{display:block;height:12px;border-radius:7px;background:linear-gradient(90deg,#E3E9F3 0%,#F5F8FD 50%,#E3E9F3 100%);background-size:220% 100%;animation:wksh 2.6s linear infinite}
-.sk-b i:nth-child(1){width:46%;height:16px}.sk-b i:nth-child(2){width:78%}.sk-b i:nth-child(3){width:64%}
-.sk-b i:nth-child(4){width:100%;height:68px;border-radius:12px;margin-top:6px}
-@keyframes wksh{from{background-position:200% 0}to{background-position:-20% 0}}
-@media(prefers-reduced-motion:reduce){.wk,.wk-mock,.wk-cta,.wk-cta i,.wk-cta::before{transition:none}.wk-st i,.sk-b i{animation:none}.wk:not(.ghost):hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.wk,.wk-mock,.wk-cta,.wk-cta i,.wk-cta::before{transition:none}.wk:not(.ghost):hover{transform:none}}
 /* tema: boton y modo oscuro */
 .th{flex:none;position:relative;overflow:hidden;width:40px;height:40px;padding:0;display:inline-block;border-radius:50%;border:1px solid rgba(11,42,71,.12);background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
 .th svg{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s}
@@ -999,14 +985,10 @@ html[data-theme=dark] .hero::after{background:radial-gradient(30% 45% at 6% 30%,
 html[data-theme=dark] .tb{background:#1B2A47}
 html[data-theme=dark] .wk{background:linear-gradient(140deg,#0F1A30 0%,#0E1A33 55%,#12244A 100%);border-color:rgba(255,255,255,.1);box-shadow:0 30px 50px -40px rgba(0,0,0,.9)}
 html[data-theme=dark] .wk::after{background:radial-gradient(circle,rgba(56,189,248,.16),rgba(36,87,230,0) 68%)}
-html[data-theme=dark] .wk-st{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#9DB8FF}
 html[data-theme=dark] .wk-p{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#B4C5E0}
 html[data-theme=dark] .wk-p.wk-b{background:rgba(91,141,255,.15);border-color:rgba(91,141,255,.35);color:#9DB8FF}
 html[data-theme=dark] .wk-cta{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#EAF1FF}
 html[data-theme=dark] .wk-wm{-webkit-text-stroke:1.5px rgba(125,170,255,.14)}
-html[data-theme=dark] .wk.ghost{background:linear-gradient(140deg,rgba(255,255,255,.03),rgba(91,141,255,.06));border-color:rgba(255,255,255,.18)}
-html[data-theme=dark] .sk-b{background:linear-gradient(180deg,#101C33,#0C1630)}
-html[data-theme=dark] .sk-b i{background:linear-gradient(90deg,#16264A 0%,#1E3160 50%,#16264A 100%);background-size:220% 100%}
 html[data-theme=dark] .plc{background:#0F1A30}
 html[data-theme=dark] .plc.p3{background:linear-gradient(160deg,#16367F,#0B1F3A 70%)}
 html[data-theme=dark] .plc-img{background:#0A1226}
@@ -1626,9 +1608,8 @@ def build_web():
 
 <section class="sec" id="proyectos"><div class="center wrap"><h2 class="h2">%(pr_title)s</h2></div>
 <ul class="wl" id="wl">
-<li><button type="button" class="wk" data-win="1" data-src="1-aire.html" data-host="m4rkits.dev" data-ext="%(gh)s" data-extk="own_cta" data-desc="own_d"><span class="wk-wm" aria-hidden="true">01</span><span class="wk-body"><span class="wk-st"><i></i>%(own_badge)s</span><span class="wk-m"><span class="wk-t">M4rKitS.dev</span><span class="wk-d">%(w_r2)s</span></span><span class="wk-tg"><span class="wk-p">HTML</span><span class="wk-p">CSS</span><span class="wk-p">JavaScript</span></span><span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>m4rkits.dev</span></span><img class="cap-es" src="img/portfolio-captura.jpg" alt="" width="1200" height="750" loading="lazy"><img class="cap-en" src="img/portfolio-captura-en.jpg" alt="" width="1200" height="750" loading="lazy"></span></span></button></li>
-<li><button type="button" class="wk" data-win="1" data-src="https://tbhstrategy.com/" data-host="tbhstrategy.com" data-ext="https://www.tbhstrategy.com" data-extk="tbh_cta" data-desc="tbh_desc"><span class="wk-wm" aria-hidden="true">02</span><span class="wk-body"><span class="wk-st"><i></i>%(tbh_badge)s</span><span class="wk-m"><span class="wk-t">TBH Strategy</span><span class="wk-d">%(w_r1)s</span></span><span class="wk-tg"><span class="wk-p">%(tag1)s</span><span class="wk-p">%(tag2)s</span><span class="wk-p">%(tag3)s</span></span><span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>tbhstrategy.com</span></span><img src="img/tbh-inicio.webp" alt="" width="2000" height="919" loading="lazy"></span></span></button></li>
-<li><div class="wk ghost" aria-disabled="true"><span class="wk-wm" aria-hidden="true">03</span><span class="wk-body"><span class="wk-st"><i></i>%(ly_badge)s</span><span class="wk-m"><span class="wk-t">Lydia Lillo</span><span class="wk-d">%(ly_sub)s</span></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock sk"><span class="mock-bar"><i></i><i></i><i></i><span>&nbsp;</span></span><span class="sk-b"><i></i><i></i><i></i><i></i></span></span></span></div></li>
+<li><button type="button" class="wk" data-win="1" data-src="1-aire.html" data-host="m4rkits.dev" data-ext="%(gh)s" data-extk="own_cta" data-desc="own_d"><span class="wk-wm" aria-hidden="true">01</span><span class="wk-body"><span class="wk-m"><span class="wk-t">M4rKitS.dev</span><span class="wk-d">%(w_r2)s</span></span><span class="wk-tg"><span class="wk-p">HTML</span><span class="wk-p">CSS</span><span class="wk-p">JavaScript</span></span><span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>m4rkits.dev</span></span><img class="cap-es" src="img/portfolio-captura.jpg" alt="" width="1200" height="750" loading="lazy"><img class="cap-en" src="img/portfolio-captura-en.jpg" alt="" width="1200" height="750" loading="lazy"></span></span></button></li>
+<li><button type="button" class="wk" data-win="1" data-src="https://tbhstrategy.com/" data-host="tbhstrategy.com" data-ext="https://www.tbhstrategy.com" data-extk="tbh_cta" data-desc="tbh_desc"><span class="wk-wm" aria-hidden="true">02</span><span class="wk-body"><span class="wk-m"><span class="wk-t">TBH Strategy</span><span class="wk-d">%(w_r1)s</span></span><span class="wk-tg"><span class="wk-p">%(tag1)s</span><span class="wk-p">%(tag2)s</span><span class="wk-p">%(tag3)s</span></span><span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>tbhstrategy.com</span></span><img src="img/tbh-inicio.webp" alt="" width="2000" height="919" loading="lazy"></span></span></button></li>
 </ul>
 <dialog class="bw" id="bw"><div class="bw-win" tabindex="-1" autofocus>
 <div class="bw-bar"><div class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></div><h3 class="bw-url"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="bw-host"></span></h3><a class="bw-ext" id="bw-ext" target="_blank" rel="noopener noreferrer"><span id="bw-extt" data-t="w_open">Abrir en pestaña nueva</span>%(ur)s</a><button type="button" class="bw-x" id="bw-x"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
