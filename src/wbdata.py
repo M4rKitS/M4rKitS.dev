@@ -110,8 +110,8 @@ _ia['title'] = ('Desarrollo asistido por agentes de IA', 'AI-agent-assisted deve
 _ia['desc'] = ('Agentes de IA para acelerar el desarrollo y reducir la carga operativa, apoyados en los fundamentos del máster.',
                'AI agents to speed up development and reduce operational workload, backed by the fundamentals of the master.')
 _ia['lead'] = (
-    'Mi flujo de trabajo es desarrollo asistido por agentes: defino el objetivo, oriento al agente con especificaciones precisas, reviso el código que genera y valido cada entregable antes de darlo por bueno. Esa supervisión se apoya en mis conocimientos y lenguajes de programación adquiridos, que me permiten leer y entender el resultado. Empecé con Google Antigravity y hoy trabajo con Claude Code.',
-    'My workflow is agent-assisted development: I set the goal, steer the agent with precise specifications, review the code it generates and validate every deliverable before accepting it. That oversight rests on the knowledge and programming languages I have acquired, which let me read and understand the result. I started with Google Antigravity and today I work with Claude Code.')
+    'Mi flujo de trabajo es desarrollo asistido por agentes: defino el objetivo, oriento al agente con especificaciones precisas, reviso el código que genera y valido cada entregable antes de darlo por bueno. Esa supervisión se apoya en mis conocimientos y lenguajes de programación adquiridos, que me permiten leer y entender el resultado.',
+    'My workflow is agent-assisted development: I set the goal, steer the agent with precise specifications, review the code it generates and validate every deliverable before accepting it. That oversight rests on the knowledge and programming languages I have acquired, which let me read and understand the result.')
 _ia['learn_label'] = ('Metodología', 'Methodology')
 _ia['tools_label'] = ('Stack de IA', 'AI stack')
 _ia['learn'] = [
@@ -133,12 +133,12 @@ _ia['learn'] = [
      'Version control from day one: every project goes to GitHub.'),
 ]
 _ia['items'] = [
-    ('logo:claudecode', ('Claude Code', 'Claude Code'), ('Agente de código de mi flujo actual: implementa lo que especifico y yo reviso cada cambio.', 'Coding agent in my current workflow: it implements what I specify and I review every change.')),
-    ('logo:antigravity', ('Google Antigravity', 'Google Antigravity'), ('Primer agente de código que utilicé.', 'The first coding agent I used.')),
+    ('logo:claudecode', ('Claude Code', 'Claude Code'), ('Agente de código de Anthropic en la terminal: entiende el repositorio completo, edita varios archivos a la vez, ejecuta comandos y pruebas, se conecta a herramientas externas mediante MCP y trabaja con subagentes, skills y hooks.', "Anthropic's terminal-based coding agent: it understands the whole repository, edits several files at once, runs commands and tests, connects to external tools through MCP and works with subagents, skills and hooks.")),
+    ('logo:antigravity', ('Google Antigravity', 'Google Antigravity'), ('Entorno de desarrollo agéntico de Google: orquesta varios agentes en paralelo que planifican y ejecutan tareas en el editor, la terminal y el navegador, y generan artefactos (planes, capturas y grabaciones) para verificar cada paso.', "Google's agentic development environment: it orchestrates several agents in parallel that plan and carry out tasks across the editor, terminal and browser, and produce artifacts (plans, screenshots and recordings) to verify each step.")),
     ('sk:agent', ('Claude, asistente conversacional', 'Claude, conversational assistant'), ('Redacto y afino los prompts con él antes de ejecutarlos.', 'I write and refine prompts with it before running them.')),
     ('sk:pen', ('Google Stitch', 'Google Stitch'), ('Prototipado de interfaces, conectado al agente mediante MCP.', 'Interface prototyping, connected to the agent through MCP.')),
     ('logo:mcp', ('Model Context Protocol', 'Model Context Protocol'), ('Estándar para que un agente utilice herramientas externas.', 'Standard that lets an agent use external tools.')),
-    ('logo:chatgpt', ('ChatGPT', 'ChatGPT'), ('Rediseño de logotipo, favicon y firma de correo con la paleta del sitio.', 'Redesign of logo, favicon and email signature with the site palette.')),
+    ('logo:chatgpt', ('ChatGPT', 'ChatGPT'), ('Asistente multimodal de OpenAI: razona sobre texto, imágenes, voz y archivos, genera y edita imágenes, analiza datos ejecutando código, busca en la web y se amplía con GPT personalizados.', "OpenAI's multimodal assistant: it reasons over text, images, voice and files, generates and edits images, analyses data by running code, searches the web and can be extended with custom GPTs.")),
     ('logo:n8n', ('n8n', 'n8n'), ('Plataforma de automatización: une aplicaciones y servicios en flujos de trabajo que se ejecutan solos.', 'Automation platform: it links apps and services into workflows that run by themselves.')),
     ('logo:notebooklm', ('NotebookLM', 'NotebookLM'), ('Ordenar documentación y consultarla con ayuda de IA.', 'Organising documentation and querying it with AI help.')),
     ('sk:sliders', ('Open Agent Manager', 'Open Agent Manager'), ('Seguir y coordinar varios agentes desde un mismo sitio.', 'Tracking and coordinating several agents from one place.')),
