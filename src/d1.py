@@ -1093,13 +1093,17 @@ DEVICO = dict(
 )
 
 
+# iconos que van en webp porque su SVG original pesa demasiado (el de Linux, 194 KB)
+LOGO_EXT = {'linux': 'webp'}
+
+
 def _logo(n):
-    return '<img src="img/icons/%s.svg" alt="" width="128" height="128" loading="lazy">' % n
+    return '<img src="img/icons/%s.%s" alt="" width="128" height="128" loading="lazy">' % (n, LOGO_EXT.get(n, 'svg'))
 
 
 MOD_ICON = {
     'mod1': ic('text', 28), 'mod2': _logo('linux'), 'mod3': _logo('python'), 'mod4': _logo('git'),
-    'mod5': '<img src="img/icons/sql.png" alt="" width="256" height="256" loading="lazy">', 'mod6': ic('brain', 28), 'mod7': ic('bot', 28),
+    'mod5': '<img src="img/icons/sql.webp" alt="" width="128" height="128" loading="lazy">', 'mod6': ic('brain', 28), 'mod7': ic('bot', 28),
 }
 
 
@@ -1126,7 +1130,7 @@ def marquee_html():
 
     # Lo que uso hoy, repartido en dos cintas (6 iconos cada una; la segunda va en sentido contrario)
     row_a = [L('python', 'Python'), L('claudecode', 'Claude Code'), L('chatgpt', 'ChatGPT'), L('antigravity', 'Google Antigravity'),
-             L('n8n', 'n8n'), '<i title="SQL"><img src="img/icons/sql.png" alt="" width="256" height="256"></i>', L('linux', 'Linux')]
+             L('n8n', 'n8n'), '<i title="SQL"><img src="img/icons/sql.webp" alt="" width="128" height="128"></i>', L('linux', 'Linux')]
     row_b = [L('vscode', 'VS Code'), L('github', 'GitHub'), L('git', 'Git'), L('html5', 'HTML5'), L('css3', 'CSS'), L('javascript', 'JavaScript')]
 
     def row(items, cls=''):
@@ -1155,9 +1159,9 @@ def know_html():
     def icon(spec):
         kind, name = spec.split(':', 1)
         if kind == 'logo':
-            return '<img src="img/icons/%s.svg" alt="" width="128" height="128" loading="lazy">' % name
-        if kind == 'png':
-            return '<img src="img/icons/%s.png" alt="" width="256" height="256" loading="lazy">' % name
+            return _logo(name)
+        if kind == 'png':  # los PNG originales se sirven como webp de 128 px
+            return '<img src="img/icons/%s.webp" alt="" width="128" height="128" loading="lazy">' % name
         return sk[name]
 
     tabs, panels = [], []
@@ -1308,7 +1312,7 @@ def plan_art(n):
 
 
 CERT_IMG = {1: 'aws', 2: 'ia-logistica', 3: 'pseudocodigo', 4: 'linux', 5: 'git', 6: 'python', 7: 'python-avanzado', 8: 'sql', 9: 'solid', 10: 'orm'}
-CERT_IC = {'pseudocodigo': ['pseudocodigo.svg'], 'linux': ['linux.svg'], 'git': ['git.svg', 'github.svg'], 'python': ['python.svg'], 'sql': ['sql.png'], 'solid': ['basedatos.svg'], 'python-avanzado': ['python.svg'], 'orm': ['python.svg', 'basedatos.svg'], 'ia-logistica': ['ia.svg', 'logistica.svg'], 'aws': ['aws.png']}
+CERT_IC = {'pseudocodigo': ['pseudocodigo.svg'], 'linux': ['linux.webp'], 'git': ['git.svg', 'github.svg'], 'python': ['python.svg'], 'sql': ['sql.webp'], 'solid': ['basedatos.svg'], 'python-avanzado': ['python.svg'], 'orm': ['python.svg', 'basedatos.svg'], 'ia-logistica': ['ia.svg', 'logistica.svg'], 'aws': ['aws.webp']}
 _CK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="ck" pathLength="1" d="M7.8 12.4l3 3 5.5-6"/></svg>'
 _EXPAND = '<i class="cc-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></i>'
 
@@ -1572,7 +1576,7 @@ def build_home():
 <div class="tb">%(soc)s</div>
 <div class="b1"><img data-prio src="%(f4)s" alt="%(a2)s" width="1024" height="1536"></div>
 <div class="b2"><img src="img/helsinki.jpg" alt="Catedral de Helsinki" width="1600" height="740"><span class="chip">%(icpin)s<span>Helsinki <small>· %(chip_fi)s</small></span></span></div>
-<a class="b3" href="%(webp)s"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>m4rkits.dev/web-development</span></div><img class="cap-es" src="img/web-development-captura.jpg" alt="" width="920" height="613"><img class="cap-en" src="img/web-development-captura-en.jpg" alt="" width="920" height="613"><span class="go"><span>%(btn_web)s</span>%(arr)s</span></a>
+<a class="b3" href="%(webp)s"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>m4rkits.dev/web-development</span></div><img class="cap-es" src="img/web-development-captura.jpg" alt="" width="920" height="613" loading="lazy"><img class="cap-en" src="img/web-development-captura-en.jpg" alt="" width="920" height="613" loading="lazy"><span class="go"><span>%(btn_web)s</span>%(arr)s</span></a>
 <div class="b4" aria-hidden="true"><div class="ed-bar"><i></i><i></i><i></i><span>marcos.js</span></div><pre><span class="l"><span class="k">const</span> <span class="p">marcos</span> <span class="o">=</span> {</span><span class="l">  city: <span class="s">"Vantaa"</span>,</span><span class="l">  langs: [<span class="s">"es"</span>, <span class="s">"en"</span>],</span><span class="l">  path: <span class="s">"full stack"</span>,</span><span class="l">  status: <span class="s">"learning"</span>,</span><span class="l">  next: <span class="s">"your project"</span><span class="cur"></span></span><span class="l">};</span></pre></div>
 </div></div>
 
