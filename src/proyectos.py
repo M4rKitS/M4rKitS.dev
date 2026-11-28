@@ -557,6 +557,7 @@ a.wk-vis{text-decoration:none}
 .pj-nobar img{display:block}
 @media(max-width:699px){.pj-stack{--bh:54px;--ov:18px}.pj-bar{padding:0 12px 0 16px;gap:10px}.pj-bt{padding:6px 12px;justify-content:flex-start}.pj-bt span{display:none}.pj-chev{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.pj-pane,.pj-grid,.pj-chev{transition:none}}
+.pj-init .pj-pane,.pj-init .pj-grid,.pj-init .pj-chev{transition:none !important}
 html[data-theme=dark] .pj-bar{background:rgba(15,26,48,.8)}
 html[data-theme=dark] .is-open .pj-bar{border-bottom-color:rgba(255,255,255,.1)}
 html[data-theme=dark] .pj-bt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
