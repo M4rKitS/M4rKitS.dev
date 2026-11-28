@@ -231,7 +231,7 @@ def detail_main(lang, home, home_projects):
         extra = '<ul class="pj-w">%s</ul>' % weights if i == 2 else ''
         titems += '<div class="pj-ti"><h3>%s</h3><p>%s</p>%s</div>' % (h, p, extra)
     ul = lambda items: '<ul class="pj-ul">' + ''.join('<li>%s</li>' % x for x in items) + '</ul>'
-    ol = '<ol class="pj-ol">' + ''.join('<li>%s</li>' % x for x in t['a_steps']) + '</ol>'
+    ol = '<ol class="pj-ol">' + ''.join('<li><span>%s</span></li>' % x for x in t['a_steps']) + '</ol>'
     own, other = (QVA_WEB_EN, QVA_WEB) if lang == 'en' else (QVA_WEB, QVA_WEB_EN)
     og = '<a class="og" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span>%s</a>'
     btns = ('<div class="pj-btns"><a class="gb" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span><i>%s</i></a>%s%s</div>') % (
