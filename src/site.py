@@ -47,7 +47,7 @@ EN_LITERALS = [
 ]
 OG_ALT = {'home': ('Marcos Rodríguez, desarrollador de software Full Stack', 'Marcos Rodríguez, Full Stack software developer'),
           'web': ('M4rKitS.dev, desarrollo web para pequeños negocios', 'M4rKitS.dev, web development for small businesses'),
-          'qva': ('¿Qué veo ahora?, recomendador de Netflix con Python', '¿Qué veo ahora?, a Netflix recommender in Python'),
+          'qva': ('¿Qué veo ahora?, recomendador de Netflix con Python', 'What should I watch?, a Netflix recommender in Python'),
           'ycm': ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')}
 
 JSONLD = {
@@ -70,10 +70,10 @@ JSONLD = {
         'founder': {'@type': 'Person', 'name': 'Marcos Rodríguez'},
         'sameAs': ['https://github.com/M4rKitS', 'https://www.linkedin.com/in/mrodriguezhdz', 'https://www.instagram.com/m4rkits.dev/']},
     'qva': lambda lang: {
-        '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': '¿Qué veo ahora?',
+        '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': 'What should I watch?' if lang == 'en' else '¿Qué veo ahora?', 'alternateName': '¿Qué veo ahora?' if lang == 'en' else 'What should I watch?',
         'description': 'Hybrid Netflix recommender written in Python, with the Netflix Spain and Netflix USA catalogues.' if lang == 'en' else 'Recomendador híbrido de Netflix escrito en Python, con los catálogos de Netflix España y Netflix USA.',
         'url': SITE + URLS['qva'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.QVA_REPO,
-        'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': '¿Qué veo ahora?', 'url': proyectos.QVA_WEB_EN if lang == 'en' else proyectos.QVA_WEB, 'inLanguage': ['es', 'en'], 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
+        'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': 'What should I watch?' if lang == 'en' else '¿Qué veo ahora?', 'url': proyectos.QVA_WEB_EN if lang == 'en' else proyectos.QVA_WEB, 'inLanguage': ['es', 'en'], 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
         'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}},
     'ycm': lambda lang: {
         '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': 'YaComí',
@@ -249,7 +249,7 @@ The site has two sections, each available in Spanish and in English:
 - [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
 - [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
 - [YaComí](https://m4rkits.dev/en/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado), [code](https://github.com/M4rKitS/yacomi)).
-- [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
 - [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
 
 ## Links

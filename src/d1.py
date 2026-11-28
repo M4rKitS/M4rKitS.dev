@@ -1692,14 +1692,17 @@ def build_notfound():
 
 
 PROJ_META = {
-    'qva': (proyectos.detail_main, 'https://m4rkits.dev/img/og-que-veo-ahora-2.jpg', '¿Qué veo ahora?, recomendador de Netflix con Python'),
-    'ycm': (proyectos.detail_ycm, 'https://m4rkits.dev/img/og-yacomi.jpg', 'YaComí, diario de comidas: web app full stack'),
+    'qva': (proyectos.detail_main, ('https://m4rkits.dev/img/og-que-veo-ahora-3.jpg', 'https://m4rkits.dev/img/og-que-veo-ahora-3-en.jpg'),
+            ('¿Qué veo ahora?, recomendador de Netflix con Python', 'What should I watch?, a Netflix recommender in Python')),
+    'ycm': (proyectos.detail_ycm, ('https://m4rkits.dev/img/og-yacomi.jpg',) * 2,
+            ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')),
 }
 
 
 def build_proyecto(key='qva'):
     lang = ONLY_LANG or 'es'
-    fn, img, alt = PROJ_META[key]
+    fn, imgs, alts = PROJ_META[key]
+    img, alt = imgs[lang == 'en'], alts[lang == 'en']
     main = fn(lang, HOME, HOME + '#proyectos')
     body = '<div class="frame">' + (header('proj') % values()) + '<main>' + main + '</main>' + (footer('proj') % values()) + '</div>'
     return page_data(body, 'basic', meta=dict(t='mt_' + key, d='md_' + key, img=img, alt=alt))

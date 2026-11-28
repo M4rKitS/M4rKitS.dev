@@ -47,7 +47,7 @@ ES.update({
     'ycm_d2': 'Una web app full stack que rehace desde cero una app de iOS que hice antes: funciona en cualquier móvil u ordenador, todo sincronizado, y mantenerla no cuesta nada.',
     'ycm_cta': 'Ver proyecto', 'ycm_demo': 'Probar demo', 'ycm_code': 'Ver código',
     'qva_t': '¿Qué veo ahora?',
-    'qva_d': 'Dime una película o serie que te encantó y te digo qué ver esta noche en Netflix, y por qué.',
+    'qva_d': 'Dime una película o serie que te encantó y te digo qué ver ahora en Netflix, y por qué.',
     'qva_d2': 'Un motor híbrido que junta el parecido por contenido y la opinión del público, en dos versiones: en castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
     'qva_cta': 'Ver proyecto', 'qva_web': 'Netflix España', 'qva_web_en': 'Netflix USA', 'qva_code': 'GitHub',
     'mt_qva': '¿Qué veo ahora? · Recomendador de Netflix con Python | M4rKitS.dev',
@@ -59,11 +59,11 @@ EN.update({
     'ycm_d': 'Your food diary, without the friction. Scan the barcode, describe the dish or snap a photo, and get on with your day.',
     'ycm_d2': 'A full-stack web app that rebuilds an iOS app I made earlier from scratch: it works on any phone or computer, fully synced, and costs nothing to run.',
     'ycm_cta': 'See project', 'ycm_demo': 'Try the demo', 'ycm_code': 'See the code',
-    'qva_t': '¿Qué veo ahora?',
-    'qva_d': "Tell me a film or series you loved and I'll tell you what to watch tonight on Netflix, and why.",
+    'qva_t': 'What should I watch?',
+    'qva_d': "Tell me a film or series you loved and I'll tell you what to watch now on Netflix, and why.",
     'qva_d2': 'A hybrid engine that combines content similarity with audience opinion, in two versions: Spanish with the Netflix Spain catalogue and English with the Netflix USA one.',
     'qva_cta': 'See project', 'qva_web': 'Netflix Spain', 'qva_web_en': 'Netflix USA', 'qva_code': 'GitHub',
-    'mt_qva': '¿Qué veo ahora? · Netflix recommender in Python | M4rKitS.dev',
+    'mt_qva': 'What should I watch? · Netflix recommender in Python | M4rKitS.dev',
     'md_qva': 'Advanced Python project: a hybrid recommender that searches the real Netflix Spain or Netflix USA catalogue for the titles closest to the one you liked, lets audience opinion set the order and tells you why.',
 })
 
@@ -102,8 +102,10 @@ def _card(n, href, key, lang, img, links, url=None, thumbs=()):
 THUMBS = {
     'ycm': [('img/mini-yacomi-1.webp', 533, 300), ('img/mini-yacomi-2.webp', 480, 300), ('img/mini-yacomi-3.webp', 240, 300),
             ('img/mini-yacomi-4.webp', 240, 300), ('img/mini-yacomi-5.webp', 480, 300)],
-    'qva': [('img/mini-qva-1.webp', 480, 300), ('img/mini-qva-2.webp', 240, 300), ('img/mini-qva-3.webp', 480, 300),
-            ('img/mini-qva-4.webp', 240, 300), ('img/mini-qva-5.webp', 480, 300)],
+    'qva': [('img/mini-qva2-1.webp', 480, 300), ('img/mini-qva2-2.webp', 240, 300), ('img/mini-qva2-3.webp', 480, 300),
+            ('img/mini-qva2-4.webp', 240, 300), ('img/mini-qva2-5.webp', 480, 300)],
+    'qva_en': [('img/mini-qva2-en-1.webp', 480, 300), ('img/mini-qva2-en-2.webp', 240, 300), ('img/mini-qva2-en-3.webp', 480, 300),
+               ('img/mini-qva2-en-4.webp', 240, 300), ('img/mini-qva2-en-5.webp', 480, 300)],
 }
 CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
 
@@ -117,7 +119,8 @@ def card_html(lang):
     ycm_links = _ext(YCM_DEMO, '%(ycm_demo)s', 'pj-lk', 'link') + _ext(YCM_REPO, '%(ycm_code)s', 'pj-lk', 'gh')
     html = ('<ul class="wl pjl pj-stack">'
             + _card(1, YCM, 'ycm', lang, 'img/yacomi-portada-1000.webp', ycm_links, thumbs=THUMBS['ycm'])
-            + _card(2, QVA, 'qva', lang, 'img/qva2-portada-1000.webp', webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'), 'queveoahora.pages.dev', THUMBS['qva'])
+            + _card(2, QVA, 'qva', lang, qimg('portada-1000.webp', lang), webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'),
+                    'queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev', THUMBS['qva_en' if lang == 'en' else 'qva'])
             + '</ul>')
     keys = [k for k in ES if k.startswith(('qva_', 'ycm_'))]
     return html % {k: ES[k] for k in keys}
@@ -129,7 +132,7 @@ TXT = {
         crumb=('Portfolio', 'Proyectos'),
         h1='¿Qué veo <em>ahora</em>?',
         sub='Recomendador de Netflix con Python',
-        lead='Dime una película o serie que te encantó y te digo qué ver esta noche en Netflix, y por qué. En castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
+        lead='Dime una película o serie que te encantó y te digo qué ver ahora en Netflix, y por qué. En castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
         ctx='Proyecto de portfolio del módulo de Python Avanzado del Máster Full Stack de Conquer Blocks.',
         open='Abrir la web', other='Versión en inglés', code='Ver el código en GitHub',
         hero_alt='Portada de ¿Qué veo ahora?: una pared de carteles, el selector de idioma con banderas, el buscador y sugerencias para empezar',
@@ -192,12 +195,12 @@ TXT = {
     ),
     'en': dict(
         crumb=('Portfolio', 'Projects'),
-        h1='¿Qué veo <em>ahora</em>?',
+        h1='What should I <em>watch</em>?',
         sub='A Netflix recommender in Python',
-        lead="Tell me a film or series you loved and I'll tell you what to watch tonight on Netflix, and why. In English with the Netflix USA catalogue and in Spanish with the Netflix Spain one.",
+        lead="Tell me a film or series you loved and I'll tell you what to watch now on Netflix, and why. In English with the Netflix USA catalogue and in Spanish with the Netflix Spain one.",
         ctx='Portfolio project for the Advanced Python module of the Full Stack Master at Conquer Blocks.',
         open='Open the site', other='Spanish version', code='See the code on GitHub',
-        hero_alt='Home page of ¿Qué veo ahora?: a wall of posters, the language switcher with flags, the search box and suggestions to start with',
+        hero_alt='Home page of What should I watch?: a wall of posters, the language switcher with flags, the search box and suggestions to start with',
         facts=[('~7,600', 'Netflix USA titles'), ('~9,000', 'Netflix Spain titles'), ('36', 'unit tests'), ('Day 1', 'monthly auto-update')],
         p_h='The <em>problem</em>',
         p_body=["You open Netflix, scroll for 20 minutes and still can't decide. This site puts an end to that: you type a title you liked and it searches the real, current Netflix catalogue for the closest ones, about 7,600 titles in the English version (Netflix USA) and about 9,000 in the Spanish one (Netflix Spain).",
@@ -216,17 +219,17 @@ TXT = {
         scale_h='How to read affinity',
         scale=[('40% or more', 'Same family', ''), ('25–40%', 'Very similar', ''), ('Under 25%', 'Same style', '')],
         scale_note='«Same family» covers sequels and spin-offs.',
-        decide_alt='The «Cómo decide» section: the weight of each tag group and why Better Call Saul is the top recommendation for Breaking Bad',
+        decide_alt='The «How it decides» section: the weight of each tag group and why Better Call Saul is the top recommendation for Breaking Bad',
         t_h='The technical detail',
         t_items=[('Real, current data', '<code>descargar_catalogo.py</code> downloads the Netflix Spain and Netflix USA catalogues from the TMDb API, with country availability from JustWatch. It runs the requests in parallel with <code>urllib</code> and <code>concurrent.futures</code>, with retries. The Kaggle datasets stopped in 2021.'),
                  ('Cleaning', 'With <code>pandas</code> and <code>re</code>, each title becomes groups of tags: genres, themes, direction, cast, country, age rating, type and synopsis keywords. <code>nltk</code> removes stop words and reduces words to their stem.'),
                  ('TF-IDF engine with weights per group', 'With <code>numpy</code>. TF-IDF makes sharing something rare, like a director, count more than something common, like «Drama». On top of that, each group of tags has its own weight:'),
                  ('Affinity', 'It is the geometric mean of two measures: the cosine of the full vector and the aspect-by-aspect similarity. With it, the top recommendation went from around 15% to around 36%, without making the lists worse.'),
                  ('Audience opinion', 'Once the list is computed, two signals reorder it. Recommendations from the TMDb community («people who liked X also liked Y») lift a title by up to 20%, more the higher it appears on that list. The vote-adjusted rating, with the Bayesian formula from the IMDb top 250, <code>(v·R + m·C) / (v + m)</code>, acts as a small tie-breaker. The affinity percentage stays the same: the audience only decides the order.'
-                  '</p><p>A real example: with Breaking Bad, the top pick is Better Call Saul (49%, recommended by the audience). With Wednesday, Stranger Things comes first even though Sabrina has higher affinity.'),
+                  '</p><p>A real example: with Breaking Bad, the top pick is Better Call Saul (50%, recommended by the audience). With Wednesday, Stranger Things comes first even though Sabrina has higher affinity.'),
                  ('Speed', 'An inverted index compares one title with the whole catalogue in about a millisecond.'),
                  ('Extras', 'A desktop app with <code>tkinter</code> and 36 unit tests with <code>unittest</code>, which need no network and no keys.')],
-        weights=[('Genres', 3), ('Themes', 2), ('Direction', 2), ('Cast', 2), ('Synopsis', 1.5), ('Country', 1), ('Age and format', 1.25)],
+        weights=[('Genres', 3), ('Themes', 2), ('Direction', 2), ('Cast', 2), ('Synopsis', 1.5), ('Country', 1), ('Rating and format', 1.25)],
         f_h='The <em>frontend</em>',
         f_body=['A static site in plain HTML, CSS and JavaScript, with no frameworks, mobile-friendly and accessible: it works with the keyboard and respects <code>prefers-reduced-motion</code>.',
                 "Cloudflare Pages doesn't run Python, so <code>exportar_web.py</code> precomputes every recommendation as JSON in about 15 seconds, and the site only reads the block it needs.",
@@ -235,7 +238,7 @@ TXT = {
                 '<b>Language switcher</b> with 🇪🇸 ES / 🇺🇸 EN flags in the top bar; on mobile only the flags show.',
                 '<b>Search box</b> with a hint («For example, Stranger Things») that disappears when you tap, instead of a title already typed in.',
                 '<b>Explained recommendations</b>, with each title\'s ★ rating and a films or series filter.',
-                '<b>«Cómo decide»</b> (how it decides), which lights up the groups that match and includes an animated affinity meter.',
+                '<b>«How it decides»</b>, which lights up the groups that match and includes an animated affinity meter.',
                 '<b>«Esta noche»</b> (tonight), with a free-time bar that tells you how many films you have time to watch.',
                 '<b>Share links</b> such as <code>?t=Breaking Bad</code>.',
                 '<b>Its own icon</b> when you add the site to the iPhone home screen, with <code>apple-touch-icon</code> and <code>manifest</code>, and a reviewed mobile layout.'],
@@ -258,6 +261,11 @@ TXT = {
 }
 
 
+def qimg(name, lang):
+    """Captura de «¿Qué veo ahora?» en el idioma de la página (la web inglesa usa la versión /en/ de la app)."""
+    return 'img/qva3-%s%s' % ('en-' if lang == 'en' else '', name)
+
+
 def _fig(src, w, h, alt, cls='', bar=True, eager=False, url='queveoahora.pages.dev'):
     b = ('<span class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>%s</span></span>' % url) if bar else ''
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -266,6 +274,7 @@ def _fig(src, w, h, alt, cls='', bar=True, eager=False, url='queveoahora.pages.d
 
 def detail_main(lang, home, home_projects):
     t = TXT[lang]
+    url = 'queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev'
     tags = layers_html('qva', lang, 'wk-ly pj-ly')
     facts = ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts'])
     steps = ''.join('<li><span class="pj-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, h, p) for i, (h, p) in enumerate(t['steps']))
@@ -305,15 +314,15 @@ def detail_main(lang, home, home_projects):
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
-        _fig('img/qva2-portada-1440.webp', 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True), facts,
+        _fig(qimg('portada-1440.webp', lang), 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True, url=url), facts,
         t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']), t['p_end'],
         t['m_h'], t['m_lead'], steps, t['scale_h'], scale, t['scale_note'],
-        _fig('img/qva2-como-decide-1440.webp', 1440, 900, t['decide_alt']),
+        _fig(qimg('como-decide-1440.webp', lang), 1440, 900, t['decide_alt'], url=url),
         t['t_h'], titems,
         t['f_h'], fbody, ul(t['f_list']),
-        _fig('img/qva2-recomendaciones-1440.webp', 1440, 900, t['rec_alt']),
-        _fig('img/qva2-movil-600.webp', 600, 1298, t['mob_alt'][0], 'pj-phone', False),
-        _fig('img/qva2-movil-resultado-600.webp', 600, 1298, t['mob_alt'][1], 'pj-phone', False),
+        _fig(qimg('recomendaciones-1440.webp', lang), 1440, 900, t['rec_alt'], url=url),
+        _fig(qimg('movil-600.webp', lang), 600, 1298, t['mob_alt'][0], 'pj-phone', False),
+        _fig(qimg('movil-resultado-600.webp', lang), 600, 1298, t['mob_alt'][1], 'pj-phone', False),
         t['a_h'], t['a_lead'], ol, t['a_end'],
         t['r_h'], retos,
         t['s_h'], tags, btns, t['credit'], home_projects, t['back'])
