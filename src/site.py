@@ -23,9 +23,10 @@ URLS = {
     'cook': ('/cookies/', '/en/cookies/'),
     'gracias': ('/gracias/', '/en/thanks/'),
     'qva': ('/proyectos/que-veo-ahora/', '/en/projects/que-veo-ahora/'),
+    'ycm': ('/proyectos/yacomi/', '/en/projects/yacomi/'),
 }
 TOKENS = [('web', '1-aire-web-development.html'), ('aviso', '1-aire-aviso-legal.html'), ('priv', '1-aire-privacidad.html'),
-          ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('qva', '1-aire-que-veo-ahora.html'), ('home', '1-aire.html')]
+          ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('qva', '1-aire-que-veo-ahora.html'), ('ycm', '1-aire-yacomi.html'), ('home', '1-aire.html')]
 
 # Textos que las propuestas llevan solo en castellano dentro del marcado (se traducen en las paginas en ingles)
 EN_LITERALS = [
@@ -46,7 +47,8 @@ EN_LITERALS = [
 ]
 OG_ALT = {'home': ('Marcos Rodríguez, desarrollador de software Full Stack', 'Marcos Rodríguez, Full Stack software developer'),
           'web': ('M4rKitS.dev, desarrollo web para pequeños negocios', 'M4rKitS.dev, web development for small businesses'),
-          'qva': ('¿Qué veo ahora?, recomendador de Netflix con Python', '¿Qué veo ahora?, a Netflix recommender in Python')}
+          'qva': ('¿Qué veo ahora?, recomendador de Netflix con Python', '¿Qué veo ahora?, a Netflix recommender in Python'),
+          'ycm': ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')}
 
 JSONLD = {
     'home': lambda lang: {
@@ -73,6 +75,13 @@ JSONLD = {
         'url': SITE + URLS['qva'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.QVA_REPO,
         'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': '¿Qué veo ahora?', 'url': proyectos.QVA_WEB_EN if lang == 'en' else proyectos.QVA_WEB, 'inLanguage': ['es', 'en'], 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
         'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}},
+    'ycm': lambda lang: {
+        '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': 'YaComí',
+        'description': 'Full-stack food diary web app with a barcode scanner, Gemini AI and weight progress.' if lang == 'en' else 'Web app full stack de diario de comidas con escáner de códigos de barras, IA de Gemini y progreso de peso.',
+        'url': SITE + URLS['ycm'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.YCM_REPO,
+        'programmingLanguage': ['TypeScript', 'SQL'],
+        'targetProduct': {'@type': 'WebApplication', 'name': 'YaComí', 'url': proyectos.YCM_DEMO, 'inLanguage': 'es', 'applicationCategory': 'HealthApplication', 'operatingSystem': 'Web'},
+        'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}}
 }
 
 def absolutize(h):
@@ -213,12 +222,12 @@ def static_files(outdir, css_name, pages):
         shutil.copy(src, dst)
     shutil.copy(SRC + '/img/favicon.ico', outdir + '/favicon.ico')
     # 2) sitemap con alternativas de idioma
-    idx = [k for k in ('home', 'web', 'qva', 'aviso', 'priv', 'cook')]
+    idx = [k for k in ('home', 'web', 'ycm', 'qva', 'aviso', 'priv', 'cook')]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for k in idx:
         es_u, en_u = SITE + URLS[k][0], SITE + URLS[k][1]
         for loc in (es_u, en_u):
-            pr = '1.0' if k == 'home' and loc == es_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k == 'qva' else '0.3')))
+            pr = '1.0' if k == 'home' and loc == es_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k in ('qva', 'ycm') else '0.3')))
             xml.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>'
                        '<xhtml:link rel="alternate" hreflang="es" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                        '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>' % (loc, LASTMOD.get(k, LASTMOD_DEFAULT), pr, es_u, en_u, es_u))
@@ -239,6 +248,7 @@ The site has two sections, each available in Spanish and in English:
 
 - [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
 - [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
+- [YaComí](https://m4rkits.dev/en/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado), [code](https://github.com/M4rKitS/yacomi)).
 - [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
 - [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
 
@@ -278,7 +288,7 @@ HEADERS = """/*
 
 # Fecha de la última modificación de cada página (formato AAAA-MM-DD). Se actualiza al cambiar el contenido de esa página.
 LASTMOD_DEFAULT = '2026-11-05'
-LASTMOD = {'home': '2026-11-27', 'web': '2026-11-10', 'qva': '2026-11-27'}
+LASTMOD = {'home': '2026-11-27', 'web': '2026-11-10', 'qva': '2026-11-27', 'ycm': '2026-11-27'}
 
 REDIRECTS = """https://m4rkits.pages.dev/* https://m4rkits.dev/:splat 301
 /index.html / 301
@@ -312,7 +322,7 @@ def main(outdir):
         if lang == 'en':
             ES.update(common.EN)
         builders = [('home', d1.build_home), ('web', d1.build_web), ('aviso', lambda: d1.build_legal('aviso')),
-                    ('priv', lambda: d1.build_legal('priv')), ('cook', lambda: d1.build_legal('cook')), ('gracias', d1.build_gracias), ('qva', d1.build_proyecto)]
+                    ('priv', lambda: d1.build_legal('priv')), ('cook', lambda: d1.build_legal('cook')), ('gracias', d1.build_gracias), ('qva', d1.build_proyecto), ('ycm', lambda: d1.build_proyecto('ycm'))]
         for key, fn in builders:
             cap = fn()
             if lang == 'en' and key in ('aviso', 'priv', 'cook'):

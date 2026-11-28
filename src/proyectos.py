@@ -7,6 +7,10 @@ QVA = '1-aire-que-veo-ahora.html'   # se sustituye por /proyectos/que-veo-ahora/
 QVA_WEB = 'https://queveoahora.pages.dev'          # versión en castellano (Netflix España)
 QVA_WEB_EN = 'https://queveoahora.pages.dev/en/'   # versión en inglés (Netflix USA)
 QVA_REPO = 'https://github.com/M4rKitS/recomendador-netflix'
+YCM = '1-aire-yacomi.html'   # se sustituye por /proyectos/yacomi/ o /en/projects/yacomi/
+YCM_DEMO = 'https://yacomi.m4rkits.dev/invitado'
+YCM_APP = 'https://yacomi.m4rkits.dev'
+YCM_REPO = 'https://github.com/M4rKitS/yacomi'
 # Con qué está hecho cada proyecto, por capas (sustituye a las etiquetas sueltas)
 LAYERS = {
     'qva': {'es': [('Motor', 'Sistema de recomendación híbrido con Python, pandas, numpy, NLTK y TF-IDF'),
@@ -15,6 +19,12 @@ LAYERS = {
             'en': [('Engine', 'Hybrid recommender system with Python, pandas, numpy, NLTK and TF-IDF'),
                    ('Web', 'HTML, CSS and JavaScript with no frameworks, bilingual with i18n'),
                    ('Deployment', 'GitHub Actions and Cloudflare Pages')]},
+    'ycm': {'es': [('Frontend', 'React 19, TypeScript y Vite, mobile-first e instalable como app (PWA)'),
+                   ('Backend', 'Supabase (PostgreSQL) y Cloudflare Workers, con IA de Gemini'),
+                   ('Diseño', 'UX/UI y marca propia: logo, iconos y paleta')],
+            'en': [('Frontend', 'React 19, TypeScript and Vite, mobile-first and installable as an app (PWA)'),
+                   ('Backend', 'Supabase (PostgreSQL) and Cloudflare Workers, with Gemini AI'),
+                   ('Design', 'UX/UI and its own brand: logo, icons and palette')]},
     'own': {'es': [('Web', 'HTML, CSS y JavaScript en módulos'), ('Generador', 'Python, sin dependencias'), ('Publicación', 'Cloudflare Pages')],
             'en': [('Web', 'HTML, CSS and JavaScript modules'), ('Generator', 'Python, no dependencies'), ('Hosting', 'Cloudflare Pages')]},
     'tbh': {'es': [('Diseño', 'Identidad en verde salvia y formulario de contacto'), ('SEO', 'Blog para posicionar en Google y Google Analytics'),
@@ -32,6 +42,10 @@ def layers_html(key, lang, cls='wk-ly'):
 # Textos de la portada (tarjeta y sección). Van al diccionario de cada idioma.
 ES.update({
     'pj_title': 'Mis <em>proyectos</em>',
+    'ycm_t': 'YaComí', 'ycm_tag': 'Diario de comidas · web app full stack', 'qva_tag': 'Recomendador de Netflix con Python',
+    'ycm_d': 'Tu diario de comidas, sin complicaciones. Escanea el código, describe el plato o hazle una foto, y sigue con tu día.',
+    'ycm_d2': 'Una web app full stack que rehace desde cero una app de iOS que hice antes: funciona en cualquier móvil u ordenador, todo sincronizado, y mantenerla no cuesta nada.',
+    'ycm_cta': 'Ver proyecto', 'ycm_demo': 'Probar demo', 'ycm_code': 'Ver código',
     'qva_t': '¿Qué veo ahora?',
     'qva_d': 'Dime una película o serie que te encantó y te digo qué ver esta noche en Netflix, y por qué.',
     'qva_d2': 'Un motor híbrido que junta el parecido por contenido y la opinión del público, en dos versiones: en castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
@@ -41,6 +55,10 @@ ES.update({
 })
 EN.update({
     'pj_title': 'My <em>projects</em>',
+    'ycm_t': 'YaComí', 'ycm_tag': 'Food diary · full-stack web app', 'qva_tag': 'A Netflix recommender in Python',
+    'ycm_d': 'Your food diary, without the friction. Scan the barcode, describe the dish or snap a photo, and get on with your day.',
+    'ycm_d2': 'A full-stack web app that rebuilds an iOS app I made earlier from scratch: it works on any phone or computer, fully synced, and costs nothing to run.',
+    'ycm_cta': 'See project', 'ycm_demo': 'Try the demo', 'ycm_code': 'See the code',
     'qva_t': '¿Qué veo ahora?',
     'qva_d': "Tell me a film or series you loved and I'll tell you what to watch tonight on Netflix, and why.",
     'qva_d2': 'A hybrid engine that combines content similarity with audience opinion, in two versions: Spanish with the Netflix Spain catalogue and English with the Netflix USA one.',
@@ -55,25 +73,43 @@ def _ext(href, label, cls, icon='ur', flag=None):
     return '<a class="%s" href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (cls, href, pic, label)
 
 
+def _card(n, href, key, lang, img, links, url=None):
+    """Una tarjeta del montón. La barra (con el título del proyecto) es un botón que abre la tarjeta;
+    el contenido se despliega debajo. Sin JavaScript todas se ven abiertas."""
+    mock_bar = ('<span class="mock-bar"><i></i><i></i><i></i><span>%s</span></span>' % url) if url else ''
+    pid = 'pj-p-' + key
+    return (
+        '<li class="pj-li is-open"><article class="wk pj">'
+        '<button class="pj-bar" type="button" aria-expanded="true" aria-controls="%s"><span class="pj-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+        '<span class="pj-bt"><b>%%(%s_t)s</b><span>%%(%s_tag)s</span></span><span class="pj-chev" aria-hidden="true">%s</span></button>'
+        '<div class="pj-pane" id="%s"><div class="pj-in"><div class="pj-grid">'
+        '<div class="wk-body">'
+        '<h3 class="wk-m"><a class="wk-t" href="%s">%%(%s_t)s</a><span class="wk-d">%%(%s_d)s</span>'
+        '<span class="wk-d pj-d2">%%(%s_d2)s</span></h3>%s'
+        '<div class="pj-act"><a class="wk-cta" href="%s"><span>%%(%s_cta)s</span><i>%s</i></a>'
+        '<span class="pj-lks">%s</span></div></div>'
+        '<a class="wk-vis" href="%s" tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
+        '<img src="%s" alt="" width="1000" height="625" loading="lazy"></span></a>'
+        '</div></div></div></article></li>') % (pid, key, key, CHEV, pid, href, key, key, key, layers_html(key, lang), href, key,
+                                                ic('ur', 18), links, href, '' if url else ' pj-nobar', mock_bar, img)
+
+
+CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+
+
 def card_html(lang):
-    """Tarjeta del proyecto en la portada: misma pieza visual que las de /desarrollo-web/, con enlace a su página
-    y botones a las dos webs (primero la del idioma de la página) y al repositorio. La tarjeta entera lleva a la página de detalle."""
+    """Montón de tarjetas solapadas: la barra de cada una asoma con el título del proyecto y, al pulsarla,
+    esa tarjeta se abre y las demás se pliegan. Primero el más reciente, que empieza abierto."""
     es_web = _ext(QVA_WEB, '%(qva_web)s', 'pj-lk', flag='es')
     en_web = _ext(QVA_WEB_EN, '%(qva_web_en)s', 'pj-lk', flag='us')
     webs = en_web + es_web if lang == 'en' else es_web + en_web
-    return (
-        '<ul class="wl pjl"><li><article class="wk pj">'
-        '<a class="pj-cover" href="' + QVA + '" tabindex="-1" aria-hidden="true"></a>'
-        '<span class="wk-wm" aria-hidden="true">01</span>'
-        '<div class="wk-body">'
-        '<h3 class="wk-m"><a class="wk-t" href="' + QVA + '">%(qva_t)s</a><span class="wk-d">%(qva_d)s</span>'
-        '<span class="wk-d pj-d2">%(qva_d2)s</span></h3>'
-        + layers_html('qva', lang) +
-        '<div class="pj-act"><a class="wk-cta" href="' + QVA + '"><span>%(qva_cta)s</span><i>' + ic('ur', 18) + '</i></a>'
-        + '<span class="pj-lks">' + webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh') + '</span></div></div>'
-        '<span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>queveoahora.pages.dev</span></span>'
-        '<img src="img/qva2-portada-1000.webp" alt="" width="1000" height="625" loading="lazy"></span></span>'
-        '</article></li></ul>') % {k: ES[k] for k in ('qva_t', 'qva_d', 'qva_d2', 'qva_cta', 'qva_web', 'qva_web_en', 'qva_code')}
+    ycm_links = _ext(YCM_DEMO, '%(ycm_demo)s', 'pj-lk', 'link') + _ext(YCM_REPO, '%(ycm_code)s', 'pj-lk', 'gh')
+    html = ('<ul class="wl pjl pj-stack">'
+            + _card(1, YCM, 'ycm', lang, 'img/yacomi-portada-1000.webp', ycm_links)
+            + _card(2, QVA, 'qva', lang, 'img/qva2-portada-1000.webp', webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'), 'queveoahora.pages.dev')
+            + '</ul>')
+    keys = [k for k in ES if k.startswith(('qva_', 'ycm_'))]
+    return html % {k: ES[k] for k in keys}
 
 
 # ---------------------------------------------------------------- página de detalle
@@ -211,8 +247,8 @@ TXT = {
 }
 
 
-def _fig(src, w, h, alt, cls='', bar=True, eager=False):
-    b = '<span class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>queveoahora.pages.dev</span></span>' if bar else ''
+def _fig(src, w, h, alt, cls='', bar=True, eager=False, url='queveoahora.pages.dev'):
+    b = ('<span class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>%s</span></span>' % url) if bar else ''
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return '<figure class="pj-shot %s">%s<img src="%s" alt="%s" width="%d" height="%d" %s decoding="async"></figure>' % (cls, b, src, alt, w, h, load)
 
@@ -272,13 +308,264 @@ def detail_main(lang, home, home_projects):
         t['s_h'], tags, btns, t['credit'], home_projects, t['back'])
 
 
+
+# ---------------------------------------------------------------- YaComí
+LAYERS['ycm_full'] = {
+    'es': [('Frontend', 'React 19, TypeScript en modo estricto, Vite 8 y CSS escrito a mano, sin librería de componentes'),
+           ('Datos', 'Supabase (PostgreSQL) con inicio de sesión con Google y seguridad por filas'),
+           ('Servidor', 'Cloudflare Workers con archivos estáticos, en un subdominio propio'),
+           ('Escáner', 'barcode-detector con ZXing compilado a WebAssembly, servido por la propia app'),
+           ('Integraciones', 'Google Gemini, Open Food Facts, S-kaupat y Hevy'),
+           ('Herramientas', 'oxlint, Wrangler y Git/GitHub con commits convencionales en castellano')],
+    'en': [('Frontend', 'React 19, strict TypeScript, Vite 8 and hand-written CSS, with no component library'),
+           ('Data', 'Supabase (PostgreSQL) with Google sign-in and row-level security'),
+           ('Server', 'Cloudflare Workers with static assets, on its own subdomain'),
+           ('Scanner', 'barcode-detector with ZXing compiled to WebAssembly, served by the app itself'),
+           ('Integrations', 'Google Gemini, Open Food Facts, S-kaupat and Hevy'),
+           ('Tooling', 'oxlint, Wrangler and Git/GitHub with conventional commits in Spanish')]}
+
+ES.update({
+    'mt_ycm': 'YaComí · Diario de comidas, web app full stack | M4rKitS.dev',
+    'md_ycm': 'Web app full stack de diario de comidas: escáner de códigos de barras, IA de Gemini para describir platos y progreso de peso. React, TypeScript, Supabase y Cloudflare Workers, con demo pública sin registro.',
+})
+EN.update({
+    'mt_ycm': 'YaComí · Food diary, full-stack web app | M4rKitS.dev',
+    'md_ycm': 'Full-stack food diary web app: barcode scanner, Gemini AI to describe meals and weight progress. React, TypeScript, Supabase and Cloudflare Workers, with a public demo and no sign-up.',
+})
+
+TXT_YCM = {
+    'es': dict(
+        crumb=('Portfolio', 'Proyectos'),
+        h1='YaComí',
+        sub='Diario de comidas · web app full stack',
+        lead='Tu diario de comidas, sin complicaciones. Calorías, proteína y macros en unos toques: escanea el código, describe el plato o hazle una foto, y sigue con tu día.',
+        ctx='Proyecto personal hecho por mí de principio a fin: producto, UX/UI, marca, frontend, backend, base de datos, despliegue y documentación. La demo abre en modo invitado, sin registro y con un mes de datos de ejemplo.',
+        open='Probar demo', code='Ver código',
+        hero_alt='Tres pantallas de YaComí en el móvil: Progreso, Hoy y el escáner de códigos de barras',
+        facts=[('1.064', 'comidas migradas de iOS'), ('6', 'formas de apuntar una comida'), ('4', 'servicios integrados'), ('0 €', 'al mes de mantenimiento')],
+        p_h='El <em>problema</em>',
+        p_body=['Antes llevaba mis comidas con una app nativa de iOS que hice yo en SwiftUI y SwiftData. Solo funcionaba en mi iPhone, sin sincronización y sin versión para ordenador.',
+                'Decidí rehacerla desde cero como web app y revisar el producto entero: replanteé las secciones y añadí funciones nuevas en lugar de copiar la de iOS.',
+                'Antes de dejar la app antigua rescaté todos sus datos. Exporté la base SwiftData del iPhone a JSON y CSV y la migré a la nube: 79 alimentos, 1.064 comidas y el historial de peso y de medidas.',
+                'El resultado:'],
+        p_list=['funciona en <b>cualquier móvil u ordenador</b>, todo sincronizado;',
+                'se añade a la <b>pantalla de inicio</b> como una app, con manifest e iconos propios;',
+                '<b>mantenerla cuesta 0 €</b>: solo usa planes gratuitos (la API gratuita de Gemini, el plan gratis de Supabase y Cloudflare Workers).'],
+        u_h='Seis formas de <em>apuntar</em>',
+        u_lead='Cinco secciones (Hoy, Diario, Despensa, Progreso y Perfil) y un botón central «+» para añadir; en el ordenador, menú lateral completo. Al pulsar «+» eliges cómo:',
+        steps=[('Despensa', 'Eliges entre tus alimentos guardados.'),
+               ('Platos y recetas', 'Un plato o receta guardado, con sus totales calculados al momento.'),
+               ('Repetir', 'Vuelves a apuntar algo que comiste hace poco.'),
+               ('A mano', 'Lo apuntas tú directamente.'),
+               ('Con IA', 'Se lo describes, por ejemplo «un plato de lentejas con chorizo y un poco de pan». Gemini lo separa en alimentos con gramos y macros, y ajustas cada uno antes de guardar.'),
+               ('Escaneando', 'Lees el código de barras del envase con la cámara.')],
+        hoy_alt='Pantalla Hoy en el ordenador: calorías del día, macros y comidas, con el menú lateral',
+        e_h='Un escáner <em>fiable</em>',
+        e_lead='Está pensado para los supermercados finlandeses, así que busca en dos sitios a la vez y desconfía de lo que lee:',
+        e_list=['busca cada código <b>en paralelo</b> en Open Food Facts (base mundial) y en S-kaupat (supermercados S-Group de Finlandia), con tiempo límite;',
+                'comprueba el <b>dígito de control</b> EAN/UPC y prueba variantes del código;',
+                'exige <b>dos lecturas idénticas</b> antes de fiarse de un código;',
+                'usa la cámara a 1920×1080 con zoom y enfoque continuo para leer códigos pequeños;',
+                'descarta las fichas de S-kaupat de relleno o con todo a cero, por ejemplo cuando los kJ no cuadran con las kcal.'],
+        e_end='Si ninguna base tiene el producto, haces una foto de la tabla nutricional o subes una captura de otra app (por ejemplo, de K-Ruoka, la app de Kesko/K-Citymarket, que no tiene datos abiertos) y la IA rellena los valores. El producto se guarda con su código, así que la próxima vez aparece al instante.',
+        mob_alt=('Hoja «Añadir» en el móvil: momento del día y las seis formas de apuntar', 'Escáner en el móvil: producto encontrado en Open Food Facts, listo para revisar'),
+        t_h='Decisiones técnicas',
+        t_items=[('Ninguna clave en el navegador', 'Las claves de Gemini y Hevy son secretos de un Cloudflare Worker, que hace de proxy autenticado: cada llamada comprueba antes la sesión de Supabase. El Worker sirve la app y una pequeña API: <code>/api/ia</code>, <code>/api/etiqueta</code>, <code>/api/producto/:ean</code> y <code>/api/hevy/*</code>.'),
+                 ('Cada uno ve solo lo suyo', 'Supabase (Postgres) con inicio de sesión con Google, seguridad por filas (RLS) en todas las tablas, registros nuevos cerrados, una vista SQL de resumen diario y migraciones SQL versionadas.'),
+                 ('Capa de datos intercambiable', 'Una misma interfaz despacha a Supabase (usuario real) o a <code>localStorage</code> (invitado). Así el modo invitado reutiliza todas las pantallas sin tocarlas.'),
+                 ('El historial no se reescribe', 'Cada comida guarda una copia de sus valores por 100 g, así que editar un alimento no cambia lo que ya apuntaste, salvo que lo pidas.'),
+                 ('IA gratuita y robusta', 'Gemini devuelve JSON estructurado. Si un modelo responde 503 o está saturado, el Worker prueba otros de reserva.'),
+                 ('Despliegues sin pantallas rotas', 'Si tras publicar una versión nueva el navegador pide un archivo antiguo, la app se recarga sola una vez (<code>vite:preloadError</code>, con protección contra bucles).')],
+        f_h='Lo que <em>hace</em>',
+        f_list=['<b>Progreso</b>: tendencia de peso suavizada en lugar del ruido de cada día, ritmo semanal calculado según la báscula y según lo que comes (balance frente a mantenimiento), peso objetivo con fecha estimada y gráficas de peso y de calorías de la semana.',
+                '<b>Objetivos</b> de calorías (mínimo y máximo), proteína, carbohidratos y grasas, y un diario con los totales de cada día coloreados según el objetivo.',
+                '<b>Integración con Hevy</b>, la app de entrenamiento: tus entrenos aparecen junto a la alimentación, solo lectura.',
+                '<b>Racha diaria</b>, medidas corporales y botón de deshacer.'],
+        prog_alt='Pantalla Progreso en el ordenador: tendencia, ritmo semanal según la báscula y según lo que comes, objetivo y gráficas de peso y calorías',
+        d_h='Diseño y <em>marca</em>',
+        d_body=['Marca propia, hecha por mí: logo, símbolo, iconos de app (también maskable), favicon e imagen para redes. El diseño salió de comparar varias maquetas: estilo claro sobre crema, con petróleo y mandarina.',
+                'La interfaz está pensada para el pulgar: hojas que se deslizan desde abajo, menú con iconos y el botón «+» en el centro.'],
+        pal=[('Petróleo', '#073D37'), ('Mandarina', '#FF6500'), ('Crema', '#FFF6E8')],
+        g_h='Modo <em>invitado</em>',
+        g_lead='El modo invitado sirve para que cualquiera pueda probarla. El enlace <code>/invitado</code> entra sin registro y sin cuenta:',
+        g_steps=['Arranca con un mes de datos de ejemplo inventados: 20 alimentos, 30 días de comidas, pesos, platos y medidas.',
+                 'Todo se guarda solo en el navegador de esa persona (<code>localStorage</code>) y nunca toca el servidor ni los datos reales.',
+                 'Tiene «Empezar de cero» y «Poner datos de ejemplo», con confirmación y botón «Deshacer».',
+                 'Desactiva la IA, el lector de etiquetas, S-kaupat y Hevy, para no gastar la cuota.',
+                 'Si alguien sin permiso entra con Google, le explica que puede entrar como invitado.'],
+        r_h='Dos <em>retos</em>',
+        r_items=[('Safari volvía a pedir permiso de cámara',
+                  'En el iPhone, Safari pedía otra vez el permiso de la cámara cada vez que cambiabas de sección. La causa era un fallo de WebKit (bug 215884) que reinicia el permiso con los cambios de hash. Pasé la navegación a <code>history.pushState</code> y el permiso se mantiene.'),
+                 ('Migrar 1.064 comidas sin que cambiaran de día',
+                  'La app de iOS guardaba las fechas en UTC, así que las comidas cercanas a la medianoche podían caer en el día equivocado. Al migrar las corregí para que cuadraran con la medianoche local de Finlandia (UTC+2/+3) y, de paso, limpié los duplicados.')],
+        s_h='Con qué está <em>hecho</em>',
+        credit='Datos de productos de Open Food Facts y S-kaupat. Las capturas usan datos de ejemplo del modo invitado.',
+        back='Volver al portfolio',
+    ),
+    'en': dict(
+        crumb=('Portfolio', 'Projects'),
+        h1='YaComí',
+        sub='Food diary · full-stack web app',
+        lead='Your food diary, without the friction. Calories, protein and macros in a few taps: scan the barcode, describe the dish or snap a photo, and get on with your day.',
+        ctx='«YaComí» means «I already ate». A personal project I built end to end: product, UX/UI, brand, frontend, backend, database, deployment and documentation. The interface is in Spanish, and the demo opens in guest mode, with no sign-up and a month of sample data.',
+        open='Try the demo', code='See the code',
+        hero_alt='Three YaComí screens on a phone: Progress, Today and the barcode scanner',
+        facts=[('1,064', 'meals migrated from iOS'), ('6', 'ways to log a meal'), ('4', 'integrated services'), ('€0', 'a month to run')],
+        p_h='The <em>problem</em>',
+        p_body=['I used to log my meals with a native iOS app I built myself in SwiftUI and SwiftData. It only worked on my iPhone, with no sync and no desktop version.',
+                'I decided to rebuild it from scratch as a web app and rethink the whole product: I redesigned the sections and added new features instead of copying the iOS app.',
+                'Before leaving the old app behind I rescued all its data. I exported the SwiftData database from the iPhone to JSON and CSV and migrated it to the cloud: 79 foods, 1,064 meals and the weight and body measurement history.',
+                'The result:'],
+        p_list=['it works on <b>any phone or computer</b>, fully synced;',
+                'it can be added to the <b>home screen</b> as an app, with its own manifest and icons;',
+                '<b>it costs €0 to run</b>: it only uses free plans (the free Gemini API, the Supabase free plan and Cloudflare Workers).'],
+        u_h='Six ways to <em>log</em>',
+        u_lead='Five sections (Today, Diary, Pantry, Progress and Profile) and a central «+» button to add; on a computer, a full side menu. Tap «+» and choose how:',
+        steps=[('Pantry', 'Pick from your saved foods.'),
+               ('Dishes and recipes', 'A saved dish or recipe, with its totals worked out on the spot.'),
+               ('Repeat', 'Log again something you ate recently.'),
+               ('By hand', 'Enter it yourself.'),
+               ('With AI', 'Describe it, for example «a plate of lentils with chorizo and a bit of bread». Gemini splits it into foods with grams and macros, and you adjust each one before saving.'),
+               ('Scanning', 'Read the barcode on the pack with the camera.')],
+        hoy_alt='The Today screen on a computer: calories for the day, macros and meals, with the side menu',
+        e_h='A <em>reliable</em> scanner',
+        e_lead='It is designed for Finnish supermarkets, so it searches two places at once and does not trust what it reads at first:',
+        e_list=['it looks up every code <b>in parallel</b> in Open Food Facts (worldwide database) and S-kaupat (S-Group supermarkets in Finland), with a time limit;',
+                'it checks the EAN/UPC <b>check digit</b> and tries variants of the code;',
+                'it requires <b>two identical reads</b> before trusting a code;',
+                'it uses the camera at 1920×1080 with zoom and continuous focus to read small codes;',
+                'it discards S-kaupat entries that are placeholders or all zeros, for example when the kJ do not match the kcal.'],
+        e_end='If no database has the product, you take a photo of the nutrition table or upload a screenshot from another app (for example K-Ruoka, the Kesko/K-Citymarket app, which has no open data) and the AI fills in the values. The product is saved with its code, so next time it shows up instantly.',
+        mob_alt=('The «Añadir» (add) sheet on a phone: time of day and the six ways to log', 'The scanner on a phone: a product found in Open Food Facts, ready to review'),
+        t_h='Technical decisions',
+        t_items=[('No keys in the browser', 'The Gemini and Hevy keys are secrets of a Cloudflare Worker that acts as an authenticated proxy: every call checks the Supabase session first. The Worker serves the app and a small API: <code>/api/ia</code>, <code>/api/etiqueta</code>, <code>/api/producto/:ean</code> and <code>/api/hevy/*</code>.'),
+                 ('Everyone sees only their own data', 'Supabase (Postgres) with Google sign-in, row-level security (RLS) on every table, new sign-ups closed, a SQL view for the daily summary and versioned SQL migrations.'),
+                 ('Swappable data layer', 'One interface dispatches to Supabase (real user) or to <code>localStorage</code> (guest). That way guest mode reuses every screen without touching them.'),
+                 ('History is never rewritten', 'Each meal keeps a copy of its values per 100 g, so editing a food does not change what you already logged, unless you ask it to.'),
+                 ('Free, robust AI', 'Gemini returns structured JSON. If a model answers 503 or is overloaded, the Worker tries fallback models.'),
+                 ('Deploys without broken screens', 'If, after a new version goes live, the browser asks for an old file, the app reloads itself once (<code>vite:preloadError</code>, with loop protection).')],
+        f_h='What it <em>does</em>',
+        f_list=['<b>Progress</b>: a smoothed weight trend instead of the day-to-day noise, a weekly pace calculated from the scale and from what you eat (balance against maintenance), a target weight with an estimated date and weekly weight and calorie charts.',
+                '<b>Goals</b> for calories (minimum and maximum), protein, carbs and fat, and a diary with each day\'s totals coloured against the goal.',
+                '<b>Hevy integration</b>, the workout app: your workouts appear next to your food, read only.',
+                '<b>Daily streak</b>, body measurements and an undo button.'],
+        prog_alt='The Progress screen on a computer: trend, weekly pace from the scale and from what you eat, target and weight and calorie charts',
+        d_h='Design and <em>brand</em>',
+        d_body=['Its own brand, made by me: logo, symbol, app icons (maskable too), favicon and social image. The design came from comparing several mock-ups: a light style on cream, with petrol and tangerine.',
+                'The interface is built for the thumb: sheets that slide up from the bottom, an icon menu and the «+» button in the middle.'],
+        pal=[('Petrol', '#073D37'), ('Tangerine', '#FF6500'), ('Cream', '#FFF6E8')],
+        g_h='Guest <em>mode</em>',
+        g_lead='Guest mode lets anyone try it. The <code>/invitado</code> link gets in with no sign-up and no account:',
+        g_steps=['It starts with a month of made-up sample data: 20 foods, 30 days of meals, weights, dishes and measurements.',
+                 'Everything is stored only in that person\'s browser (<code>localStorage</code>) and never touches the server or the real data.',
+                 'It has «Empezar de cero» (start from scratch) and «Poner datos de ejemplo» (load sample data), with confirmation and an «Deshacer» (undo) button.',
+                 'It turns off the AI, the label reader, S-kaupat and Hevy, so the quota is not used up.',
+                 'If someone without access signs in with Google, it explains they can come in as a guest.'],
+        r_h='Two <em>challenges</em>',
+        r_items=[('Safari kept asking for camera permission',
+                  'On the iPhone, Safari asked for camera permission again every time you changed section. The cause was a WebKit bug (215884) that resets the permission on hash changes. I moved navigation to <code>history.pushState</code> and the permission now sticks.'),
+                 ('Migrating 1,064 meals without them changing day',
+                  'The iOS app stored dates in UTC, so meals close to midnight could land on the wrong day. During the migration I corrected them to match local midnight in Finland (UTC+2/+3) and cleaned up duplicates along the way.')],
+        s_h='What it is <em>built with</em>',
+        credit='Product data from Open Food Facts and S-kaupat. The screenshots use sample data from guest mode.',
+        back='Back to the portfolio',
+    ),
+}
+
+
+def detail_ycm(lang, home, home_projects):
+    t = TXT_YCM[lang]
+    facts = ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts'])
+    steps = ''.join('<li><span class="pj-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, h, p) for i, (h, p) in enumerate(t['steps']))
+    ul = lambda items: '<ul class="pj-ul">' + ''.join('<li>%s</li>' % x for x in items) + '</ul>'
+    ol = '<ol class="pj-ol">' + ''.join('<li><span>%s</span></li>' % x for x in t['g_steps']) + '</ol>'
+    titems = ''.join('<div class="pj-ti"><h3>%s</h3><p>%s</p></div>' % x for x in t['t_items'])
+    retos = ''.join('<li><h3>%s</h3><p>%s</p></li>' % r for r in t['r_items'])
+    pal = '<ul class="pj-pal">' + ''.join('<li><i style="background:%s"></i><b>%s</b><span>%s</span></li>' % (c, n, c) for n, c in t['pal']) + '</ul>'
+    og = '<a class="og" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span>%s</a>'
+    btns = ('<div class="pj-btns"><a class="gb" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span><i>%s</i></a>%s</div>') % (
+        YCM_DEMO, t['open'], ic('ur', 18), og % (YCM_REPO, t['code'], ic('gh', 18)))
+    url = 'yacomi.m4rkits.dev'
+    return (
+        '<article class="pj-pg pj-ycm">'
+        '<header class="pj-hero"><div class="pj-w1">'
+        '<nav class="pj-bc" aria-label="Breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><a href="%s">%s</a></nav>'
+        '<h1>%s</h1><p class="pj-sub">%s</p><p class="pj-lead">%s</p><p class="pj-ctx">%s</p>%s</div>'
+        '<div class="pj-w2">%s</div>'
+        '<ul class="pj-facts pj-w2">%s</ul></header>'
+        '<section class="pj-s pj-w1"><h2>%s</h2>%s%s</section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><ol class="pj-steps">%s</ol></section>'
+        '<div class="pj-w2 pj-gal">%s</div>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s<p>%s</p></section>'
+        '<div class="pj-w2 pj-gal"><div class="pj-phones">%s%s</div></div>'
+        '<section class="pj-s pj-w1"><div class="pj-tech"><h2>%s</h2>%s</div></section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2>%s</section>'
+        '<div class="pj-w2 pj-gal">%s</div>'
+        '<section class="pj-s pj-w1"><h2>%s</h2>%s%s</section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s</section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><ul class="pj-rt">%s</ul></section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2>%s%s'
+        '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
+        '</article>') % (
+        home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
+        _fig('img/yacomi-portada-1440.webp', 1440, 810, t['hero_alt'], 'pj-hero-img pj-cream', bar=False, eager=True), facts,
+        t['p_h'], ''.join('<p>%s</p>' % x for x in t['p_body']), ul(t['p_list']),
+        t['u_h'], t['u_lead'], steps,
+        _fig('img/yacomi-escritorio-hoy-1440.webp', 1440, 900, t['hoy_alt'], url=url),
+        t['e_h'], t['e_lead'], ul(t['e_list']), t['e_end'],
+        _fig('img/yacomi-movil-anadir-600.webp', 600, 1298, t['mob_alt'][0], 'pj-phone', False),
+        _fig('img/yacomi-movil-escaner-600.webp', 600, 1298, t['mob_alt'][1], 'pj-phone', False),
+        t['t_h'], titems,
+        t['f_h'], ul(t['f_list']),
+        _fig('img/yacomi-escritorio-progreso-1440.webp', 1440, 900, t['prog_alt'], url=url),
+        t['d_h'], ''.join('<p>%s</p>' % x for x in t['d_body']), pal,
+        t['g_h'], t['g_lead'], ol,
+        t['r_h'], retos,
+        t['s_h'], layers_html('ycm_full', lang, 'wk-ly pj-ly'), btns, t['credit'], home_projects, t['back'])
+
 CSS = r"""
+/* montón de tarjetas solapadas: cada barra asoma con el título y, al pulsarla, esa tarjeta se abre */
+.pj-stack{--bh:60px;--ov:20px;gap:0}
+.pj-li{position:relative}
+.pj-li+.pj-li{margin-top:calc(var(--ov) * -1)}
+.pj-li:nth-child(1){z-index:1}.pj-li:nth-child(2){z-index:2}.pj-li:nth-child(3){z-index:3}.pj-li:nth-child(4){z-index:4}
+.wk.pj{display:block;min-height:0;padding-bottom:var(--ov);box-shadow:0 -14px 30px -24px rgba(11,31,58,.45),0 30px 50px -40px rgba(11,31,58,.55)}
+.pj-li:last-child .wk.pj{padding-bottom:0}
+.pj-bar{position:relative;z-index:3;display:flex;align-items:center;gap:14px;width:100%;height:var(--bh);padding:0 18px 0 22px;border:0;border-bottom:1px solid transparent;background:rgba(255,255,255,.72);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .3s,border-color .3s}
+.is-open .pj-bar{border-bottom-color:#DCE3EE;cursor:default}
+.pj-bar:hover{background:#fff}
+.pj-bar:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:30px}
+.pj-dots{display:flex;gap:7px;flex:none}
+.pj-dots i{width:11px;height:11px;border-radius:50%}
+.pj-dots i:nth-child(1){background:#FF6159}.pj-dots i:nth-child(2){background:#FFBD2E}.pj-dots i:nth-child(3){background:#28C941}
+.pj-bt{flex:1;min-width:0;max-width:520px;margin:0 auto;display:flex;justify-content:center;align-items:baseline;gap:10px;padding:7px 18px;border-radius:99px;background:#EEF2F8;border:1px solid #DFE5EF;white-space:nowrap;overflow:hidden}
+.pj-bt b{font-weight:600;font-size:.97rem;color:var(--ink)}
+.pj-bt span{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88rem;color:#566579}
+.pj-chev{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #DFE5EF;color:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.pj-bar:hover .pj-chev{background:var(--ink);color:#fff}
+.is-open .pj-chev{transform:rotate(180deg);opacity:.45}
+.is-open .pj-bar:hover .pj-chev{background:#fff;color:var(--ink)}
+.pj-pane{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.is-open .pj-pane{grid-template-rows:1fr}
+.pj-in{min-height:0;overflow:hidden}
+.pj-grid{display:grid;grid-template-columns:minmax(0,1fr);opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.is-open .pj-grid{opacity:1;transform:none;transition-delay:.12s}
+@media(min-width:700px){.pj-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:330px}}
+.pj-li:not(.is-open) .wk.pj{background:linear-gradient(140deg,#F8FAFD,#EEF3FB)}
+a.wk-vis{text-decoration:none}
+.wk.pj::before{top:var(--bh)}
+.pj-nobar{background:#FFF6E8}
+.pj-nobar img{display:block}
+@media(max-width:699px){.pj-stack{--bh:54px;--ov:18px}.pj-bar{padding:0 12px 0 16px;gap:10px}.pj-bt{padding:6px 12px;justify-content:flex-start}.pj-bt span{display:none}.pj-chev{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.pj-pane,.pj-grid,.pj-chev{transition:none}}
+html[data-theme=dark] .pj-bar{background:rgba(15,26,48,.8)}
+html[data-theme=dark] .is-open .pj-bar{border-bottom-color:rgba(255,255,255,.1)}
+html[data-theme=dark] .pj-bt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .pj-bt span{color:var(--muted)}
+html[data-theme=dark] .pj-chev{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+html[data-theme=dark] .pj-li:not(.is-open) .wk.pj{background:linear-gradient(140deg,#0F1A30,#12244A)}
 /* proyectos propios: sección de la portada (misma tarjeta que en desarrollo web) */
 .pjl{margin-top:44px}
-.wk.pj{cursor:default}
-.pj-cover{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.pj .wk-body,.pj .wk-vis{pointer-events:none}
-.pj .wk-body a{pointer-events:auto;position:relative;z-index:2}
 .pj .wk-m{margin:0;font:inherit}
 .pj a.wk-t{text-decoration:none}
 .pj a.wk-t:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
@@ -288,7 +575,8 @@ CSS = r"""
 .wk-ly b{font-weight:600;color:var(--ink)}
 .wk-ly .r>span{color:#566579}
 .pj-ly{max-width:none;margin-bottom:6px}
-.pj-ly .r{grid-template-columns:8em minmax(0,1fr);padding:14px 0;font-size:1.04rem}
+.pj-ly .r{grid-template-columns:8.6em minmax(0,1fr);padding:14px 0;font-size:1.04rem}
+@media(max-width:520px){.wk-ly.pj-ly .r{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 0}}
 @media(max-width:420px){.wk-ly .r{grid-template-columns:5.6em minmax(0,1fr);gap:10px}}
 html[data-theme=dark] .wk-ly,html[data-theme=dark] .wk-ly .r{border-color:rgba(255,255,255,.12)}
 html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
@@ -377,6 +665,12 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-rt p{margin:0;font-size:.98rem;line-height:1.6}
 .pj-d2{margin-top:8px !important;font-size:1rem !important;color:#566579 !important}
 html[data-theme=dark] .pj-d2{color:var(--muted) !important}
+.pj-cream{background:#FFF6E8}
+.pj-pal{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pj-pal li{display:grid;gap:2px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pj-pal i{display:block;height:64px;border-radius:12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(11,31,58,.1)}
+.pj-pal b{font-weight:600;color:var(--ink)}
+.pj-pal span{font:500 .85rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
 .pj-credit{margin-top:28px !important;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem !important;color:var(--muted)}
 .pj-back{display:inline-block;margin-top:6px;color:var(--acc);font-weight:500;text-decoration:none}
 .pj-back:hover{text-decoration:underline;text-underline-offset:3px}

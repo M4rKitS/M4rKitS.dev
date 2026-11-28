@@ -6,6 +6,7 @@ The site has two sections, each available in Spanish and in English:
 
 - [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
 - [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
+- [YaComí](https://m4rkits.dev/en/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado), [code](https://github.com/M4rKitS/yacomi)).
 - [¿Qué veo ahora?](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
 - [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
 

@@ -8,6 +8,7 @@ import { initCardHighlight } from './cards.js';
 import { initCerts } from './certs.js';
 import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
+import { initStack } from './stack.js';
 
 initLangSwitch();
 initShine();
@@ -18,3 +19,4 @@ initCardHighlight();
 initCerts();
 initTheme();
 initMotion();
+initStack();

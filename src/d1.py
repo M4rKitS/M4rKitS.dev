@@ -1686,12 +1686,18 @@ def build_notfound():
     return page_data(body % values(), 'basic', meta=dict(t='mt_gracias', d='md_gracias', img='https://m4rkits.dev/img/og-portfolio.png?v=2', alt='M4rKitS.dev'))
 
 
+PROJ_META = {
+    'qva': (proyectos.detail_main, 'https://m4rkits.dev/img/og-que-veo-ahora-2.jpg', '¿Qué veo ahora?, recomendador de Netflix con Python'),
+    'ycm': (proyectos.detail_ycm, 'https://m4rkits.dev/img/og-yacomi.jpg', 'YaComí, diario de comidas: web app full stack'),
+}
+
+
 def build_proyecto(key='qva'):
     lang = ONLY_LANG or 'es'
-    main = proyectos.detail_main(lang, HOME, HOME + '#proyectos')
+    fn, img, alt = PROJ_META[key]
+    main = fn(lang, HOME, HOME + '#proyectos')
     body = '<div class="frame">' + (header('proj') % values()) + '<main>' + main + '</main>' + (footer('proj') % values()) + '</div>'
-    return page_data(body, 'basic', meta=dict(t='mt_qva', d='md_qva', img='https://m4rkits.dev/img/og-que-veo-ahora-2.jpg',
-                                              alt='¿Qué veo ahora?, recomendador de Netflix con Python'))
+    return page_data(body, 'basic', meta=dict(t='mt_' + key, d='md_' + key, img=img, alt=alt))
 
 
 if __name__ == '__main__':
