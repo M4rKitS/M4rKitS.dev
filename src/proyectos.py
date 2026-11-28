@@ -73,15 +73,18 @@ def _ext(href, label, cls, icon='ur', flag=None):
     return '<a class="%s" href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (cls, href, pic, label)
 
 
-def _card(n, href, key, lang, img, links, url=None):
+def _card(n, href, key, lang, img, links, url=None, thumbs=()):
     """Una tarjeta del montón. La barra (con el título del proyecto) es un botón que abre la tarjeta;
     el contenido se despliega debajo. Sin JavaScript todas se ven abiertas."""
     mock_bar = ('<span class="mock-bar"><i></i><i></i><i></i><span>%s</span></span>' % url) if url else ''
     pid = 'pj-p-' + key
+    # vista previa que se ve con la tarjeta cerrada: una tira de capturas pequeñas
+    peek = ''.join('<img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">' % t for t in thumbs)
     return (
         '<li class="pj-li is-open"><article class="wk pj">'
         '<button class="pj-bar" type="button" aria-expanded="true" aria-controls="%s"><span class="pj-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
         '<span class="pj-bt"><b>%%(%s_t)s</b><span>%%(%s_tag)s</span></span><span class="pj-chev" aria-hidden="true">%s</span></button>'
+        '<div class="pj-peekw"><div class="pj-in"><div class="pj-peek" aria-hidden="true">%s</div></div></div>'
         '<div class="pj-pane" id="%s"><div class="pj-in"><div class="pj-grid">'
         '<div class="wk-body">'
         '<h3 class="wk-m"><a class="wk-t" href="%s">%%(%s_t)s</a><span class="wk-d">%%(%s_d)s</span>'
@@ -90,10 +93,17 @@ def _card(n, href, key, lang, img, links, url=None):
         '<span class="pj-lks">%s</span></div></div>'
         '<a class="wk-vis" href="%s" tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
         '<img src="%s" alt="" width="1000" height="625" loading="lazy"></span></a>'
-        '</div></div></div></article></li>') % (pid, key, key, CHEV, pid, href, key, key, key, layers_html(key, lang), href, key,
+        '</div></div></div></article></li>') % (pid, key, key, CHEV, peek, pid, href, key, key, key, layers_html(key, lang), href, key,
                                                 ic('ur', 18), links, href, '' if url else ' pj-nobar', mock_bar, img)
 
 
+# miniaturas de la vista previa (alto real 300 px, se muestran a 150; en el móvil, a 110)
+THUMBS = {
+    'ycm': [('img/mini-yacomi-1.webp', 533, 300), ('img/mini-yacomi-2.webp', 480, 300), ('img/mini-yacomi-3.webp', 240, 300),
+            ('img/mini-yacomi-4.webp', 240, 300), ('img/mini-yacomi-5.webp', 480, 300)],
+    'qva': [('img/mini-qva-1.webp', 480, 300), ('img/mini-qva-2.webp', 240, 300), ('img/mini-qva-3.webp', 480, 300),
+            ('img/mini-qva-4.webp', 240, 300), ('img/mini-qva-5.webp', 480, 300)],
+}
 CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
 
 
@@ -105,8 +115,8 @@ def card_html(lang):
     webs = en_web + es_web if lang == 'en' else es_web + en_web
     ycm_links = _ext(YCM_DEMO, '%(ycm_demo)s', 'pj-lk', 'link') + _ext(YCM_REPO, '%(ycm_code)s', 'pj-lk', 'gh')
     html = ('<ul class="wl pjl pj-stack">'
-            + _card(1, YCM, 'ycm', lang, 'img/yacomi-portada-1000.webp', ycm_links)
-            + _card(2, QVA, 'qva', lang, 'img/qva2-portada-1000.webp', webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'), 'queveoahora.pages.dev')
+            + _card(1, YCM, 'ycm', lang, 'img/yacomi-portada-1000.webp', ycm_links, thumbs=THUMBS['ycm'])
+            + _card(2, QVA, 'qva', lang, 'img/qva2-portada-1000.webp', webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'), 'queveoahora.pages.dev', THUMBS['qva'])
             + '</ul>')
     keys = [k for k in ES if k.startswith(('qva_', 'ycm_'))]
     return html % {k: ES[k] for k in keys}
@@ -545,6 +555,13 @@ CSS = r"""
 .pj-bar:hover .pj-chev{background:var(--ink);color:#fff}
 .is-open .pj-chev{transform:rotate(180deg)}
 .pj-pane{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.pj-peekw{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.is-open .pj-peekw{grid-template-rows:0fr}
+.pj-peek{position:relative;display:flex;gap:14px;padding:18px 22px 22px;overflow:hidden;cursor:pointer;transition:opacity .35s;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+.is-open .pj-peek{opacity:0}
+.pj-peek img{flex:none;display:block;width:auto;height:150px;border-radius:12px;box-shadow:0 14px 24px -16px rgba(11,31,58,.55),0 0 0 1px rgba(11,31,58,.08);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pj-li:not(.is-open):hover .pj-peek img{transform:translateY(-4px)}
+.pj-li:not(.is-open):hover .pj-peek img:nth-child(2){transition-delay:.04s}.pj-li:not(.is-open):hover .pj-peek img:nth-child(3){transition-delay:.08s}.pj-li:not(.is-open):hover .pj-peek img:nth-child(4){transition-delay:.12s}
 .is-open .pj-pane{grid-template-rows:1fr}
 .pj-in{min-height:0;overflow:hidden}
 .pj-grid{display:grid;grid-template-columns:minmax(0,1fr);opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -555,9 +572,9 @@ a.wk-vis{text-decoration:none}
 .wk.pj::before{top:var(--bh)}
 .pj-nobar{background:#FFF6E8}
 .pj-nobar img{display:block}
-@media(max-width:699px){.pj-stack{--bh:54px;--ov:18px}.pj-bar{padding:0 12px 0 16px;gap:10px}.pj-bt{padding:6px 12px;justify-content:flex-start}.pj-bt span{display:none}.pj-chev{width:30px;height:30px}}
-@media(prefers-reduced-motion:reduce){.pj-pane,.pj-grid,.pj-chev{transition:none}}
-.pj-init .pj-pane,.pj-init .pj-grid,.pj-init .pj-chev{transition:none !important}
+@media(max-width:699px){.pj-peek{gap:10px;padding:14px 16px 18px}.pj-peek img{height:110px;border-radius:10px}.pj-stack{--bh:54px;--ov:18px}.pj-bar{padding:0 12px 0 16px;gap:10px}.pj-bt{padding:6px 12px;justify-content:flex-start}.pj-bt span{display:none}.pj-chev{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.pj-pane,.pj-grid,.pj-chev,.pj-peekw,.pj-peek,.pj-peek img{transition:none}}
+.pj-init .pj-pane,.pj-init .pj-grid,.pj-init .pj-chev,.pj-init .pj-peekw,.pj-init .pj-peek{transition:none !important}
 html[data-theme=dark] .pj-bar{background:rgba(15,26,48,.8)}
 html[data-theme=dark] .is-open .pj-bar{border-bottom-color:rgba(255,255,255,.1)}
 html[data-theme=dark] .pj-bt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}

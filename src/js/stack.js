@@ -42,7 +42,15 @@ export function initStack() {
     li.querySelector('.pj-bar').addEventListener('click', function () {
       toggle(li);
     });
-    li.querySelector('.pj-pane').addEventListener('transitionend', function (e) {
+    // la tira de capturas de una tarjeta cerrada también la abre
+    var peek = li.querySelector('.pj-peek');
+    if (peek) {
+      peek.addEventListener('click', function () {
+        if (!li.classList.contains('is-open')) toggle(li);
+      });
+    }
+    var pane = li.querySelector('.pj-pane');
+    pane.addEventListener('transitionend', function (e) {
       if (e.target === e.currentTarget && e.propertyName === 'grid-template-rows') refresh();
     });
   });
