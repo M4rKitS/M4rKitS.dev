@@ -1,5 +1,5 @@
 /* Selector ES/EN: marca el idioma activo y lleva a la misma página en el otro idioma. */
-import { lang } from './i18n.js?v=1410f237';
+import { lang } from './i18n.js?v=0cf1722c';
 
 export function initLangSwitch() {
   document.querySelectorAll('.lang button').forEach(function (b) {

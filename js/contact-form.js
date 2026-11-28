@@ -1,5 +1,5 @@
 /* Formulario de contacto: validación, envío con EmailJS y enlace de WhatsApp con el mensaje del idioma y del plan. */
-import { tx, lang, cfg } from './i18n.js?v=1410f237';
+import { tx, lang, cfg } from './i18n.js?v=0cf1722c';
 export function initContactForm() {
   var f = document.getElementById('contact-form');
   if (!f) return;

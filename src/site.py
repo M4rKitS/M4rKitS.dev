@@ -189,7 +189,7 @@ def render(lang, key, cap, css_name, noindex=False):
            '<link rel="icon" href="/img/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">\n'
            '<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">\n'
            '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">\n<meta name="theme-color" content="#DAE1EB">\n'
-           "<script>try{if(localStorage.getItem('prop_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>\n"
+           "<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('prop_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>\n"
            '<link rel="preload" href="/fonts/barlow-normal-latin-400.woff2" as="font" type="font/woff2" crossorigin>\n'
            '<link rel="preload" href="/fonts/barlow-normal-latin-600.woff2" as="font" type="font/woff2" crossorigin>\n'
            '<link rel="stylesheet" href="/css/%s">\n%s%s</head>\n<body>\n%s\n%s\n</body>\n</html>\n') % (

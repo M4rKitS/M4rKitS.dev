@@ -75,14 +75,15 @@ def _ext(href, label, cls, icon='ur', flag=None):
 
 def _card(n, href, key, lang, img, links, url=None, thumbs=()):
     """Una tarjeta del montón. La barra (con el título del proyecto) es un botón que abre la tarjeta;
-    el contenido se despliega debajo. Sin JavaScript todas se ven abiertas."""
+    el contenido se despliega debajo. Sin JavaScript (html sin la clase js) todas se ven abiertas."""
     mock_bar = ('<span class="mock-bar"><i></i><i></i><i></i><span>%s</span></span>' % url) if url else ''
     pid = 'pj-p-' + key
+    opened = n == 1   # la primera llega abierta; las demás, plegadas desde el HTML (sin saltos al cargar)
     # vista previa que se ve con la tarjeta cerrada: una tira de capturas pequeñas
     peek = ''.join('<img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">' % t for t in thumbs)
     return (
-        '<li class="pj-li is-open"><article class="wk pj">'
-        '<button class="pj-bar" type="button" aria-expanded="true" aria-controls="%s"><span class="pj-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+        '<li class="pj-li%s"><article class="wk pj">'
+        '<button class="pj-bar" type="button" aria-expanded="%s" aria-controls="%s"><span class="pj-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
         '<span class="pj-bt"><b>%%(%s_t)s</b><span>%%(%s_tag)s</span></span><span class="pj-chev" aria-hidden="true">%s</span></button>'
         '<div class="pj-peekw"><div class="pj-in"><div class="pj-peek" aria-hidden="true">%s</div></div></div>'
         '<div class="pj-pane" id="%s"><div class="pj-in"><div class="pj-grid">'
@@ -93,7 +94,7 @@ def _card(n, href, key, lang, img, links, url=None, thumbs=()):
         '<span class="pj-lks">%s</span></div></div>'
         '<a class="wk-vis" href="%s" tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
         '<img src="%s" alt="" width="1000" height="625" loading="lazy"></span></a>'
-        '</div></div></div></article></li>') % (pid, key, key, CHEV, peek, pid, href, key, key, key, layers_html(key, lang), href, key,
+        '</div></div></div></article></li>') % (' is-open' if opened else '', 'true' if opened else 'false', pid, key, key, CHEV, peek, pid, href, key, key, key, layers_html(key, lang), href, key,
                                                 ic('ur', 18), links, href, '' if url else ' pj-nobar', mock_bar, img)
 
 
@@ -574,6 +575,9 @@ a.wk-vis{text-decoration:none}
 .pj-nobar img{display:block}
 @media(max-width:699px){.pj-peek{gap:10px;padding:14px 16px 18px}.pj-peek img{height:110px;border-radius:10px}.pj-stack{--bh:54px;--ov:18px}.pj-bar{padding:0 12px 0 16px;gap:10px}.pj-bt{padding:6px 12px;justify-content:flex-start}.pj-bt span{display:none}.pj-chev{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.pj-pane,.pj-grid,.pj-chev,.pj-peekw,.pj-peek,.pj-peek img{transition:none}}
+html:not(.js) .pj-pane{grid-template-rows:1fr}
+html:not(.js) .pj-peekw{grid-template-rows:0fr}
+html:not(.js) .pj-grid{opacity:1;transform:none}
 .pj-init .pj-pane,.pj-init .pj-grid,.pj-init .pj-chev,.pj-init .pj-peekw,.pj-init .pj-peek{transition:none !important}
 html[data-theme=dark] .pj-bar{background:rgba(15,26,48,.8)}
 html[data-theme=dark] .is-open .pj-bar{border-bottom-color:rgba(255,255,255,.1)}

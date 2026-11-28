@@ -1,5 +1,6 @@
 /* Tarjetas de proyectos solapadas. Cada barra es un botón que abre o cierra su tarjeta, sin tocar las demás.
-   El HTML llega con todas abiertas, así se leen enteras aunque no cargue JavaScript; aquí se deja abierta solo la primera.
+   El HTML ya llega con la primera abierta y las demás plegadas, así la página no cambia de alto al cargar;
+   sin JavaScript (html sin la clase js) el CSS las muestra todas abiertas.
    Abrir o cerrar una tarjeta cambia el alto de la página, así que al terminar se avisa a ScrollTrigger para que recalcule
    dónde aparece cada bloque de más abajo (si no, se quedan invisibles hasta bajar cientos de píxeles de más). */
 export function initStack() {
@@ -35,10 +36,10 @@ export function initStack() {
     }, 320);
   }
 
-  // estado inicial sin animación: la página tiene su alto definitivo desde el principio
+  // estado inicial sin animación (por si acaso), y aria e inert al día
   list.classList.add('pj-init');
-  items.forEach(function (li, i) {
-    set(li, i === 0);
+  items.forEach(function (li) {
+    set(li, li.classList.contains('is-open'));
     li.querySelector('.pj-bar').addEventListener('click', function () {
       toggle(li);
     });

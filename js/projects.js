@@ -1,5 +1,5 @@
 /* Vista previa de proyectos: ventana con aviso de consentimiento antes de cargar contenido externo. */
-import { tx, lang } from './i18n.js?v=1410f237';
+import { tx, lang } from './i18n.js?v=0cf1722c';
 export function initProjects() {
   var wl = document.getElementById('wl');
   if (!wl) return;
