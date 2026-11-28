@@ -218,6 +218,7 @@ html{scroll-padding-top:96px}
 .chip svg{width:18px;height:18px;color:#6a3df0}
 .chip small{color:var(--muted);font-size:.82rem;font-weight:400}
 .b3{position:relative;display:block;overflow:hidden;border-radius:20px;background:#fff;text-decoration:none;aspect-ratio:4/3;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+html[data-theme=dark] .b3{background-color:#F1F4FA;background-image:linear-gradient(rgba(36,87,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(36,87,230,.07) 1px,transparent 1px);background-size:18px 18px}
 .b3 .mock-bar{padding:8px 11px}
 .b3 img{display:block;width:100%;height:calc(100% - 30px);object-fit:cover;object-position:top;border-radius:0;clip-path:inset(0 0 9% 0)}
 .b3 .go{position:absolute;left:14px;right:14px;bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 7px 6px 15px;border-radius:99px;background:var(--ink);box-shadow:0 10px 24px -10px rgba(11,31,58,.7);color:#fff;font-size:.95rem;font-weight:500;transition:transform .25s,background .25s}
