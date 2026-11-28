@@ -99,7 +99,7 @@ CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="curr
 
 def card_html(lang):
     """Montón de tarjetas solapadas: la barra de cada una asoma con el título del proyecto y, al pulsarla,
-    esa tarjeta se abre y las demás se pliegan. Primero el más reciente, que empieza abierto."""
+    esa tarjeta se abre o se cierra, sin tocar las demás. Primero el más reciente, que empieza abierto."""
     es_web = _ext(QVA_WEB, '%(qva_web)s', 'pj-lk', flag='es')
     en_web = _ext(QVA_WEB_EN, '%(qva_web_en)s', 'pj-lk', flag='us')
     webs = en_web + es_web if lang == 'en' else es_web + en_web
@@ -532,7 +532,7 @@ CSS = r"""
 .wk.pj{display:block;min-height:0;padding-bottom:var(--ov);box-shadow:0 -14px 30px -24px rgba(11,31,58,.45),0 30px 50px -40px rgba(11,31,58,.55)}
 .pj-li:last-child .wk.pj{padding-bottom:0}
 .pj-bar{position:relative;z-index:3;display:flex;align-items:center;gap:14px;width:100%;height:var(--bh);padding:0 18px 0 22px;border:0;border-bottom:1px solid transparent;background:rgba(255,255,255,.72);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .3s,border-color .3s}
-.is-open .pj-bar{border-bottom-color:#DCE3EE;cursor:default}
+.is-open .pj-bar{border-bottom-color:#DCE3EE}
 .pj-bar:hover{background:#fff}
 .pj-bar:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:30px}
 .pj-dots{display:flex;gap:7px;flex:none}
@@ -543,8 +543,7 @@ CSS = r"""
 .pj-bt span{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88rem;color:#566579}
 .pj-chev{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #DFE5EF;color:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
 .pj-bar:hover .pj-chev{background:var(--ink);color:#fff}
-.is-open .pj-chev{transform:rotate(180deg);opacity:.45}
-.is-open .pj-bar:hover .pj-chev{background:#fff;color:var(--ink)}
+.is-open .pj-chev{transform:rotate(180deg)}
 .pj-pane{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
 .is-open .pj-pane{grid-template-rows:1fr}
 .pj-in{min-height:0;overflow:hidden}
