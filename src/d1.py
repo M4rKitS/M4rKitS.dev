@@ -1072,8 +1072,73 @@ button.cc:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
 .cd-ico i.wide{width:44px}
 .cd-ico i.wide img{width:32px;height:20px}
 .gb:focus-visible,.dk:focus-visible,.og:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+/* servicios: qué hago y cómo trabajamos */
+.svc,.how{list-style:none;max-width:1040px;margin:34px auto 0;padding:0 20px;display:grid;gap:18px}
+.svc{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.svc>li{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 28px}
+.svc h3{margin:0 0 10px;font-size:1.6rem;font-weight:600;color:var(--acc)}
+.svc p{margin:0 0 18px;color:var(--muted);font-size:1.05rem;line-height:1.6}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.svc ul li{display:flex;gap:10px;align-items:center;color:var(--ink)}
+.svc ul svg{flex:none;width:18px;height:18px;color:var(--acc)}
+.how{counter-reset:how;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.how li{counter-increment:how;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.how li::before{content:counter(how);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#2457E6,#38BDF8);color:#fff;font-weight:600}
+.how h3{margin:14px 0 6px;font-size:1.15rem;font-weight:600;color:var(--ink)}
+.how p{margin:0;color:var(--muted);line-height:1.6}
 """
 
+
+
+# ---- página de servicios (webs y apps web). El inglés es el idioma principal; el español se traduce de él.
+SERV = {
+    'n_web': ('Services', 'Servicios'),
+    'btn_web': ('Websites and apps for your business', 'Webs y apps para tu negocio'),
+    'w_h1': ('Websites and web apps for your <em>business</em>', 'Webs y apps para tu <em>negocio</em>'),
+    'w_lead': ('Tell me what you need, we plan it together and I deliver a website or web app ready to use, in English or Spanish.',
+               'Me cuentas lo que necesitas, lo planteamos juntos y te entrego una web o una app lista para usar, en inglés o en español.'),
+    'w_btn1': ('See projects', 'Ver proyectos'), 'w_btn2': ('Tell me your idea', 'Cuéntame tu idea'),
+    'sv_title': ('What I <em>do</em>', 'Qué <em>hago</em>'),
+    'sv1_t': ('Websites', 'Webs'),
+    'sv1_d': ('Sites that explain what you do and bring you enquiries: fast, comfortable on a phone and ready to show up on Google.',
+              'Webs que explican lo que haces y te traen contactos: rápidas, cómodas en el móvil y preparadas para aparecer en Google.'),
+    'sv1_f1': ('One page or several', 'Una página o varias'), 'sv1_f2': ('Copy and design included', 'Diseño y textos incluidos'),
+    'sv1_f3': ('SEO basics and analytics', 'SEO básico y analítica'),
+    'sv2_t': ('Web apps', 'Apps web'),
+    'sv2_d': ('Tools that work like an app, straight from the browser, without going through an app store.',
+              'Herramientas que funcionan como una app desde el navegador, sin pasar por ninguna tienda de aplicaciones.'),
+    'sv2_f1': ('Installable on any phone', 'Se instalan en cualquier móvil'), 'sv2_f2': ('User accounts and database', 'Usuarios y base de datos'),
+    'sv2_f3': ('AI and external services when they help', 'IA y servicios externos cuando aportan'),
+    'pr_title': ('Projects you can <em>try</em>', 'Proyectos que puedes <em>probar</em>'),
+    'hw_title': ('How we <em>work</em>', 'Cómo <em>trabajamos</em>'),
+    'hw1_t': ('We talk', 'Hablamos'), 'hw1_d': ('You tell me what you need and what it is for.', 'Me cuentas qué necesitas y para qué.'),
+    'hw2_t': ('Quote', 'Presupuesto'), 'hw2_d': ('I send you a concrete figure and what it includes.', 'Te doy una cifra concreta y lo que incluye.'),
+    'hw3_t': ('Build', 'Desarrollo'), 'hw3_d': ('You see the progress and ask for changes before it is final.', 'Ves cómo avanza y pides cambios antes de darlo por cerrado.'),
+    'hw4_t': ('Launch', 'Entrega'), 'hw4_d': ('We publish it and, if you want, I keep maintaining it.', 'La publicamos y, si quieres, me encargo del mantenimiento.'),
+    'p_title': ('Three ways to <em>start</em>', 'Tres formas de <em>empezar</em>'),
+    'p_kicker': ('Plans', 'Planes'), 'n_plans': ('Plans', 'Planes'),
+    'pl1_t': ('One-page website', 'Web de una página'), 'pl1_n': ('To get started', 'Para empezar'),
+    'pl1_d': ('Design and copy for a one-page website, ready to share.', 'Diseño y textos de una web de una página, lista para compartir.'),
+    'pl1_f1': ('One-page design', 'Diseño de una página'), 'pl1_f2': ('Copy included', 'Textos incluidos'), 'pl1_f3': ('Ready to share', 'Lista para compartir'),
+    'pl2_t': ('Full website with SEO and maintenance', 'Web completa con SEO y mantenimiento'), 'pl2_n': ('To grow', 'Para crecer'),
+    'pl2_d': ('A multi-page website with SEO and monthly maintenance.', 'Una web de varias páginas con SEO y mantenimiento mensual.'),
+    'pl2_f1': ('Multi-page website', 'Web de varias páginas'), 'pl2_f2': ('SEO included', 'SEO incluido'),
+    'pl2_f3': ('Monthly maintenance', 'Mantenimiento mensual'), 'pl2_f4': ('Content changes', 'Cambios de contenido'),
+    'pl3_t': ('Web apps, online stores and tools', 'Apps web, tiendas online y herramientas'), 'pl3_n': ('Tailor-made', 'A medida'),
+    'pl3_d': ('Built around the way your business works.', 'Hecho a partir de cómo trabaja tu negocio.'),
+    'pl3_f1': ('Web app or online store', 'App web o tienda online'), 'pl3_f2': ('User accounts and database', 'Usuarios y base de datos'),
+    'pl3_f3': ('Integrations with other services', 'Integración con otros servicios'), 'pl3_f4': ('Optional maintenance', 'Mantenimiento opcional'),
+    'ex5': ('Website maintenance', 'Mantenimiento web'),
+    'cta_title': ('Shall we talk about your <em>project</em>?', '¿Hablamos de tu <em>proyecto</em>?'),
+    'cf_plan': ('What do you need?', '¿Qué necesitas?'), 'cf_web': ('Website', 'Web'), 'cf_app': ('Web app', 'App web'),
+    'cf_ph_msg': ('Tell me what you do, what you need and when you need it…', 'Cuéntame a qué te dedicas, qué necesitas y para cuándo…'),
+    'mt_web': ('Websites and web apps for small businesses | M4rKitS.dev', 'Webs y apps para pequeños negocios | M4rKitS.dev'),
+    'md_web': ('Websites and web apps for small businesses, in English and Spanish: clear, fast and carefully built. Tell me about your project.',
+               'Webs y apps web para pequeños negocios, en inglés y español: claras, rápidas y bien cuidadas. Cuéntame tu proyecto.'),
+}
+for _k, (_en, _es) in SERV.items():
+    EN[_k] = _en
+    ES[_k] = _es
 
 def ico(inner, size=24, sw=1.6):
     return ('<svg viewBox="0 0 24 24" width="%d" height="%d" fill="none" stroke="currentColor" stroke-width="%s" '
@@ -1245,9 +1310,9 @@ def header(kind):
     else:
         logo, cta = HOME, '#contacto'
         links = ('<a href="' + HOME + '">%(n_portfolio)s</a><a class="on" href="#web">%(n_web)s</a>'
-                 '<a href="#planes">%(n_plans)s</a><a href="#proyectos">%(n_projects)s</a><a href="#contacto">%(n_contact)s</a>')
-    langb = ('<div class="lang%s" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true" aria-label="ES, Español"><img src="img/flags/es.svg" alt="" width="20" height="15"><span>ES</span></button>'
-             '<button type="button" data-l="en" aria-pressed="false" aria-label="EN, English"><img src="img/flags/gb.svg" alt="" width="20" height="15"><span>EN</span></button></div>')
+                 '<a href="#proyectos">%(n_projects)s</a><a href="#planes">%(n_plans)s</a><a href="#contacto">%(n_contact)s</a>')
+    langb = ('<div class="lang%s" role="group" aria-label="Idioma"><button type="button" data-l="en" aria-pressed="true" aria-label="EN, English"><img src="img/flags/us.svg" alt="" width="20" height="15"><span>EN</span></button>'
+             '<button type="button" data-l="es" aria-pressed="false" aria-label="ES, Español"><img src="img/flags/es.svg" alt="" width="20" height="15"><span>ES</span></button></div>')
     th_btn = '<button type="button" class="th" aria-pressed="false" aria-label="Activar modo oscuro" title="Activar modo oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>'
     th_m = '<button type="button" class="th th-m" aria-pressed="false" aria-label="Activar modo oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="th-t">Modo oscuro</span></button>'
     return ('<header class="hdr"><div class="hw">'
@@ -1332,8 +1397,8 @@ def values():
         feats = ''.join('<li>%s<span>%s</span></li>' % (ic('check', 18), T('pl%d_f%d' % (n, k))) for k in range(1, 5) if ('pl%d_f%d' % (n, k)) in ES)
         badge = '<span class="plc-badge">%s</span>' % T('pl_badge') if n == 3 else ''
         plans += ('<article class="plc p%d"><figure class="plc-img">%s%s</figure><div class="plc-b"><span class="pt">%s</span><h3>%s</h3><p>%s</p><ul>%s</ul>'
-                  '<a class="gb" href="#contacto" data-plan="%d"><span>%s</span><i>%s</i></a></div></article>') % (
-            n, '<img src="img/plan-%d.jpg" alt="" width="960" height="600" loading="lazy">' % n, badge, T('pl%d_t' % n), T('pl%d_n' % n), T('pl%d_d' % n), feats, n, T('pl_cta'), ic('ur', 18))
+                  '<a class="gb" href="#contacto" data-plan="%s"><span>%s</span><i>%s</i></a></div></article>') % (
+            n, '<img src="img/plan-%d.jpg" alt="" width="960" height="600" loading="lazy">' % n, badge, T('pl%d_t' % n), T('pl%d_n' % n), T('pl%d_d' % n), feats, 'app' if n == 3 else 'web', T('pl_cta'), ic('ur', 18))
     d = {k: T(k) for k in ES}
     d.update(dict(
         cf_ph_name_v=ES['cf_ph_name'], cf_ph_email_v=ES['cf_ph_email'], cf_ph_msg_v=ES['cf_ph_msg'], cf_ph_biz_v=ES['cf_ph_biz'], ick=ic('check', 18), icwa=ic('wa', 18),
@@ -1342,12 +1407,12 @@ def values():
         i1=ic('term', 22), i2=ic('code', 22), i3=ic('db', 22), i4=ic('branch', 22), gear=ic('gear', 24),
         gh=GH, mail=MAIL, tel=TEL, wa=WA, wa_q=_quote(ES['cf_wa_text'], safe=''), icmail=ic('mail', 18), icphone=ic('phone', 18), icpin=ic('pin', 18),
         faq=faq(), plans=plans,
-        ex=''.join('<span>%s</span>' % T('ex%d' % i) for i in range(1, 5)),
+        ex=''.join('<span>%s</span>' % T('ex%d' % i) for i in (5, 1, 2, 3, 4)),
         certs=''.join(cert_card(k) for k in range(1, 11)),
         tags=''.join('<li>%s</li>' % T('tag%d' % i) for i in (1, 2, 3)),
         webp=WEBP, home=HOME))
     d.update(DEVICO)
-    d.update(mq=marquee_html(), know=know_html(), pj=proyectos.card_html(ONLY_LANG), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
+    d.update(mq=marquee_html(), know=know_html(), pj=proyectos.card_html(ONLY_LANG), pj_web=proyectos.card_html(ONLY_LANG, 'services'), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
     return d
 
 
@@ -1565,6 +1630,11 @@ def full_css():
     return guard_hover(base + '\n' + dark_css(base) + '\n' + '\n'.join(manual))
 
 
+def og_home():
+    """Imagen para compartir del portfolio en el idioma de la página."""
+    return 'https://m4rkits.dev/img/og-portfolio%s.png?v=3' % ('' if ONLY_LANG == 'es' else '-en')
+
+
 def build_home():
     main = """
 <section class="hero" id="portfolio"><div class="wrap">
@@ -1576,8 +1646,8 @@ def build_home():
 <div class="tb">%(soc)s</div>
 <div class="b1"><img data-prio src="%(f4)s" alt="%(a2)s" width="1024" height="1536"></div>
 <div class="b2"><img src="img/helsinki.jpg" alt="Catedral de Helsinki" width="1600" height="740"><span class="chip">%(icpin)s<span>Helsinki <small>· %(chip_fi)s</small></span></span></div>
-<a class="b3" href="%(webp)s"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>m4rkits.dev/web-development</span></div><img class="cap-es" src="img/web-development-captura.jpg" alt="" width="920" height="613" loading="lazy"><img class="cap-en" src="img/web-development-captura-en.jpg" alt="" width="920" height="613" loading="lazy"><span class="go"><span>%(btn_web)s</span>%(arr)s</span></a>
-<div class="b4" aria-hidden="true"><div class="ed-bar"><i></i><i></i><i></i><span>marcos.js</span></div><pre><span class="l"><span class="k">const</span> <span class="p">marcos</span> <span class="o">=</span> {</span><span class="l">  city: <span class="s">"Vantaa"</span>,</span><span class="l">  langs: [<span class="s">"es"</span>, <span class="s">"en"</span>],</span><span class="l">  path: <span class="s">"full stack"</span>,</span><span class="l">  status: <span class="s">"learning"</span>,</span><span class="l">  next: <span class="s">"your project"</span><span class="cur"></span></span><span class="l">};</span></pre></div>
+<a class="b3" href="%(webp)s"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>m4rkits.dev/web-development</span></div><img class="cap-es" src="img/services-captura.webp" alt="" width="920" height="613" loading="lazy"><img class="cap-en" src="img/services-captura-en.webp" alt="" width="920" height="613" loading="lazy"><span class="go"><span>%(btn_web)s</span>%(arr)s</span></a>
+<div class="b4" aria-hidden="true"><div class="ed-bar"><i></i><i></i><i></i><span>marcos.js</span></div><pre><span class="l"><span class="k">const</span> <span class="p">marcos</span> <span class="o">=</span> {</span><span class="l">  city: <span class="s">"Vantaa"</span>,</span><span class="l">  langs: [<span class="s">"en"</span>, <span class="s">"es"</span>],</span><span class="l">  path: <span class="s">"full stack"</span>,</span><span class="l">  status: <span class="s">"learning"</span>,</span><span class="l">  next: <span class="s">"your project"</span><span class="cur"></span></span><span class="l">};</span></pre></div>
 </div></div>
 
 <section class="sec" id="master"><div class="wrap center"><h2 class="h2">%(mq_title)s</h2></div>
@@ -1601,7 +1671,7 @@ def build_home():
 </div></dialog></section>
 """
     body = '<div class="frame">' + header('home') + '<main>' + main + '</main>' + footer('home') + '</div>'
-    return page_data(body % values(), 'home', meta=dict(t='mt_home', d='md_home', img='https://m4rkits.dev/img/og-portfolio.png?v=2', alt='Marcos Rodríguez, desarrollador de software Full Stack'))
+    return page_data(body % values(), 'home', meta=dict(t='mt_home', d='md_home', img=og_home(), alt='Marcos Rodríguez, desarrollador de software Full Stack'))
 
 
 def build_web():
@@ -1612,19 +1682,20 @@ def build_web():
 <div class="cta"><a class="gb" href="#planes">%(w_btn1)s</a><a class="og" href="#contacto">%(w_btn2)s</a></div>
 </div></section>
 
-<section class="sec" id="planes" style="padding-top:44px"><div class="pbox"><div class="center"><h2 class="h2">%(p_title)s</h2></div>
-<div class="plans">%(plans)s</div><p class="note">%(p_note)s</p><p class="exl">%(p_extras)s</p><div class="ex">%(ex)s</div></div></section>
+<section class="sec" id="servicios" style="padding-top:44px"><div class="center wrap"><h2 class="h2">%(sv_title)s</h2></div>
+<ul class="svc">
+<li><h3>%(sv1_t)s</h3><p>%(sv1_d)s</p><ul><li>%(ick)s<span>%(sv1_f1)s</span></li><li>%(ick)s<span>%(sv1_f2)s</span></li><li>%(ick)s<span>%(sv1_f3)s</span></li></ul></li>
+<li><h3>%(sv2_t)s</h3><p>%(sv2_d)s</p><ul><li>%(ick)s<span>%(sv2_f1)s</span></li><li>%(ick)s<span>%(sv2_f2)s</span></li><li>%(ick)s<span>%(sv2_f3)s</span></li></ul></li>
+</ul></section>
 
 <section class="sec" id="proyectos"><div class="center wrap"><h2 class="h2">%(pr_title)s</h2></div>
-<ul class="wl" id="wl">
-<li><button type="button" class="wk" data-win="1" data-src="1-aire.html" data-host="m4rkits.dev" data-ext="%(gh)s" data-extk="own_cta" data-desc="own_d"><span class="wk-wm" aria-hidden="true">01</span><span class="wk-body"><span class="wk-m"><span class="wk-t">M4rKitS.dev</span><span class="wk-d">%(w_r2)s</span></span>%(own_ly)s<span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>m4rkits.dev</span></span><img class="cap-es" src="img/portfolio-captura.jpg" alt="" width="1200" height="750" loading="lazy"><img class="cap-en" src="img/portfolio-captura-en.jpg" alt="" width="1200" height="750" loading="lazy"></span></span></button></li>
-<li><button type="button" class="wk" data-win="1" data-src="https://tbhstrategy.com/" data-host="tbhstrategy.com" data-ext="https://www.tbhstrategy.com" data-extk="tbh_cta" data-desc="tbh_desc"><span class="wk-wm" aria-hidden="true">02</span><span class="wk-body"><span class="wk-m"><span class="wk-t">TBH Strategy</span><span class="wk-d">%(w_r1)s</span></span>%(tbh_ly)s<span class="wk-cta"><span>%(w_explore)s</span><i>%(ur)s</i></span></span><span class="wk-vis" aria-hidden="true"><span class="wk-mock"><span class="mock-bar"><i></i><i></i><i></i><span>tbhstrategy.com</span></span><img src="img/tbh-inicio.webp" alt="" width="2000" height="919" loading="lazy"></span></span></button></li>
-</ul>
-<dialog class="bw" id="bw"><div class="bw-win" tabindex="-1" autofocus>
-<div class="bw-bar"><div class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></div><h3 class="bw-url"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="bw-host"></span></h3><a class="bw-ext" id="bw-ext" target="_blank" rel="noopener noreferrer"><span id="bw-extt" data-t="w_open">Abrir en pestaña nueva</span>%(ur)s</a><button type="button" class="bw-x" id="bw-x"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="bw-body"><div class="bw-gate" id="bw-gate" hidden><div class="bw-gate-in"><h4 data-t="w_gate_t">Vas a ver un sitio externo</h4><p id="bw-gate-p"></p><div class="bw-gate-act"><button type="button" class="gb" id="bw-go"><span data-t="w_gate_go">Cargar el sitio</span><i>%(ur)s</i></button><a class="og" id="bw-gx" target="_blank" rel="noopener noreferrer"><span data-t="w_gate_ext">Abrir en pestaña nueva</span></a></div></div></div><div class="bw-load" id="bw-load" data-t="w_loading">Cargando…</div><iframe id="bw-f" title="" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" src="about:blank"></iframe></div>
-<div class="bw-ft"><p id="bw-d"></p><span class="bw-nl" data-t="w_noload">¿No carga? Ábrela en una pestaña nueva</span></div>
-</div></dialog></section>
+%(pj_web)s</section>
+
+<section class="sec" id="como"><div class="center wrap"><h2 class="h2">%(hw_title)s</h2></div>
+<ol class="how"><li><h3>%(hw1_t)s</h3><p>%(hw1_d)s</p></li><li><h3>%(hw2_t)s</h3><p>%(hw2_d)s</p></li><li><h3>%(hw3_t)s</h3><p>%(hw3_d)s</p></li><li><h3>%(hw4_t)s</h3><p>%(hw4_d)s</p></li></ol></section>
+
+<section class="sec" id="planes"><div class="pbox"><div class="center"><h2 class="h2">%(p_title)s</h2></div>
+<div class="plans">%(plans)s</div><p class="note">%(p_note)s</p><p class="exl">%(p_extras)s</p><div class="ex">%(ex)s</div></div></section>
 
 <section class="sec"><div class="who"><div class="ph"><img src="img/foto-4.jpg" alt="%(a2)s" width="1024" height="1536" loading="lazy"></div><div class="gc"><h2 class="h2">%(who_title)s</h2><p>%(who_text)s</p><p>%(who_text2)s</p><a class="dk" href="%(home)s">%(who_link)s</a></div></div></section>
 
@@ -1636,9 +1707,8 @@ def build_web():
 <label class="cf-f f-biz"><span class="cf-l">%(cf_biz)s <em class="cf-o">(%(cf_opt)s)</em></span><input type="text" id="cf-biz" name="business" autocomplete="organization" data-tp="cf_ph_biz" placeholder="%(cf_ph_biz_v)s"></label>
 <label class="cf-f f-msg"><span class="cf-l">%(cf_msg)s</span><textarea id="cf-msg" name="message" rows="4" required data-tp="cf_ph_msg" placeholder="%(cf_ph_msg_v)s"></textarea></label>
 <fieldset class="cf-fs f-plan"><legend class="cf-l">%(cf_plan)s</legend><div class="cf-chips">
-<label><input type="radio" name="plan" value="1"><span>%(pl1_n)s</span></label>
-<label><input type="radio" name="plan" value="2"><span>%(pl2_n)s</span></label>
-<label><input type="radio" name="plan" value="3"><span>%(pl3_n)s</span></label>
+<label><input type="radio" name="plan" value="web"><span>%(cf_web)s</span></label>
+<label><input type="radio" name="plan" value="app"><span>%(cf_app)s</span></label>
 <label><input type="radio" name="plan" value="0" checked><span>%(cf_idk)s</span></label></div></fieldset>
 <input class="cf-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="cf-bar"><label class="cf-ck"><input type="checkbox" id="cf-consent" name="consent"><span>%(cf_consent)s</span></label>
@@ -1648,7 +1718,7 @@ def build_web():
 """
     body = '<div class="frame">' + header('web') + '<main>' + main + '</main>' + footer('web') + '</div>'
     body += '<script src="vendor/emailjs.min.js"></script>'
-    return page_data(body % values(), 'web', meta=dict(t='mt_web', d='md_web', img='https://m4rkits.dev/img/og-web.png', alt='M4rKitS.dev, desarrollo web para pequeños negocios'))
+    return page_data(body % values(), 'web', meta=dict(t='mt_web', d='md_web', img='https://m4rkits.dev/img/og-services%s.jpg' % ('-es' if ONLY_LANG == 'es' else ''), alt='M4rKitS.dev, webs y apps para tu negocio'))
 
 
 ONLY_LANG = None
@@ -1666,7 +1736,7 @@ def build_legal(kind):
     assert '%' not in blocks
     main = '<section class="lg"><div class="lg-w">' + blocks + '</div></section>'
     body = '<div class="frame">' + header('legal') + '<main>' + main + '</main>' + footer('legal') + '</div>'
-    return page_data(body % values(), 'basic', meta=dict(t='mt_' + kind, d='md_' + kind, img='https://m4rkits.dev/img/og-portfolio.png?v=2', alt='M4rKitS.dev'))
+    return page_data(body % values(), 'basic', meta=dict(t='mt_' + kind, d='md_' + kind, img=og_home(), alt='M4rKitS.dev'))
 
 
 def build_gracias():
@@ -1678,22 +1748,22 @@ def build_gracias():
           '<div class="lg-act"><a class="dk" href="' + HOME + '">Go to the portfolio</a><a class="og" href="' + WEBP + '"><span>Back to web development</span></a></div></div>')
     main = '<section class="lg"><div class="lg-w">' + (es if ONLY_LANG != 'en' else '') + (en if ONLY_LANG != 'es' else '') + '</div></section>'
     body = '<div class="frame">' + header('legal') + '<main>' + main + '</main>' + footer('legal') + '</div>'
-    return page_data(body % values(), 'basic', meta=dict(t='mt_gracias', d='md_gracias', img='https://m4rkits.dev/img/og-portfolio.png?v=2', alt='M4rKitS.dev'))
+    return page_data(body % values(), 'basic', meta=dict(t='mt_gracias', d='md_gracias', img=og_home(), alt='M4rKitS.dev'))
 
 
 def build_notfound():
     es = ('<div class="lg-es"><h1>Página <em>no encontrada</em></h1><p class="lg-lead">La dirección que buscas no existe o se ha movido.</p>'
-          '<div class="lg-act"><a class="dk" href="/">Ir al inicio</a><a class="og" href="/desarrollo-web/"><span>Ver desarrollo web</span></a></div></div>')
+          '<div class="lg-act"><a class="dk" href="/es/">Ir al inicio</a><a class="og" href="/es/servicios/"><span>Ver servicios</span></a></div></div>')
     en = ('<div class="lg-en"><h1>Page <em>not found</em></h1><p class="lg-lead">The address you are looking for does not exist or has moved.</p>'
-          '<div class="lg-act"><a class="dk" href="/en/">Go to the homepage</a><a class="og" href="/en/web-development/"><span>See web development</span></a></div></div>')
+          '<div class="lg-act"><a class="dk" href="/">Go to the homepage</a><a class="og" href="/services/"><span>See services</span></a></div></div>')
     main = '<section class="lg"><div class="lg-w">' + (es if ONLY_LANG != 'en' else '') + (en if ONLY_LANG != 'es' else '') + '</div></section>'
     body = '<div class="frame">' + header('legal') + '<main>' + main + '</main>' + footer('legal') + '</div>'
-    return page_data(body % values(), 'basic', meta=dict(t='mt_gracias', d='md_gracias', img='https://m4rkits.dev/img/og-portfolio.png?v=2', alt='M4rKitS.dev'))
+    return page_data(body % values(), 'basic', meta=dict(t='mt_gracias', d='md_gracias', img=og_home(), alt='M4rKitS.dev'))
 
 
 PROJ_META = {
-    'qva': (proyectos.detail_main, ('https://m4rkits.dev/img/og-que-veo-ahora-3.jpg', 'https://m4rkits.dev/img/og-que-veo-ahora-3-en.jpg'),
-            ('¿Qué veo ahora?, recomendador de Netflix con Python', 'What should I watch?, a Netflix recommender in Python')),
+    'qva': (proyectos.detail_main, ('https://m4rkits.dev/img/og-que-veo-ahora-4.jpg', 'https://m4rkits.dev/img/og-que-veo-ahora-4-en.jpg'),
+            ('¿Qué veo ahora?, recomendador de películas y series con Python', 'What should I watch?, a film and series recommender in Python')),
     'ycm': (proyectos.detail_ycm, ('https://m4rkits.dev/img/og-yacomi.jpg',) * 2,
             ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')),
 }

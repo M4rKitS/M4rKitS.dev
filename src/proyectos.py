@@ -7,8 +7,18 @@ QVA = '1-aire-que-veo-ahora.html'   # se sustituye por /proyectos/que-veo-ahora/
 QVA_WEB = 'https://queveoahora.pages.dev'          # versión en castellano (Netflix España)
 QVA_WEB_EN = 'https://queveoahora.pages.dev/en/'   # versión en inglés (Netflix USA)
 QVA_REPO = 'https://github.com/M4rKitS/recomendador-netflix'
+TBH_WEB = 'https://www.tbhstrategy.com'
 YCM = '1-aire-yacomi.html'   # se sustituye por /proyectos/yacomi/ o /en/projects/yacomi/
-YCM_DEMO = 'https://yacomi.m4rkits.dev/invitado'
+YCM_DEMO = 'https://yacomi.m4rkits.dev/invitado'   # ?lang=en o ?lang=es elige el idioma
+
+
+def ycm_demo(lang):
+    return YCM_DEMO + '?lang=' + ('en' if lang == 'en' else 'es')
+
+
+def yimg(name, lang):
+    """Captura de YaComí en el idioma de la página."""
+    return 'img/yacomi-%s%s' % ('en-' if lang == 'en' else '', name)
 YCM_APP = 'https://yacomi.m4rkits.dev'
 YCM_REPO = 'https://github.com/M4rKitS/yacomi'
 # Con qué está hecho cada proyecto, por capas (sustituye a las etiquetas sueltas)
@@ -41,30 +51,36 @@ def layers_html(key, lang, cls='wk-ly'):
 
 # Textos de la portada (tarjeta y sección). Van al diccionario de cada idioma.
 ES.update({
+    'tbh_t': 'TBH Strategy', 'tbh_tag': 'Web de consultoría de redes sociales', 'tbh_cta': 'Ver la web',
+    'tbh_d': 'La web de una consultora de redes sociales en Irlanda, pensada para que los negocios locales le escriban.',
+    'who_l': 'Proyecto', 'who_client': 'Para un cliente', 'who_own': 'Propio',
     'pj_title': 'Mis <em>proyectos</em>',
-    'ycm_t': 'YaComí', 'ycm_tag': 'Diario de comidas · web app full stack', 'qva_tag': 'Recomendador de Netflix con Python',
+    'ycm_t': 'YaComí', 'ycm_tag': 'Diario de comidas · web app full stack', 'qva_tag': 'Recomendador de películas y series',
     'ycm_d': 'Tu diario de comidas, sin complicaciones. Escanea el código, describe el plato o hazle una foto, y sigue con tu día.',
     'ycm_d2': 'Una web app full stack que rehace desde cero una app de iOS que hice antes: funciona en cualquier móvil u ordenador, todo sincronizado, y mantenerla no cuesta nada.',
     'ycm_cta': 'Ver proyecto', 'ycm_demo': 'Probar demo', 'ycm_code': 'Ver código',
     'qva_t': '¿Qué veo ahora?',
-    'qva_d': 'Dime una película o serie que te encantó y te digo qué ver ahora en Netflix, y por qué.',
-    'qva_d2': 'Un motor híbrido que junta el parecido por contenido y la opinión del público, en dos versiones: en castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
-    'qva_cta': 'Ver proyecto', 'qva_web': 'Netflix España', 'qva_web_en': 'Netflix USA', 'qva_code': 'GitHub',
-    'mt_qva': '¿Qué veo ahora? · Recomendador de Netflix con Python | M4rKitS.dev',
-    'md_qva': 'Proyecto de Python Avanzado: un recomendador híbrido que busca en el catálogo real de Netflix España o de Netflix USA los títulos más parecidos al que te gustó, deja que la opinión del público decida el orden y te explica por qué.',
+    'qva_d': 'Dime una película o serie que te encantó y te digo qué ver ahora en tus plataformas, y por qué.',
+    'qva_d2': 'Un recomendador híbrido propio, con datos reales de más de 150.000 títulos en 10 plataformas de España y 12 de EE. UU.',
+    'qva_cta': 'Ver proyecto', 'qva_web': 'España', 'qva_web_en': 'EE. UU.', 'qva_code': 'GitHub',
+    'mt_qva': '¿Qué veo ahora? · Recomendador de películas y series con Python | M4rKitS.dev',
+    'md_qva': 'Recomendador híbrido en Python que busca en todas las plataformas de streaming de España o de EE. UU. los títulos más parecidos al que te gustó, te dice dónde verlos y por qué.',
 })
 EN.update({
+    'tbh_t': 'TBH Strategy', 'tbh_tag': 'Social media consultancy website', 'tbh_cta': 'Visit website',
+    'tbh_d': 'The website of a social media consultant in Ireland, built so local businesses get in touch.',
+    'who_l': 'Project', 'who_client': 'Client work', 'who_own': 'My own',
     'pj_title': 'My <em>projects</em>',
-    'ycm_t': 'YaComí', 'ycm_tag': 'Food diary · full-stack web app', 'qva_tag': 'A Netflix recommender in Python',
+    'ycm_t': 'YaComí', 'ycm_tag': 'Food diary · full-stack web app', 'qva_tag': 'A film and series recommender',
     'ycm_d': 'Your food diary, without the friction. Scan the barcode, describe the dish or snap a photo, and get on with your day.',
     'ycm_d2': 'A full-stack web app that rebuilds an iOS app I made earlier from scratch: it works on any phone or computer, fully synced, and costs nothing to run.',
     'ycm_cta': 'See project', 'ycm_demo': 'Try the demo', 'ycm_code': 'See the code',
     'qva_t': 'What should I watch?',
-    'qva_d': "Tell me a film or series you loved and I'll tell you what to watch now on Netflix, and why.",
-    'qva_d2': 'A hybrid engine that combines content similarity with audience opinion, in two versions: Spanish with the Netflix Spain catalogue and English with the Netflix USA one.',
-    'qva_cta': 'See project', 'qva_web': 'Netflix Spain', 'qva_web_en': 'Netflix USA', 'qva_code': 'GitHub',
-    'mt_qva': 'What should I watch? · Netflix recommender in Python | M4rKitS.dev',
-    'md_qva': 'Advanced Python project: a hybrid recommender that searches the real Netflix Spain or Netflix USA catalogue for the titles closest to the one you liked, lets audience opinion set the order and tells you why.',
+    'qva_d': "Tell me a movie or show you loved and I'll tell you what to watch next on your streaming services, and why.",
+    'qva_d2': 'A hybrid recommender built from scratch, with real data on more than 150,000 titles from 12 services in the US and 10 in Spain.',
+    'qva_cta': 'See project', 'qva_web': 'Spain', 'qva_web_en': 'USA', 'qva_code': 'GitHub',
+    'mt_qva': 'What should I watch? · Film and series recommender in Python | M4rKitS.dev',
+    'md_qva': 'Hybrid Python recommender that searches every streaming service in the US or Spain for the titles closest to the one you liked, and tells you where to watch them and why.',
 })
 
 
@@ -73,11 +89,16 @@ def _ext(href, label, cls, icon='ur', flag=None):
     return '<a class="%s" href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (cls, href, pic, label)
 
 
-def _card(n, href, key, lang, img, links, url=None, thumbs=()):
+def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, external=False):
     """Una tarjeta del montón. La barra (con el título del proyecto) es un botón que abre la tarjeta;
     el contenido se despliega debajo. Sin JavaScript (html sin la clase js) todas se ven abiertas."""
     mock_bar = ('<span class="mock-bar"><i></i><i></i><i></i><span>%s</span></span>' % url) if url else ''
     pid = 'pj-p-' + key
+    ext = ' target="_blank" rel="noopener noreferrer"' if external else ''
+    rows = layers_html(key, lang)
+    if who:   # primera fila: para quién es el proyecto
+        rows = rows.replace('">', '"><span class="r"><b>%%(%s)s</b><span>%%(%s)s</span></span>' % who, 1)
+    d2 = ('<span class="wk-d pj-d2">%%(%s_d2)s</span>' % key) if (key + '_d2') in ES else ''
     opened = n == 1   # la primera llega abierta; las demás, plegadas desde el HTML (sin saltos al cargar)
     # vista previa que se ve con la tarjeta cerrada: una tira de capturas pequeñas
     peek = ''.join('<img src="%s" alt="" width="%d" height="%d" loading="lazy" decoding="async">' % t for t in thumbs)
@@ -88,41 +109,57 @@ def _card(n, href, key, lang, img, links, url=None, thumbs=()):
         '<div class="pj-peekw"><div class="pj-in"><div class="pj-peek" aria-hidden="true">%s</div></div></div>'
         '<div class="pj-pane" id="%s"><div class="pj-in"><div class="pj-grid">'
         '<div class="wk-body">'
-        '<h3 class="wk-m"><a class="wk-t" href="%s">%%(%s_t)s</a><span class="wk-d">%%(%s_d)s</span>'
-        '<span class="wk-d pj-d2">%%(%s_d2)s</span></h3>%s'
-        '<div class="pj-act"><a class="wk-cta" href="%s"><span>%%(%s_cta)s</span><i>%s</i></a>'
+        '<h3 class="wk-m"><a class="wk-t" href="%s"%s>%%(%s_t)s</a><span class="wk-d">%%(%s_d)s</span>'
+        '%s</h3>%s'
+        '<div class="pj-act"><a class="wk-cta" href="%s"%s><span>%%(%s_cta)s</span><i>%s</i></a>'
         '<span class="pj-lks">%s</span></div></div>'
-        '<a class="wk-vis" href="%s" tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
+        '<a class="wk-vis" href="%s"%s tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
         '<img src="%s" alt="" width="1000" height="625" loading="lazy"></span></a>'
-        '</div></div></div></article></li>') % (' is-open' if opened else '', 'true' if opened else 'false', pid, key, key, CHEV, peek, pid, href, key, key, key, layers_html(key, lang), href, key,
-                                                ic('ur', 18), links, href, '' if url else ' pj-nobar', mock_bar, img)
+        '</div></div></div></article></li>') % (' is-open' if opened else '', 'true' if opened else 'false', pid, key, key, CHEV, peek, pid, href, ext, key, key, d2, rows, href, ext, key,
+                                                ic('ur', 18), links, href, ext, '' if url else ' pj-nobar', mock_bar, img)
 
 
 # miniaturas de la vista previa (alto real 300 px, se muestran a 150; en el móvil, a 110)
 THUMBS = {
     'ycm': [('img/mini-yacomi-1.webp', 533, 300), ('img/mini-yacomi-2.webp', 480, 300), ('img/mini-yacomi-3.webp', 240, 300),
             ('img/mini-yacomi-4.webp', 240, 300), ('img/mini-yacomi-5.webp', 480, 300)],
-    'qva': [('img/mini-qva2-1.webp', 480, 300), ('img/mini-qva2-2.webp', 240, 300), ('img/mini-qva2-3.webp', 480, 300),
-            ('img/mini-qva2-4.webp', 240, 300), ('img/mini-qva2-5.webp', 480, 300)],
-    'qva_en': [('img/mini-qva2-en-1.webp', 480, 300), ('img/mini-qva2-en-2.webp', 240, 300), ('img/mini-qva2-en-3.webp', 480, 300),
-               ('img/mini-qva2-en-4.webp', 240, 300), ('img/mini-qva2-en-5.webp', 480, 300)],
+    'ycm_en': [('img/mini-yacomi-en-1.webp', 533, 300), ('img/mini-yacomi-en-2.webp', 480, 300), ('img/mini-yacomi-en-3.webp', 240, 300),
+               ('img/mini-yacomi-en-4.webp', 240, 300), ('img/mini-yacomi-en-5.webp', 480, 300)],
+    'tbh': [('img/mini-tbh-1.webp', 480, 300), ('img/mini-tbh-2.webp', 240, 300), ('img/mini-tbh-3.webp', 480, 300),
+            ('img/mini-tbh-4.webp', 480, 300), ('img/mini-tbh-5.webp', 480, 300)],
+    'qva': [('img/mini-qva4-1.webp', 480, 300), ('img/mini-qva4-2.webp', 240, 300), ('img/mini-qva4-3.webp', 480, 300),
+            ('img/mini-qva4-4.webp', 240, 300), ('img/mini-qva4-5.webp', 480, 300)],
+    'qva_en': [('img/mini-qva4-en-1.webp', 480, 300), ('img/mini-qva4-en-2.webp', 240, 300), ('img/mini-qva4-en-3.webp', 480, 300),
+               ('img/mini-qva4-en-4.webp', 240, 300), ('img/mini-qva4-en-5.webp', 480, 300)],
 }
 CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
 
 
-def card_html(lang):
+def card_html(lang, page='home'):
     """Montón de tarjetas solapadas: la barra de cada una asoma con el título del proyecto y, al pulsarla,
-    esa tarjeta se abre o se cierra, sin tocar las demás. Primero el más reciente, que empieza abierto."""
+    esa tarjeta se abre o se cierra. La usan el portfolio y la página de servicios: un proyecto nuevo se
+    añade aquí una vez y sale en las dos. En servicios va primero el trabajo para clientes."""
     es_web = _ext(QVA_WEB, '%(qva_web)s', 'pj-lk', flag='es')
     en_web = _ext(QVA_WEB_EN, '%(qva_web_en)s', 'pj-lk', flag='us')
     webs = en_web + es_web if lang == 'en' else es_web + en_web
-    ycm_links = _ext(YCM_DEMO, '%(ycm_demo)s', 'pj-lk', 'link') + _ext(YCM_REPO, '%(ycm_code)s', 'pj-lk', 'gh')
-    html = ('<ul class="wl pjl pj-stack">'
-            + _card(1, YCM, 'ycm', lang, 'img/yacomi-portada-1000.webp', ycm_links, thumbs=THUMBS['ycm'])
-            + _card(2, QVA, 'qva', lang, qimg('portada-1000.webp', lang), webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'),
-                    'queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev', THUMBS['qva_en' if lang == 'en' else 'qva'])
-            + '</ul>')
-    keys = [k for k in ES if k.startswith(('qva_', 'ycm_'))]
+    cards = {
+        'ycm': dict(href=YCM, key='ycm', img=yimg('portada-1000.webp', lang), thumbs=THUMBS['ycm_en' if lang == 'en' else 'ycm'],
+                    links=_ext(ycm_demo(lang), '%(ycm_demo)s', 'pj-lk', 'link') + _ext(YCM_REPO, '%(ycm_code)s', 'pj-lk', 'gh')),
+        'qva': dict(href=QVA, key='qva', img=qimg('portada-1000.webp', lang), thumbs=THUMBS['qva_en' if lang == 'en' else 'qva'],
+                    links=webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'),
+                    url='queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev'),
+        'tbh': dict(href=TBH_WEB, key='tbh', img='img/tbh2-portada-1000.webp', thumbs=THUMBS['tbh'], url='tbhstrategy.com', external=True,
+                    links=''),
+    }
+    order = ('tbh', 'ycm', 'qva') if page == 'services' else ('ycm', 'qva')
+    html = '<ul class="wl pjl pj-stack">'
+    for i, k in enumerate(order):
+        c = dict(cards[k])
+        if page == 'services':
+            c['who'] = ('who_l', 'who_client' if k == 'tbh' else 'who_own')
+        html += _card(i + 1, lang=lang, **c)
+    html += '</ul>'
+    keys = [k for k in ES if k.startswith(('qva_', 'ycm_', 'tbh_', 'who_'))]
     return html % {k: ES[k] for k in keys}
 
 
@@ -131,20 +168,16 @@ TXT = {
     'es': dict(
         crumb=('Portfolio', 'Proyectos'),
         h1='¿Qué veo <em>ahora</em>?',
-        sub='Recomendador de Netflix con Python',
-        lead='Dime una película o serie que te encantó y te digo qué ver ahora en Netflix, y por qué. En castellano con el catálogo de Netflix España y en inglés con el de Netflix USA.',
+        sub='Recomendador de películas y series con Python',
+        lead='Dime una película o serie que te encantó y te digo qué ver ahora en tus plataformas, y por qué. En castellano con las plataformas de España y en inglés con las de EE. UU.',
         ctx='Proyecto de portfolio del módulo de Python Avanzado del Máster Full Stack de Conquer Blocks.',
         open='Abrir la web', other='Versión en inglés', code='Ver el código en GitHub',
         hero_alt='Portada de ¿Qué veo ahora?: una pared de carteles, el selector de idioma con banderas, el buscador y sugerencias para empezar',
-        facts=[('~9.000', 'títulos en Netflix España'), ('~7.600', 'títulos en Netflix USA'), ('36', 'pruebas unitarias'), ('Día 1', 'se actualiza solo')],
+        facts=[('44.914', 'títulos en España'), ('111.603', 'títulos en EE. UU.'), ('42', 'pruebas unitarias'), ('Día 1', 'se actualiza solo')],
         p_h='El <em>problema</em>',
-        p_body=['Abres Netflix, pasas 20 minutos haciendo scroll y no te decides. Esta web acaba con eso: escribes un título que te gustó y busca los más parecidos en el catálogo real y actual de Netflix, unos 9.000 títulos en la versión en castellano (Netflix España) y unos 7.600 en la inglesa (Netflix USA).',
-                'Cada recomendación llega con:'],
-        p_list=['un <b>porcentaje de afinidad</b>, con una escala que explica qué significa;',
-                'los <b>motivos concretos</b>: mismo director, actores en común, temas o géneros compartidos;',
-                'la <b>nota ★</b> del título y el aviso <b>👥 «Recomendada por el público»</b> cuando la comunidad también la recomienda;',
-                'una <b>ficha</b> con sinopsis y reparto.'],
-        p_end='Es un recomendador híbrido escrito desde cero: primero compara los títulos entre sí por su contenido y después deja que la opinión del público reordene la lista, sin tocar el porcentaje de afinidad.',
+        p_body=['Todos hemos pasado veinte minutos saltando de una plataforma a otra sin decidirnos por nada. Esta app parte de algo que ya sabes, una película o serie que te gustó, y busca en los catálogos reales y actuales las que más se le parecen: 44.914 títulos en 10 plataformas de España y 111.603 en 12 de EE. UU., más de 150.000 en total', 'Marcas las plataformas que tienes y solo te recomienda lo que puedes ver. Cada recomendación llega con:'],
+        p_list=['la <b>más parecida</b> en grande y diez más;', 'un <b>porcentaje de afinidad</b>, con una escala que explica qué significa;', 'los <b>motivos concretos</b>: mismo director, actores en común, temas o géneros compartidos;', 'si <b>👥 el público también la recomienda</b>, y su <b>nota ★</b>;', '<b>en qué plataformas está</b>;', 'una <b>ficha</b> con sinopsis y reparto.'],
+        p_end='Es un recomendador híbrido escrito desde cero, con un TF-IDF hecho a mano y sin scikit-learn ni IA externa: primero mide cuánto se parecen los títulos por su contenido, después usa la opinión del público para ordenarlos, y explica cada decisión.',
         m_h='Cómo <em>decide</em>',
         m_lead='Sin tecnicismos, el motor hace lo que harías tú si te supieras el catálogo entero de memoria.',
         steps=[('Desmonta cada título', 'Convierte cada película o serie en etiquetas: géneros, temas, quién la dirige, quién sale, de dónde es, para qué edad, si es película o serie y las palabras clave de su sinopsis.'),
@@ -156,60 +189,36 @@ TXT = {
         scale_note='«De la misma familia» agrupa secuelas y spin-offs.',
         decide_alt='Sección «Cómo decide»: el peso de cada grupo de etiquetas y por qué Better Call Saul es la primera recomendación para Breaking Bad',
         t_h='El detalle técnico',
-        t_items=[('Datos reales y actuales', '<code>descargar_catalogo.py</code> descarga los catálogos de Netflix España y de Netflix USA de la API de TMDb, con la disponibilidad por país de JustWatch. Hace las peticiones en paralelo con <code>urllib</code> y <code>concurrent.futures</code>, con reintentos. Los datasets de Kaggle se quedaron en 2021.'),
-                 ('Limpieza', 'Con <code>pandas</code> y <code>re</code>, cada título se convierte en grupos de etiquetas: géneros, temas, dirección, reparto, país, clasificación por edades, tipo y palabras clave de la sinopsis. Con <code>nltk</code> se quitan las palabras vacías y se reducen las palabras a su raíz.'),
-                 ('Motor TF-IDF con pesos por grupo', 'Con <code>numpy</code>. TF-IDF hace que compartir algo raro, como un director, cuente más que algo común, como «Drama». Además, cada grupo de etiquetas tiene su propio peso:'),
-                 ('Afinidad', 'Es la media geométrica de dos medidas: el coseno del vector completo y la similitud aspecto por aspecto. Con ella, la mejor recomendación pasó de rondar el 15 % a rondar el 36 %, sin empeorar las listas.'),
-                 ('La opinión del público', 'Con la lista ya calculada, dos señales la reordenan. Las recomendaciones de la comunidad de TMDb («a quien le gustó X también le gustó Y») suben un título hasta un 20 %, más cuanto más arriba aparece en esa lista. La nota corregida por votos, con la fórmula bayesiana del top 250 de IMDb, <code>(v·R + m·C) / (v + m)</code>, hace de pequeño desempate. El porcentaje de afinidad no cambia: el público solo decide el orden.'
-                  '</p><p>Un ejemplo real: con Breaking Bad, la primera es Better Call Saul (49 %, recomendada por el público). Con Wednesday, Stranger Things sale primera aunque Sabrina tenga más afinidad.'),
-                 ('Rapidez', 'Un índice invertido compara un título con todo el catálogo en un milisegundo, más o menos.'),
-                 ('Extras', 'Una app de escritorio con <code>tkinter</code> y 36 pruebas unitarias con <code>unittest</code>, que no necesitan red ni claves.')],
+        t_items=[('Datos reales y actuales', '<code>descargar_catalogo.py</code> construye el catálogo con la API de TMDb, que sabe qué hay en cada plataforma y país gracias a JustWatch: con la suscripción, gratis con anuncios, en alquiler o a la venta. Todo lo de un título llega en una sola petición, con varias en paralelo y reintentos.'), ('Limpieza', 'Con <code>pandas</code> y <code>re</code>, cada título se convierte en grupos de etiquetas: géneros, temas, dirección, reparto, país, clasificación por edades, tipo y palabras clave de la sinopsis. Con <code>nltk</code> se quitan las palabras vacías y se reducen las palabras a su raíz, y el idioma de cada sinopsis se detecta solo.'), ('Motor TF-IDF con pesos por grupo', 'Implementado a mano con <code>numpy</code>, sin scikit-learn. TF-IDF hace que compartir algo raro, como un director, cuente más que algo común, como «Drama». Además, cada grupo de etiquetas tiene su propio peso:'), ('Afinidad', 'Es la media geométrica de dos medidas: el coseno del vector completo y la similitud aspecto por aspecto. Con ella, la mejor recomendación pasó de rondar el 15 % a rondar el 36 %, sin empeorar las listas.'), ('La opinión del público', 'Dos señales reordenan la lista. Las recomendaciones de la comunidad de TMDb («a quien le gustó X también le gustó Y») suben un título hasta un 20 %, más cuanto más arriba aparece. La nota corregida por votos, con la fórmula del top 250 de IMDb <code>(v·R + m·C) / (v + m)</code>, hace de pequeño desempate. El porcentaje de afinidad no cambia: el público solo cambia el orden.</p><p>Un ejemplo real: con Breaking Bad, la primera es Better Call Saul, que además recomienda el público.'), ('Rapidez', 'Un índice invertido compara un título con todo el catálogo en un milisegundo, más o menos.'), ('Extras', 'Una app de escritorio con <code>tkinter</code> y 42 pruebas con <code>unittest</code>, que no necesitan red ni clave.')],
         weights=[('Géneros', 3), ('Temas', 2), ('Dirección', 2), ('Reparto', 2), ('Sinopsis', 1.5), ('País', 1), ('Edad y formato', 1.25)],
         f_h='El <em>frontend</em>',
-        f_body=['Web estática en HTML, CSS y JavaScript puros, sin frameworks, adaptada al móvil y accesible: se usa con teclado y respeta <code>prefers-reduced-motion</code>.',
-                'Cloudflare Pages no ejecuta Python, así que <code>exportar_web.py</code> precalcula todas las recomendaciones en JSON en unos 15 segundos, y la web solo lee el bloque que necesita.',
-                'Las dos versiones comparten el mismo motor en Python y el mismo HTML, CSS y JavaScript. El idioma sale del atributo <code>lang</code> de la página, que decide qué datos carga y qué textos muestra.'],
-        f_list=['<b>Portada</b> con una pared de carteles en 3D y una luz ambiente que toma el color del cartel elegido.',
-                '<b>Selector de idioma</b> con banderas 🇪🇸 ES / 🇺🇸 EN en la barra superior; en el móvil solo se ven las banderas.',
-                '<b>Buscador</b> con una sugerencia («Por ejemplo, Stranger Things») que desaparece al pulsar, en vez de un título ya escrito.',
-                '<b>Recomendaciones explicadas</b>, con la nota ★ de cada título y filtro de películas o series.',
-                '<b>«Cómo decide»</b>, que ilumina en qué grupos coinciden e incluye un medidor animado de la afinidad.',
-                '<b>«Esta noche»</b>, con una barra de tiempo libre que te dice cuántas películas te da tiempo a ver.',
-                '<b>Enlaces para compartir</b> del tipo <code>?t=Breaking Bad</code>.',
-                '<b>Icono propio</b> al añadir la web a la pantalla de inicio del iPhone, con <code>apple-touch-icon</code> y <code>manifest</code>, y maquetación revisada en el móvil.'],
+        f_body=['Web estática en HTML, CSS y JavaScript puros, sin frameworks, adaptada al móvil y accesible: se usa con teclado, tiene textos alternativos y contraste suficiente, y respeta <code>prefers-reduced-motion</code>.', 'Cloudflare Pages no ejecuta Python, así que <code>exportar_web.py</code> precalcula todas las recomendaciones en JSON. La web solo descarga el bloque que necesita, unos 110 KB.', 'El catálogo va partido en dos: primero llegan los 10.000 títulos más conocidos y el resto, en segundo plano.', 'Las dos versiones comparten el mismo motor en Python y el mismo código; el atributo <code>lang</code> de la página decide qué catálogo y qué textos carga.'],
+        f_list=['<b>Tus plataformas</b>: marcas las que usas, se recuerdan para la próxima vez, y tanto las recomendaciones como «Esta noche» se quedan con lo que puedes ver.', '<b>Buscador tolerante</b>: no importan mayúsculas, acentos, guiones ni espacios («spiderman» encuentra «Spider-Man»), y entiende el título original o el inglés («Money Heist» encuentra «La casa de papel»).', '<b>Recomendaciones explicadas</b>, con nota, plataformas y filtro de películas o series.', '<b>«Cómo decide»</b>, que ilumina en qué grupos coinciden e incluye un medidor animado de la afinidad.', '<b>«Esta noche»</b>, con una barra de tiempo libre que te dice cuántas películas de tus plataformas te da tiempo a ver.', '<b>Portada</b> con una pared de carteles en 3D y una luz ambiente que toma el color del cartel elegido.', '<b>Selector de idioma</b> con banderas 🇪🇸 ES / 🇺🇸 EN y <b>enlaces para compartir</b> del tipo <code>?t=Breaking Bad</code>.'],
         rec_alt='Recomendaciones para Breaking Bad: la más parecida, con su afinidad, su nota, el aviso «Recomendada por el público» y sus motivos',
         mob_alt=('Portada en el móvil', 'Resultados en el móvil: Better Call Saul, recomendada por el público'),
         a_h='La <em>automatización</em>',
-        a_lead='Un flujo de GitHub Actions se ejecuta el día 1 de cada mes y con cada cambio en la web o en el motor:',
-        a_steps=['Pasa las pruebas.', 'Descarga los dos catálogos.', 'Valida cada uno con <code>comprobar_catalogo.py</code>: si está incompleto, no publica.',
-                 'Precalcula las recomendaciones.', 'Publica en Cloudflare Pages con Wrangler.', 'Anota la fecha con un commit.'],
+        a_lead='Un flujo de GitHub Actions se ejecuta el día 1 de cada mes, con cada cambio en la web o en el motor y a mano cuando hace falta:',
+        a_steps=['Pasa las pruebas.', 'Descarga los catálogos de España y de EE. UU., los dos a la vez.', 'Revisa cada uno con <code>comprobar_catalogo.py</code> y no publica nada si está incompleto.', 'Precalcula todas las recomendaciones, también en paralelo.', 'Publica en Cloudflare Pages con Wrangler.', 'Anota la fecha con un commit.'],
         a_end='Las claves se guardan como secretos de GitHub.',
-        r_h='Dos <em>retos</em>',
-        r_items=[('Combinar contenido y opinión del público sin que la popularidad tape el parecido',
-                  'Si el público entrara en el porcentaje, lo más popular subiría aunque se pareciera poco. Por eso la afinidad sale solo del contenido y el público únicamente cambia el orden: un título sube hasta un 20 % y la nota corregida por votos solo desempata.'),
-                 ('Proteger una publicación automática frente a datos incompletos de una API externa',
-                  'Una vez, TMDb devolvió el catálogo a medias y faltaban unos 800 títulos. Desde entonces, <code>comprobar_catalogo.py</code> revisa cada catálogo antes de publicar: si tiene menos de 5.000 títulos o un 5 % menos que el último publicado, no se publica y la web se queda como estaba.')],
+        r_h='Tres <em>retos</em>',
+        r_items=[('Combinar contenido y opinión del público sin que la popularidad tape el parecido', 'Si el público entrara en el porcentaje, lo más popular subiría aunque se pareciera poco. Por eso la afinidad sale solo del contenido y el público únicamente cambia el orden.'), ('Proteger una publicación automática frente a datos incompletos de una API externa', 'TMDb a veces devuelve el catálogo a medias. Si tiene menos de 5.000 títulos o un 5 % menos que el último publicado, no se publica nada y la web se queda como estaba.'), ('Filtrar por plataformas sin perder recomendaciones', 'Sin servidor, la web no puede recalcular cuando marcas tus plataformas. Por eso cada lista guarda las mejores de todo el catálogo y además las mejores de cada plataforma: las mejores entre las que marques siempre están entre las mejores de la suya, y la web solo tiene que filtrar.')],
         s_h='Con qué está <em>hecho</em>',
-        credit='Datos e imágenes de TMDb; disponibilidad de JustWatch. Proyecto educativo, sin relación con Netflix.',
+        credit='Datos e imágenes de TMDb; disponibilidad de JustWatch. Este producto usa la API de TMDb, pero no está avalado ni certificado por TMDb. Proyecto educativo, no afiliado a ninguna plataforma de streaming ni avalado por ellas.',
         back='Volver al portfolio',
     ),
     'en': dict(
         crumb=('Portfolio', 'Projects'),
         h1='What should I <em>watch</em>?',
-        sub='A Netflix recommender in Python',
-        lead="Tell me a film or series you loved and I'll tell you what to watch now on Netflix, and why. In English with the Netflix USA catalogue and in Spanish with the Netflix Spain one.",
+        sub='A film and series recommender in Python',
+        lead="Tell me a movie or show you loved and I'll tell you what to watch next on your streaming services, and why. In English with the US services and in Spanish with the Spanish ones.",
         ctx='Portfolio project for the Advanced Python module of the Full Stack Master at Conquer Blocks.',
         open='Open the site', other='Spanish version', code='See the code on GitHub',
         hero_alt='Home page of What should I watch?: a wall of posters, the language switcher with flags, the search box and suggestions to start with',
-        facts=[('~7,600', 'Netflix USA titles'), ('~9,000', 'Netflix Spain titles'), ('36', 'unit tests'), ('Day 1', 'monthly auto-update')],
+        facts=[('111,603', 'titles in the US'), ('44,914', 'titles in Spain'), ('42', 'unit tests'), ('Day 1', 'monthly auto-update')],
         p_h='The <em>problem</em>',
-        p_body=["You open Netflix, scroll for 20 minutes and still can't decide. This site puts an end to that: you type a title you liked and it searches the real, current Netflix catalogue for the closest ones, about 7,600 titles in the English version (Netflix USA) and about 9,000 in the Spanish one (Netflix Spain).",
-                'Every recommendation comes with:'],
-        p_list=['an <b>affinity percentage</b>, with a scale that explains what it means;',
-                'the <b>specific reasons</b>: same director, shared actors, shared themes or genres;',
-                'the title\'s <b>★ rating</b> and a <b>👥 «Recommended by the audience»</b> badge when the community recommends it too;',
-                'a <b>detail card</b> with synopsis and cast.'],
-        p_end='It is a hybrid recommender written from scratch: first it compares titles with each other by their content, then it lets audience opinion reorder the list without touching the affinity percentage.',
+        p_body=['We have all spent twenty minutes jumping from one streaming service to another without picking anything. This app starts from something you already know, a film or series you liked, and searches the real, current catalogues for the closest ones: 111,603 titles across 12 services in the US and 44,914 across 10 in Spain, more than 150,000 in all.', 'You tick the services you have and it only recommends what you can watch. Every recommendation comes with:'],
+        p_list=['the <b>closest match</b> shown large, plus ten more;', 'an <b>affinity percentage</b>, with a scale that explains what it means;', 'the <b>specific reasons</b>: same director, shared actors, shared themes or genres;', 'whether the <b>👥 audience also recommends it</b>, and its <b>★ rating</b>;', '<b>which services it is on</b>;', 'a <b>detail card</b> with synopsis and cast.'],
+        p_end='It is a hybrid recommender written from scratch, with a hand-built TF-IDF and no scikit-learn or external AI: first it measures how alike titles are by their content, then it uses audience opinion to order them, and it explains every decision.',
         m_h='How it <em>decides</em>',
         m_lead='Put simply, the engine does what you would do if you knew the whole catalogue by heart.',
         steps=[('It takes each title apart', 'It turns every film or series into tags: genres, themes, who directed it, who is in it, where it comes from, the age rating, whether it is a film or a series and the keywords of its synopsis.'),
@@ -221,41 +230,21 @@ TXT = {
         scale_note='«Same family» covers sequels and spin-offs.',
         decide_alt='The «How it decides» section: the weight of each tag group and why Better Call Saul is the top recommendation for Breaking Bad',
         t_h='The technical detail',
-        t_items=[('Real, current data', '<code>descargar_catalogo.py</code> downloads the Netflix Spain and Netflix USA catalogues from the TMDb API, with country availability from JustWatch. It runs the requests in parallel with <code>urllib</code> and <code>concurrent.futures</code>, with retries. The Kaggle datasets stopped in 2021.'),
-                 ('Cleaning', 'With <code>pandas</code> and <code>re</code>, each title becomes groups of tags: genres, themes, direction, cast, country, age rating, type and synopsis keywords. <code>nltk</code> removes stop words and reduces words to their stem.'),
-                 ('TF-IDF engine with weights per group', 'With <code>numpy</code>. TF-IDF makes sharing something rare, like a director, count more than something common, like «Drama». On top of that, each group of tags has its own weight:'),
-                 ('Affinity', 'It is the geometric mean of two measures: the cosine of the full vector and the aspect-by-aspect similarity. With it, the top recommendation went from around 15% to around 36%, without making the lists worse.'),
-                 ('Audience opinion', 'Once the list is computed, two signals reorder it. Recommendations from the TMDb community («people who liked X also liked Y») lift a title by up to 20%, more the higher it appears on that list. The vote-adjusted rating, with the Bayesian formula from the IMDb top 250, <code>(v·R + m·C) / (v + m)</code>, acts as a small tie-breaker. The affinity percentage stays the same: the audience only decides the order.'
-                  '</p><p>A real example: with Breaking Bad, the top pick is Better Call Saul (50%, recommended by the audience). With Wednesday, Stranger Things comes first even though Sabrina has higher affinity.'),
-                 ('Speed', 'An inverted index compares one title with the whole catalogue in about a millisecond.'),
-                 ('Extras', 'A desktop app with <code>tkinter</code> and 36 unit tests with <code>unittest</code>, which need no network and no keys.')],
+        t_items=[('Real, current data', '<code>descargar_catalogo.py</code> builds the catalogue from the TMDb API, which knows what is on each service and country thanks to JustWatch: by subscription, free with ads, to rent or to buy. Everything about a title comes in a single request, with several running in parallel and retries.'), ('Cleaning', 'With <code>pandas</code> and <code>re</code>, each title becomes groups of tags: genres, themes, direction, cast, country, age rating, type and synopsis keywords. <code>nltk</code> removes stop words and reduces words to their stem, and the language of each synopsis is detected automatically.'), ('TF-IDF engine with weights per group', 'Written by hand with <code>numpy</code>, without scikit-learn. TF-IDF makes sharing something rare, like a director, count more than something common, like «Drama». On top of that, each group of tags has its own weight:'), ('Affinity', 'It is the geometric mean of two measures: the cosine of the full vector and the aspect-by-aspect similarity. With it, the top recommendation went from around 15% to around 36%, without making the lists worse.'), ('Audience opinion', 'Two signals reorder the list. Recommendations from the TMDb community («people who liked X also liked Y») lift a title by up to 20%, more the higher it appears. The vote-adjusted rating, with the IMDb top 250 formula <code>(v·R + m·C) / (v + m)</code>, works as a small tie-breaker. The affinity percentage stays the same: the audience only changes the order.</p><p>A real example: with Breaking Bad, the top pick is Better Call Saul, which the audience also recommends.'), ('Speed', 'An inverted index compares one title with the whole catalogue in about a millisecond.'), ('Extras', 'A desktop app with <code>tkinter</code> and 42 tests with <code>unittest</code> that need no network and no key.')],
         weights=[('Genres', 3), ('Themes', 2), ('Direction', 2), ('Cast', 2), ('Synopsis', 1.5), ('Country', 1), ('Rating and format', 1.25)],
         f_h='The <em>frontend</em>',
-        f_body=['A static site in plain HTML, CSS and JavaScript, with no frameworks, mobile-friendly and accessible: it works with the keyboard and respects <code>prefers-reduced-motion</code>.',
-                "Cloudflare Pages doesn't run Python, so <code>exportar_web.py</code> precomputes every recommendation as JSON in about 15 seconds, and the site only reads the block it needs.",
-                'Both versions share the same Python engine and the same HTML, CSS and JavaScript. The language comes from the page\'s <code>lang</code> attribute, which decides which data it loads and which texts it shows.'],
-        f_list=['<b>Home page</b> with a 3D wall of posters and ambient light that takes the colour of the chosen poster.',
-                '<b>Language switcher</b> with 🇪🇸 ES / 🇺🇸 EN flags in the top bar; on mobile only the flags show.',
-                '<b>Search box</b> with a hint («For example, Stranger Things») that disappears when you tap, instead of a title already typed in.',
-                '<b>Explained recommendations</b>, with each title\'s ★ rating and a films or series filter.',
-                '<b>«How it decides»</b>, which lights up the groups that match and includes an animated affinity meter.',
-                '<b>«Esta noche»</b> (tonight), with a free-time bar that tells you how many films you have time to watch.',
-                '<b>Share links</b> such as <code>?t=Breaking Bad</code>.',
-                '<b>Its own icon</b> when you add the site to the iPhone home screen, with <code>apple-touch-icon</code> and <code>manifest</code>, and a reviewed mobile layout.'],
+        f_body=['A static site in plain HTML, CSS and JavaScript, with no frameworks, mobile-friendly and accessible: it works with the keyboard, has alternative texts and enough contrast, and respects <code>prefers-reduced-motion</code>.', "Cloudflare Pages doesn't run Python, so <code>exportar_web.py</code> precomputes every recommendation as JSON. The site only downloads the block it needs, about 110 KB.", 'The catalogue is split in two: the 10,000 best-known titles load first and the rest arrive in the background.', "Both versions share the same Python engine and code; the page's <code>lang</code> attribute decides which catalogue and texts it loads."],
+        f_list=['<b>Your services</b>: tick the ones you use, remembered for next time, and both the recommendations and «Tonight» stick to what you can watch.', '<b>Forgiving search</b>: capitals, accents, hyphens and spaces do not matter («spiderman» finds «Spider-Man»), and it understands original and English titles («Money Heist» finds «La casa de papel»).', '<b>Explained recommendations</b>, with rating, services and a films or series filter.', '<b>«How it decides»</b>, which lights up the groups that match and includes an animated affinity meter.', '<b>«Tonight»</b>, with a free-time bar that tells you how many films from your services you have time to watch.', '<b>Home page</b> with a 3D wall of posters and ambient light that takes the colour of the chosen poster.', '<b>Language switcher</b> with 🇪🇸 ES / 🇺🇸 EN flags, and <b>share links</b> such as <code>?t=Breaking Bad</code>.'],
         rec_alt='Recommendations for Breaking Bad: the closest match, with its affinity, its rating, the «Recomendada por el público» badge and its reasons',
         mob_alt=('Home page on a phone', 'Results on a phone: Better Call Saul, recommended by the audience'),
         a_h='The <em>automation</em>',
-        a_lead='A GitHub Actions workflow runs on the 1st of every month and with every change to the site or the engine:',
-        a_steps=['Runs the tests.', 'Downloads both catalogues.', 'Checks each one with <code>comprobar_catalogo.py</code>: if it is incomplete, it does not publish.',
-                 'Precomputes the recommendations.', 'Publishes to Cloudflare Pages with Wrangler.', 'Records the date with a commit.'],
+        a_lead='A GitHub Actions workflow runs on the 1st of every month, with every change to the site or the engine, and by hand when needed:',
+        a_steps=['Runs the tests.', 'Downloads the Spanish and US catalogues, both at once.', 'Checks each one with <code>comprobar_catalogo.py</code> and publishes nothing if it is incomplete.', 'Precomputes every recommendation, also in parallel.', 'Publishes to Cloudflare Pages with Wrangler.', 'Records the date with a commit.'],
         a_end='The keys are stored as GitHub secrets.',
-        r_h='Two <em>challenges</em>',
-        r_items=[('Combining content and audience opinion without letting popularity hide similarity',
-                  'If the audience counted towards the percentage, the most popular titles would rise even when they were barely alike. So affinity comes only from the content and the audience only changes the order: a title moves up by at most 20% and the vote-adjusted rating only breaks ties.'),
-                 ('Protecting an automatic release from incomplete data from an external API',
-                  'Once, TMDb returned half the catalogue and about 800 titles were missing. Since then, <code>comprobar_catalogo.py</code> checks each catalogue before publishing: if it has fewer than 5,000 titles or 5% fewer than the last one published, it is not released and the site stays as it was.')],
+        r_h='Three <em>challenges</em>',
+        r_items=[('Combining content and audience opinion without letting popularity hide similarity', 'If the audience counted towards the percentage, the most popular titles would rise even when they were barely alike. So affinity comes only from the content and the audience only changes the order.'), ('Protecting an automatic release from incomplete data from an external API', 'TMDb sometimes returns a catalogue halfway. If it has fewer than 5,000 titles or 5% fewer than the last one published, nothing is released and the site stays as it was.'), ('Filtering by service without losing recommendations', 'With no server, the site cannot recalculate when you tick your services. So each list keeps the best of the whole catalogue plus the best of every service: the best among the ones you tick are always among the best of their own, and the site only has to filter.')],
         s_h='What it is <em>built with</em>',
-        credit='Data and images from TMDb; availability from JustWatch. Educational project, not affiliated with Netflix.',
+        credit='Data and images from TMDb; availability from JustWatch. This product uses the TMDb API but is not endorsed or certified by TMDb. Educational project, not affiliated with or endorsed by any streaming service.',
         back='Back to the portfolio',
     ),
 }
@@ -263,7 +252,7 @@ TXT = {
 
 def qimg(name, lang):
     """Captura de «¿Qué veo ahora?» en el idioma de la página (la web inglesa usa la versión /en/ de la app)."""
-    return 'img/qva3-%s%s' % ('en-' if lang == 'en' else '', name)
+    return 'img/qva4-%s%s' % ('en-' if lang == 'en' else '', name)
 
 
 def _fig(src, w, h, alt, cls='', bar=True, eager=False, url='queveoahora.pages.dev'):
@@ -359,7 +348,7 @@ TXT_YCM = {
         h1='YaComí',
         sub='Diario de comidas · web app full stack',
         lead='Tu diario de comidas, sin complicaciones. Calorías, proteína y macros en unos toques: escanea el código, describe el plato o hazle una foto, y sigue con tu día.',
-        ctx='Proyecto personal hecho por mí de principio a fin: producto, UX/UI, marca, frontend, backend, base de datos, despliegue y documentación. La demo abre en modo invitado, sin registro y con un mes de datos de ejemplo.',
+        ctx='Proyecto personal hecho por mí de principio a fin: producto, UX/UI, marca, frontend, backend, base de datos, despliegue y documentación. La app está en inglés y español, y la demo abre en modo invitado, sin registro y con un mes de datos de ejemplo.',
         open='Probar demo', code='Ver código',
         hero_alt='Tres pantallas de YaComí en el móvil: Progreso, Hoy y el escáner de códigos de barras',
         facts=[('1.064', 'comidas migradas de iOS'), ('6', 'formas de apuntar una comida'), ('4', 'servicios integrados'), ('0 €', 'al mes de mantenimiento')],
@@ -397,7 +386,8 @@ TXT_YCM = {
                  ('IA gratuita y robusta', 'Gemini devuelve JSON estructurado. Si un modelo responde 503 o está saturado, el Worker prueba otros de reserva.'),
                  ('Despliegues sin pantallas rotas', 'Si tras publicar una versión nueva el navegador pide un archivo antiguo, la app se recarga sola una vez (<code>vite:preloadError</code>, con protección contra bucles).')],
         f_h='Lo que <em>hace</em>',
-        f_list=['<b>Progreso</b>: tendencia de peso suavizada en lugar del ruido de cada día, ritmo semanal calculado según la báscula y según lo que comes (balance frente a mantenimiento), peso objetivo con fecha estimada y gráficas de peso y de calorías de la semana.',
+        f_list=['<b>En inglés y español</b>: sigue el idioma del navegador y se cambia con las banderas de la pantalla Hoy; cambian también las fechas, los números, las respuestas de la IA y los datos de ejemplo.',
+                '<b>Progreso</b>: tendencia de peso suavizada en lugar del ruido de cada día, ritmo semanal calculado según la báscula y según lo que comes (balance frente a mantenimiento), peso objetivo con fecha estimada y gráficas de peso y de calorías de la semana.',
                 '<b>Objetivos</b> de calorías (mínimo y máximo), proteína, carbohidratos y grasas, y un diario con los totales de cada día coloreados según el objetivo.',
                 '<b>Integración con Hevy</b>, la app de entrenamiento: tus entrenos aparecen junto a la alimentación, solo lectura.',
                 '<b>Racha diaria</b>, medidas corporales y botón de deshacer.'],
@@ -427,7 +417,7 @@ TXT_YCM = {
         h1='YaComí',
         sub='Food diary · full-stack web app',
         lead='Your food diary, without the friction. Calories, protein and macros in a few taps: scan the barcode, describe the dish or snap a photo, and get on with your day.',
-        ctx='«YaComí» means «I already ate». A personal project I built end to end: product, UX/UI, brand, frontend, backend, database, deployment and documentation. The interface is in Spanish, and the demo opens in guest mode, with no sign-up and a month of sample data.',
+        ctx='«YaComí» means «I already ate». A personal project I built end to end: product, UX/UI, brand, frontend, backend, database, deployment and documentation. The app is available in English and Spanish, and the demo opens in guest mode, with no sign-up and a month of sample data.',
         open='Try the demo', code='See the code',
         hero_alt='Three YaComí screens on a phone: Progress, Today and the barcode scanner',
         facts=[('1,064', 'meals migrated from iOS'), ('6', 'ways to log a meal'), ('4', 'integrated services'), ('€0', 'a month to run')],
@@ -456,7 +446,7 @@ TXT_YCM = {
                 'it uses the camera at 1920×1080 with zoom and continuous focus to read small codes;',
                 'it discards S-kaupat entries that are placeholders or all zeros, for example when the kJ do not match the kcal.'],
         e_end='If no database has the product, you take a photo of the nutrition table or upload a screenshot from another app (for example K-Ruoka, the Kesko/K-Citymarket app, which has no open data) and the AI fills in the values. The product is saved with its code, so next time it shows up instantly.',
-        mob_alt=('The «Añadir» (add) sheet on a phone: time of day and the six ways to log', 'The scanner on a phone: a product found in Open Food Facts, ready to review'),
+        mob_alt=('The «Add» sheet on a phone: time of day and the six ways to log', 'The scanner on a phone: a product found in Open Food Facts, ready to review'),
         t_h='Technical decisions',
         t_items=[('No keys in the browser', 'The Gemini and Hevy keys are secrets of a Cloudflare Worker that acts as an authenticated proxy: every call checks the Supabase session first. The Worker serves the app and a small API: <code>/api/ia</code>, <code>/api/etiqueta</code>, <code>/api/producto/:ean</code> and <code>/api/hevy/*</code>.'),
                  ('Everyone sees only their own data', 'Supabase (Postgres) with Google sign-in, row-level security (RLS) on every table, new sign-ups closed, a SQL view for the daily summary and versioned SQL migrations.'),
@@ -465,7 +455,8 @@ TXT_YCM = {
                  ('Free, robust AI', 'Gemini returns structured JSON. If a model answers 503 or is overloaded, the Worker tries fallback models.'),
                  ('Deploys without broken screens', 'If, after a new version goes live, the browser asks for an old file, the app reloads itself once (<code>vite:preloadError</code>, with loop protection).')],
         f_h='What it <em>does</em>',
-        f_list=['<b>Progress</b>: a smoothed weight trend instead of the day-to-day noise, a weekly pace calculated from the scale and from what you eat (balance against maintenance), a target weight with an estimated date and weekly weight and calorie charts.',
+        f_list=['<b>English and Spanish</b>: it follows the browser language and switches with the flags on the Today screen; dates, numbers, the AI\'s answers and the sample data change too.',
+                '<b>Progress</b>: a smoothed weight trend instead of the day-to-day noise, a weekly pace calculated from the scale and from what you eat (balance against maintenance), a target weight with an estimated date and weekly weight and calorie charts.',
                 '<b>Goals</b> for calories (minimum and maximum), protein, carbs and fat, and a diary with each day\'s totals coloured against the goal.',
                 '<b>Hevy integration</b>, the workout app: your workouts appear next to your food, read only.',
                 '<b>Daily streak</b>, body measurements and an undo button.'],
@@ -478,7 +469,7 @@ TXT_YCM = {
         g_lead='Guest mode lets anyone try it. The <code>/invitado</code> link gets in with no sign-up and no account:',
         g_steps=['It starts with a month of made-up sample data: 20 foods, 30 days of meals, weights, dishes and measurements.',
                  'Everything is stored only in that person\'s browser (<code>localStorage</code>) and never touches the server or the real data.',
-                 'It has «Empezar de cero» (start from scratch) and «Poner datos de ejemplo» (load sample data), with confirmation and an «Deshacer» (undo) button.',
+                 'It has «Start from scratch» and «Load example data», with confirmation and an «Undo» button.',
                  'It turns off the AI, the label reader, S-kaupat and Hevy, so the quota is not used up.',
                  'If someone without access signs in with Google, it explains they can come in as a guest.'],
         r_h='Two <em>challenges</em>',
@@ -504,7 +495,7 @@ def detail_ycm(lang, home, home_projects):
     pal = '<ul class="pj-pal">' + ''.join('<li><i style="background:%s"></i><b>%s</b><span>%s</span></li>' % (c, n, c) for n, c in t['pal']) + '</ul>'
     og = '<a class="og" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span>%s</a>'
     btns = ('<div class="pj-btns"><a class="gb" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span><i>%s</i></a>%s</div>') % (
-        YCM_DEMO, t['open'], ic('ur', 18), og % (YCM_REPO, t['code'], ic('gh', 18)))
+        ycm_demo(lang), t['open'], ic('ur', 18), og % (YCM_REPO, t['code'], ic('gh', 18)))
     url = 'yacomi.m4rkits.dev'
     return (
         '<article class="pj-pg pj-ycm">'
@@ -528,16 +519,16 @@ def detail_ycm(lang, home, home_projects):
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
-        _fig('img/yacomi-portada-1440.webp', 1440, 810, t['hero_alt'], 'pj-hero-img pj-cream', bar=False, eager=True), facts,
+        _fig(yimg('portada-1440.webp', lang), 1440, 810, t['hero_alt'], 'pj-hero-img pj-cream', bar=False, eager=True), facts,
         t['p_h'], ''.join('<p>%s</p>' % x for x in t['p_body']), ul(t['p_list']),
         t['u_h'], t['u_lead'], steps,
-        _fig('img/yacomi-escritorio-hoy-1440.webp', 1440, 900, t['hoy_alt'], url=url),
+        _fig(yimg('escritorio-hoy-1440.webp', lang), 1440, 900, t['hoy_alt'], url=url),
         t['e_h'], t['e_lead'], ul(t['e_list']), t['e_end'],
-        _fig('img/yacomi-movil-anadir-600.webp', 600, 1298, t['mob_alt'][0], 'pj-phone', False),
-        _fig('img/yacomi-movil-escaner-600.webp', 600, 1298, t['mob_alt'][1], 'pj-phone', False),
+        _fig(yimg('movil-anadir-600.webp', lang), 600, 1298, t['mob_alt'][0], 'pj-phone', False),
+        _fig(yimg('movil-escaner-600.webp', lang), 600, 1298, t['mob_alt'][1], 'pj-phone', False),
         t['t_h'], titems,
         t['f_h'], ul(t['f_list']),
-        _fig('img/yacomi-escritorio-progreso-1440.webp', 1440, 900, t['prog_alt'], url=url),
+        _fig(yimg('escritorio-progreso-1440.webp', lang), 1440, 900, t['prog_alt'], url=url),
         t['d_h'], ''.join('<p>%s</p>' % x for x in t['d_body']), pal,
         t['g_h'], t['g_lead'], ol,
         t['r_h'], retos,
@@ -693,6 +684,7 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-rt li::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#2457E6,#38BDF8)}
 .pj-rt h3{margin:0 0 8px;font-size:1.1rem;line-height:1.35;font-weight:600;color:var(--ink)}
 .pj-rt p{margin:0;font-size:.98rem;line-height:1.6}
+@media(min-width:700px){.pj-rt li:last-child:nth-child(odd){grid-column:1/-1}}
 .pj-d2{margin-top:8px !important;font-size:1rem !important;color:#566579 !important}
 html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 .pj-cream{background:#FFF6E8}

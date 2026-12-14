@@ -1,11 +1,11 @@
-/* Desarrollo web (/desarrollo-web/ y /en/web-development/). */
+/* Servicios (/services/ y /es/servicios/). */
 import { initLangSwitch } from './lang-switch.js';
 import { initShine } from './shine.js';
 import { initWorkbench } from './workbench.js';
 import { initScrollTop } from './scroll-top.js';
 import { initNav } from './nav.js';
 import { initContactForm } from './contact-form.js';
-import { initProjects } from './projects.js';
+import { initStack } from './stack.js';
 import { initPlanHighlight } from './plans.js';
 import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
@@ -16,7 +16,7 @@ initWorkbench();
 initScrollTop();
 initNav();
 initContactForm();
-initProjects();
+initStack();
 initPlanHighlight();
 initTheme();
 initMotion();

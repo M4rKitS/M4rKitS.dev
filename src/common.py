@@ -271,9 +271,6 @@ _SRCSET = {
     'img/helsinki.jpg': ('img/helsinki-1600.webp', [('img/helsinki-800.webp', 800), ('img/helsinki-1600.webp', 1600)], '(max-width:700px) 90vw, 700px'),
 }
 _SWAP = {
-    'img/tbh-inicio.webp': 'img/tbh-inicio-1000.webp',
-    'img/web-development-captura.jpg': 'img/web-development-captura-4.webp',
-    'img/web-development-captura-en.jpg': 'img/web-development-captura-en-4.webp',
     'img/portfolio-captura.jpg': 'img/portfolio-captura-3.webp',
     'img/portfolio-captura-en.jpg': 'img/portfolio-captura-en-3.webp',
     'img/plan-1.jpg': 'img/plan-1.webp', 'img/plan-2.jpg': 'img/plan-2.webp', 'img/plan-3.jpg': 'img/plan-3.webp',

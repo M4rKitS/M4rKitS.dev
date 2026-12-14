@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Genera la web real (ES en / y EN en /en/) a partir de los mismos bloques de las propuestas.
+"""Genera la web real (inglés en la raíz, principal, y español en /es/) a partir de los mismos bloques de las propuestas.
 Uso: python3 site.py <carpeta_de_salida>"""
 import sys, os, re, json, hashlib, shutil, html as _h
 
@@ -15,15 +15,16 @@ ROOT = os.path.dirname(HERE)  # raíz del repositorio: de aquí salen img/, font
 SRC = ROOT
 SITE = 'https://m4rkits.dev'
 
+# (español, inglés). El inglés es el idioma principal y vive en la raíz; el español, en /es/.
 URLS = {
-    'home': ('/', '/en/'),
-    'web': ('/desarrollo-web/', '/en/web-development/'),
-    'aviso': ('/aviso-legal/', '/en/legal-notice/'),
-    'priv': ('/privacidad/', '/en/privacy/'),
-    'cook': ('/cookies/', '/en/cookies/'),
-    'gracias': ('/gracias/', '/en/thanks/'),
-    'qva': ('/proyectos/que-veo-ahora/', '/en/projects/que-veo-ahora/'),
-    'ycm': ('/proyectos/yacomi/', '/en/projects/yacomi/'),
+    'home': ('/es/', '/'),
+    'web': ('/es/servicios/', '/services/'),
+    'aviso': ('/es/aviso-legal/', '/legal-notice/'),
+    'priv': ('/es/privacidad/', '/privacy/'),
+    'cook': ('/es/cookies/', '/cookies/'),
+    'gracias': ('/es/gracias/', '/thanks/'),
+    'qva': ('/es/proyectos/que-veo-ahora/', '/projects/que-veo-ahora/'),
+    'ycm': ('/es/proyectos/yacomi/', '/projects/yacomi/'),
 }
 TOKENS = [('web', '1-aire-web-development.html'), ('aviso', '1-aire-aviso-legal.html'), ('priv', '1-aire-privacidad.html'),
           ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('qva', '1-aire-que-veo-ahora.html'), ('ycm', '1-aire-yacomi.html'), ('home', '1-aire.html')]
@@ -46,8 +47,8 @@ EN_LITERALS = [
     ('&gt; resume esta documentación', '&gt; summarize this documentation'), ('> resume esta documentación', '> summarize this documentation'),
 ]
 OG_ALT = {'home': ('Marcos Rodríguez, desarrollador de software Full Stack', 'Marcos Rodríguez, Full Stack software developer'),
-          'web': ('M4rKitS.dev, desarrollo web para pequeños negocios', 'M4rKitS.dev, web development for small businesses'),
-          'qva': ('¿Qué veo ahora?, recomendador de Netflix con Python', 'What should I watch?, a Netflix recommender in Python'),
+          'web': ('M4rKitS.dev, webs y apps para tu negocio', 'M4rKitS.dev, websites and web apps for your business'),
+          'qva': ('¿Qué veo ahora?, recomendador de películas y series con Python', 'What should I watch?, a film and series recommender in Python'),
           'ycm': ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')}
 
 JSONLD = {
@@ -58,20 +59,20 @@ JSONLD = {
             'jobTitle': 'Full Stack Developer' if lang == 'en' else 'Desarrollador de software Full Stack',
             'url': SITE + '/', 'email': 'contact@m4rkits.dev',
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Vantaa', 'addressCountry': 'FI'},
-            'knowsLanguage': ['es', 'en'],
+            'knowsLanguage': ['en', 'es'],
             'knowsAbout': ['Python', 'SQL', 'Git', 'GitHub', 'Linux', 'Web development', 'AI agents and automation', 'n8n'],
             'sameAs': ['https://github.com/M4rKitS', 'https://www.linkedin.com/in/mrodriguezhdz', 'https://www.instagram.com/m4rkits.dev/']}},
     'web': lambda lang: {
         '@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'M4rKitS.dev',
         'url': SITE + URLS['web'][lang == 'en'], 'inLanguage': lang, 'email': 'contact@m4rkits.dev',
-        'description': 'Web design and development for small businesses.' if lang == 'en' else 'Diseño y desarrollo web para pequeños negocios.',
+        'description': 'Websites and web apps for small businesses.' if lang == 'en' else 'Webs y apps web para pequeños negocios.',
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Vantaa', 'addressCountry': 'FI'},
-        'availableLanguage': ['es', 'en'], 'serviceType': 'Web design and development',
+        'availableLanguage': ['en', 'es'], 'serviceType': ['Web design and development', 'Web app development'],
         'founder': {'@type': 'Person', 'name': 'Marcos Rodríguez'},
         'sameAs': ['https://github.com/M4rKitS', 'https://www.linkedin.com/in/mrodriguezhdz', 'https://www.instagram.com/m4rkits.dev/']},
     'qva': lambda lang: {
         '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': 'What should I watch?' if lang == 'en' else '¿Qué veo ahora?', 'alternateName': '¿Qué veo ahora?' if lang == 'en' else 'What should I watch?',
-        'description': 'Hybrid Netflix recommender written in Python, with the Netflix Spain and Netflix USA catalogues.' if lang == 'en' else 'Recomendador híbrido de Netflix escrito en Python, con los catálogos de Netflix España y Netflix USA.',
+        'description': 'Hybrid film and series recommender written in Python, covering the streaming services of the US and Spain.' if lang == 'en' else 'Recomendador híbrido de películas y series escrito en Python, con las plataformas de streaming de España y EE. UU.',
         'url': SITE + URLS['qva'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.QVA_REPO,
         'programmingLanguage': ['Python', 'JavaScript'], 'targetProduct': {'@type': 'WebApplication', 'name': 'What should I watch?' if lang == 'en' else '¿Qué veo ahora?', 'url': proyectos.QVA_WEB_EN if lang == 'en' else proyectos.QVA_WEB, 'inLanguage': ['es', 'en'], 'applicationCategory': 'EntertainmentApplication', 'operatingSystem': 'Web'},
         'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}},
@@ -80,7 +81,7 @@ JSONLD = {
         'description': 'Full-stack food diary web app with a barcode scanner, Gemini AI and weight progress.' if lang == 'en' else 'Web app full stack de diario de comidas con escáner de códigos de barras, IA de Gemini y progreso de peso.',
         'url': SITE + URLS['ycm'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.YCM_REPO,
         'programmingLanguage': ['TypeScript', 'SQL'],
-        'targetProduct': {'@type': 'WebApplication', 'name': 'YaComí', 'url': proyectos.YCM_DEMO, 'inLanguage': 'es', 'applicationCategory': 'HealthApplication', 'operatingSystem': 'Web'},
+        'targetProduct': {'@type': 'WebApplication', 'name': 'YaComí', 'url': proyectos.ycm_demo(lang), 'inLanguage': ['en', 'es'], 'applicationCategory': 'HealthApplication', 'operatingSystem': 'Web'},
         'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}}
 }
 
@@ -146,7 +147,7 @@ def head(lang, key, meta, noindex=False):
     hl = ''
     if not noindex:
         hl = ('<link rel="alternate" hreflang="es" href="%s">\n<link rel="alternate" hreflang="en" href="%s">\n'
-              '<link rel="alternate" hreflang="x-default" href="%s">\n') % (es_u, en_u, es_u)
+              '<link rel="alternate" hreflang="x-default" href="%s">\n') % (es_u, en_u, en_u)
     ld = ''
     if key in JSONLD:
         ld = '<script type="application/ld+json">' + json.dumps(JSONLD[key](lang), ensure_ascii=False, separators=(',', ':')) + '</script>\n'
@@ -178,7 +179,7 @@ def render(lang, key, cap, css_name, noindex=False):
     body = re.sub(r'(data-t="(\w+)"[^>]*>)([^<]*)(<)', lambda m: m.group(1) + (ES[m.group(2)] if (m.group(2) in ES and '<' not in ES[m.group(2)]) else m.group(3)) + m.group(4), body)
     es_href, en_href = URLS[key][0], URLS[key][1]
     body = body.replace('data-l="es"', 'data-l="es" data-href="%s"' % es_href).replace('data-l="en"', 'data-l="en" data-href="%s"' % en_href)
-    body = body.replace('<span>m4rkits.dev/web-development</span>', '<span>m4rkits.dev/%s</span>' % ('en/web-development' if lang == 'en' else 'desarrollo-web'))
+    body = body.replace('<span>m4rkits.dev/web-development</span>', '<span>m4rkits.dev%s</span>' % URLS['web'][i].rstrip('/'))
     if lang == 'en':
         for a, b in EN_LITERALS:
             body = body.replace(a, b)
@@ -208,7 +209,7 @@ def static_files(outdir, css_name, pages):
     for t in texts:
         for m in re.finditer(r'/(img|fonts|vendor)/[A-Za-z0-9_./\-]+\.(?:png|jpg|jpeg|webp|svg|ico|avif|woff2|js)', t):
             used.add(m.group(0))
-    used.add('/img/og-portfolio.png'); used.add('/img/og-web.png')
+    used.add('/img/og-portfolio.png'); used.add('/img/og-portfolio-en.png')
     for f in os.listdir(SRC + '/img'):
         if f.startswith('cert-') and f.endswith('.webp'):
             used.add('/img/' + f)  # se piden por JavaScript al abrir un certificado
@@ -226,11 +227,11 @@ def static_files(outdir, css_name, pages):
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for k in idx:
         es_u, en_u = SITE + URLS[k][0], SITE + URLS[k][1]
-        for loc in (es_u, en_u):
-            pr = '1.0' if k == 'home' and loc == es_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k in ('qva', 'ycm') else '0.3')))
+        for loc in (en_u, es_u):
+            pr = '1.0' if k == 'home' and loc == en_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k in ('qva', 'ycm') else '0.3')))
             xml.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>'
                        '<xhtml:link rel="alternate" hreflang="es" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>'
-                       '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>' % (loc, LASTMOD.get(k, LASTMOD_DEFAULT), pr, es_u, en_u, es_u))
+                       '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>' % (loc, LASTMOD.get(k, LASTMOD_DEFAULT), pr, es_u, en_u, en_u))
     xml.append('</urlset>')
     open(outdir + '/sitemap.xml', 'w', encoding='utf-8').write('\n'.join(xml) + '\n')
     open(outdir + '/robots.txt', 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: https://m4rkits.dev/sitemap.xml\n')
@@ -242,26 +243,26 @@ def static_files(outdir, css_name, pages):
 
 LLMS = """# M4rKitS.dev
 
-> Marcos Rodríguez (M4rKitS) is a Full Stack Developer based in Vantaa, Finland. He is studying the Full Stack master at Conquer Blocks and builds clear, fast websites for small businesses in Spanish and English.
+> Marcos Rodríguez (M4rKitS) is a Full Stack Developer based in Vantaa, Finland. He builds websites and web apps for small businesses, in English and Spanish, and is studying the Full Stack master at Conquer Blocks.
 
-The site has two sections, each available in Spanish and in English:
+The site is in English (main) and Spanish (under /es/):
 
-- [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
-- [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
-- [YaComí](https://m4rkits.dev/en/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado), [code](https://github.com/M4rKitS/yacomi)).
-- [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
-- [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
+- [Portfolio](https://m4rkits.dev/): his training (master modules, certificates), projects and where he is heading.
+- [Services](https://m4rkits.dev/services/): websites and web apps for small businesses, project examples, plans and a contact form.
+- [YaComí](https://m4rkits.dev/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado?lang=en), [code](https://github.com/M4rKitS/yacomi)).
+- [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/projects/que-veo-ahora/): a hybrid film and series recommender in Python (content similarity plus audience opinion) covering the streaming services of the US (111,603 titles) and Spain (44,914), with filtering by the services you have ([English site](https://queveoahora.pages.dev/en/), [Spanish site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [Portfolio in Spanish](https://m4rkits.dev/es/) and [services in Spanish](https://m4rkits.dev/es/servicios/).
 
 ## Links
 
 - [GitHub](https://github.com/M4rKitS)
 - [LinkedIn](https://www.linkedin.com/in/mrodriguezhdz)
 - Email: contact@m4rkits.dev
-- Languages: Spanish and English
+- Languages: English and Spanish
 
 ## Legal
 
-- [Legal notice](https://m4rkits.dev/en/legal-notice/), [Privacy policy](https://m4rkits.dev/en/privacy/), [Cookie policy](https://m4rkits.dev/en/cookies/)
+- [Legal notice](https://m4rkits.dev/legal-notice/), [Privacy policy](https://m4rkits.dev/privacy/), [Cookie policy](https://m4rkits.dev/cookies/)
 """
 
 HEADERS = """/*
@@ -288,17 +289,37 @@ HEADERS = """/*
 
 # Fecha de la última modificación de cada página (formato AAAA-MM-DD). Se actualiza al cambiar el contenido de esa página.
 LASTMOD_DEFAULT = '2026-11-05'
-LASTMOD = {'home': '2026-11-27', 'web': '2026-11-10', 'qva': '2026-11-27', 'ycm': '2026-11-27'}
+LASTMOD = {'home': '2026-12-14', 'web': '2026-12-14', 'qva': '2026-12-14', 'ycm': '2026-12-14', 'aviso': '2026-12-14', 'priv': '2026-12-14', 'cook': '2026-12-14'}
 
+# Direcciones antiguas (español en la raíz, inglés en /en/) hacia las nuevas. Las reglas concretas van antes que las generales.
 REDIRECTS = """https://m4rkits.pages.dev/* https://m4rkits.dev/:splat 301
 /index.html / 301
-/gracias.html /gracias/ 301
-/web-development /desarrollo-web/ 301
-/web-development/ /desarrollo-web/ 301
-/web-development/index.html /desarrollo-web/ 301
-/tbh /desarrollo-web/ 301
-/tbh/ /desarrollo-web/ 301
-/tbh.html /desarrollo-web/ 301
+/en /  301
+/en/ / 301
+/en/web-development /services/ 301
+/en/web-development/ /services/ 301
+/en/legal-notice/ /legal-notice/ 301
+/en/privacy/ /privacy/ 301
+/en/cookies/ /cookies/ 301
+/en/thanks/ /thanks/ 301
+/en/projects/* /projects/:splat 301
+/en/* /:splat 301
+/desarrollo-web /es/servicios/ 301
+/desarrollo-web/ /es/servicios/ 301
+/aviso-legal /es/aviso-legal/ 301
+/aviso-legal/ /es/aviso-legal/ 301
+/privacidad /es/privacidad/ 301
+/privacidad/ /es/privacidad/ 301
+/gracias /es/gracias/ 301
+/gracias/ /es/gracias/ 301
+/gracias.html /es/gracias/ 301
+/proyectos/* /es/proyectos/:splat 301
+/web-development /services/ 301
+/web-development/ /services/ 301
+/web-development/index.html /services/ 301
+/tbh /services/ 301
+/tbh/ /services/ 301
+/tbh.html /services/ 301
 """
 
 
@@ -334,15 +355,18 @@ def main(outdir):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             open(path, 'w', encoding='utf-8').write(out)
             pages.append((lang, key, path))
-    # pagina 404 real (evita que Pages sirva index.html con 200 para rutas inexistentes)
-    ES.clear(); ES.update(es_orig); d1.ONLY_LANG = None
-    cap = d1.build_notfound()
-    h404 = render('es', 'gracias', cap, css_name, True)
-    h404 = re.sub(r'<link rel="canonical"[^>]*>\n', '', h404)
-    h404 = re.sub(r'<meta property="og:url"[^>]*>\n', '', h404)
-    h404 = h404.replace('data-href="/gracias/"', 'data-href="/"').replace('data-href="/en/thanks/"', 'data-href="/en/"')
-    open(outdir + '/404.html', 'w', encoding='utf-8').write(h404)
-    pages.append(('es', '404', outdir + '/404.html'))
+    # páginas 404 reales: inglés en la raíz y español en /es/ (Cloudflare Pages usa la más cercana a la ruta)
+    for lang, path in (('en', '/404.html'), ('es', '/es/404.html')):
+        ES.clear(); ES.update(es_orig); d1.ONLY_LANG = lang
+        if lang == 'en':
+            ES.update(common.EN)
+        h404 = render(lang, 'gracias', d1.build_notfound(), css_name, True)
+        h404 = re.sub(r'<link rel="canonical"[^>]*>\n', '', h404)
+        h404 = re.sub(r'<meta property="og:url"[^>]*>\n', '', h404)
+        h404 = h404.replace('data-href="%s"' % URLS['gracias'][0], 'data-href="%s"' % URLS['home'][0]).replace('data-href="%s"' % URLS['gracias'][1], 'data-href="%s"' % URLS['home'][1])
+        os.makedirs(os.path.dirname(outdir + path), exist_ok=True)
+        open(outdir + path, 'w', encoding='utf-8').write(h404)
+        pages.append((lang, '404', outdir + path))
     ES.clear(); ES.update(es_orig)
     miss = static_files(outdir, css_name, pages)
     if miss:

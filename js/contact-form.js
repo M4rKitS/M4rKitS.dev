@@ -1,5 +1,5 @@
 /* Formulario de contacto: validación, envío con EmailJS y enlace de WhatsApp con el mensaje del idioma y del plan. */
-import { tx, lang, cfg } from './i18n.js?v=0cf1722c';
+import { tx, lang, cfg } from './i18n.js?v=cb569ddf';
 export function initContactForm() {
   var f = document.getElementById('contact-form');
   if (!f) return;
@@ -37,7 +37,7 @@ export function initContactForm() {
     var t = tx('cf_wa_text'),
       p = plan();
     if (p !== '0') {
-      var nm = tx('pl' + p + '_n');
+      var nm = tx('cf_' + p);
       if (nm) {
         t += ' ' + tx('cf_wa_plan').replace('{n}', nm);
       }
@@ -101,7 +101,7 @@ export function initContactForm() {
       em = m.value.trim(),
       biz = (f.elements.business.value || '').trim(),
       p = plan();
-    var svc = p !== '0' ? tx('pl' + p + '_n') : tx('cf_idk');
+    var svc = p !== '0' ? tx('cf_' + p) : tx('cf_idk');
     var subject = svc + (biz ? ' · ' + biz : '');
     var message =
       t.value.trim() +

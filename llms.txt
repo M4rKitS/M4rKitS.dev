@@ -1,22 +1,22 @@
 # M4rKitS.dev
 
-> Marcos Rodríguez (M4rKitS) is a Full Stack Developer based in Vantaa, Finland. He is studying the Full Stack master at Conquer Blocks and builds clear, fast websites for small businesses in Spanish and English.
+> Marcos Rodríguez (M4rKitS) is a Full Stack Developer based in Vantaa, Finland. He builds websites and web apps for small businesses, in English and Spanish, and is studying the Full Stack master at Conquer Blocks.
 
-The site has two sections, each available in Spanish and in English:
+The site is in English (main) and Spanish (under /es/):
 
-- [Portfolio](https://m4rkits.dev/): his training (master modules, certificates) and where he is heading.
-- [Web development](https://m4rkits.dev/desarrollo-web/): the website service for small businesses, project examples and a contact form.
-- [YaComí](https://m4rkits.dev/en/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado), [code](https://github.com/M4rKitS/yacomi)).
-- [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/en/projects/que-veo-ahora/): a hybrid Netflix recommender in Python (content similarity plus audience opinion), with a Spanish version on the Netflix Spain catalogue and an English one on the Netflix USA catalogue; his project for the Advanced Python module ([Spanish site](https://queveoahora.pages.dev), [English site](https://queveoahora.pages.dev/en/), [code](https://github.com/M4rKitS/recomendador-netflix)).
-- [Portfolio in English](https://m4rkits.dev/en/) and [web development in English](https://m4rkits.dev/en/web-development/).
+- [Portfolio](https://m4rkits.dev/): his training (master modules, certificates), projects and where he is heading.
+- [Services](https://m4rkits.dev/services/): websites and web apps for small businesses, project examples, plans and a contact form.
+- [YaComí](https://m4rkits.dev/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado?lang=en), [code](https://github.com/M4rKitS/yacomi)).
+- [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/projects/que-veo-ahora/): a hybrid film and series recommender in Python (content similarity plus audience opinion) covering the streaming services of the US (111,603 titles) and Spain (44,914), with filtering by the services you have ([English site](https://queveoahora.pages.dev/en/), [Spanish site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [Portfolio in Spanish](https://m4rkits.dev/es/) and [services in Spanish](https://m4rkits.dev/es/servicios/).
 
 ## Links
 
 - [GitHub](https://github.com/M4rKitS)
 - [LinkedIn](https://www.linkedin.com/in/mrodriguezhdz)
 - Email: contact@m4rkits.dev
-- Languages: Spanish and English
+- Languages: English and Spanish
 
 ## Legal
 
-- [Legal notice](https://m4rkits.dev/en/legal-notice/), [Privacy policy](https://m4rkits.dev/en/privacy/), [Cookie policy](https://m4rkits.dev/en/cookies/)
+- [Legal notice](https://m4rkits.dev/legal-notice/), [Privacy policy](https://m4rkits.dev/privacy/), [Cookie policy](https://m4rkits.dev/cookies/)
