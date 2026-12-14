@@ -1,30 +1,32 @@
 # M4rKitS.dev
 
-> Personal portfolio and freelance web development site, in Spanish and English.
+> Personal portfolio and freelance services (websites and web apps), in English and Spanish.
 
 ![M4rKitS.dev screenshot](./assets/readme-screenshot.jpg)
 
-**Live site:** [m4rkits.dev](https://m4rkits.dev/) · [English](https://m4rkits.dev/en/)
+**Live site:** [m4rkits.dev](https://m4rkits.dev/) · [Español](https://m4rkits.dev/es/)
 
 ## About
 
-This is the source of my personal site. It has two parts:
+This is the source of my personal site. It has three parts:
 
-- **Portfolio** (`/`): who I am, what I have learned in the Full Stack master at Conquer Blocks, my certificates and where I am heading.
-- **Web development** (`/desarrollo-web/`): the website service I offer to small businesses, project examples and a contact form.
+- **Portfolio** (`/`): who I am, what I have learned in the Full Stack master at Conquer Blocks, my projects, my certificates and where I am heading.
+- **Services** (`/services/`): the websites and web apps I build for businesses, projects you can try, how we work and a contact form.
+- **Project pages** (`/projects/`): [YaComí](https://m4rkits.dev/projects/yacomi/) and [What should I watch?](https://m4rkits.dev/projects/que-veo-ahora/), with the problem, the technical decisions and links to the live apps and their code.
 
-Everything is available in Spanish and in English, each with its own URL. No framework and no dependencies to install: plain HTML, CSS and JavaScript, served as static files from Cloudflare Pages.
+English is the main language, at the root, and every page has its Spanish version under `/es/`. No framework and no dependencies to install: plain HTML, CSS and JavaScript, served as static files from Cloudflare Pages.
 
 ## Features
 
-- **Bilingual with real URLs**: Spanish at `/`, English at `/en/`. Each page declares its `hreflang` alternates and a canonical address, and the sitemap lists both versions.
+- **Bilingual with real URLs**: each page declares its `hreflang` alternates and a canonical address, the sitemap lists both versions and old addresses redirect permanently.
 - **Light and dark mode**, remembered in the browser.
-- **Privacy by design**: no advertising or tracking cookies, fonts served from the site itself, visit statistics with Cloudflare Web Analytics (cookieless), and external content (a project preview window) only loads when the visitor asks for it.
-- **Certificate viewer**: each certificate with an image opens in a window styled like the project previews, with the technology logo in the title bar. The images (WebP) are only downloaded when one is opened.
+- **Privacy by design**: no advertising or tracking cookies, fonts served from the site itself and visit statistics with Cloudflare Web Analytics (cookieless).
+- **Demo video** with a desktop and a mobile recording: each screen gets its own, and nothing is downloaded until the visitor presses play.
+- **Certificate viewer**: each certificate with an image opens in a window, with the technology logo in the title bar. The images (WebP) are only downloaded when one is opened.
 - **Legal pages** in both languages: legal notice, privacy policy and cookie policy.
 - **Contact form** with [EmailJS](https://www.emailjs.com/): a notification for me, an automatic reply for the visitor and a thank-you page.
-- **Accessible**: keyboard navigation, visible focus, labelled controls, reduced-motion support. Local Lighthouse audits give 100 for accessibility and for SEO.
-- **Scroll animations** with [GSAP](https://gsap.com/) and ScrollTrigger, self-hosted and loaded after the page: staggered reveals, a progress bar and a marquee that reacts to scroll speed. They respect the reduced-motion preference and never hide content if JavaScript fails.
+- **Accessible**: keyboard navigation, visible focus, labelled controls, reduced-motion support.
+- **Scroll animations** with [GSAP](https://gsap.com/) and ScrollTrigger, self-hosted and loaded after the page: staggered reveals, a progress bar and a marquee. They respect the reduced-motion preference and never hide content if JavaScript fails.
 - **Light on the wire**: WebP images in several sizes, one shared stylesheet with long cache, no third-party requests apart from Cloudflare's own analytics (GSAP is served from this site).
 
 ## Tech stack
@@ -43,14 +45,15 @@ Everything is available in Spanish and in English, each with its own URL. No fra
 
 ```text
 .
-├── index.html                 # Portfolio (Spanish)
-├── desarrollo-web/            # Web development page (Spanish)
-├── aviso-legal/ privacidad/ cookies/ gracias/
-├── en/                        # English version of every page
+├── index.html                 # Portfolio (English)
+├── services/                  # Services page
+├── projects/                  # One page per project
+├── legal-notice/ privacy/ cookies/ thanks/
+├── es/                        # Spanish version of every page
 ├── css/                       # Shared stylesheet (content-hashed file name)
 ├── js/                        # Built JavaScript modules (one entry file per page type)
 ├── src/                       # Source: page generator (Python) and JavaScript modules
-├── img/ fonts/ vendor/        # Images, self-hosted fonts, EmailJS SDK
+├── img/ fonts/ vendor/        # Images and videos, self-hosted fonts, EmailJS SDK
 ├── sitemap.xml  robots.txt  llms.txt
 └── _headers  _redirects       # Cloudflare Pages configuration
 ```

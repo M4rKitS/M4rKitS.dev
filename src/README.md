@@ -7,8 +7,9 @@ Las páginas HTML de la raíz del repositorio **se generan desde aquí**. Esta c
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `site.py` | Construye la web completa: páginas en español y en inglés, `hreflang`, canónicas, sitemap, `robots.txt`, `_headers` y `_redirects`. |
+| `site.py` | Construye la web completa: páginas en inglés (raíz) y en español (`/es/`), `hreflang`, canónicas, sitemap, `robots.txt`, `_headers` y `_redirects`. |
 | `d1.py` | Diseño: CSS y marcado de cada sección. |
+| `proyectos.py` | Tarjetas y páginas de los proyectos, con sus textos y el vídeo de demo. |
 | `common.py` | Textos en español e inglés (`ES` y `EN`), iconos y utilidades. |
 | `legal.py` | Aviso legal, política de privacidad y de cookies, en los dos idiomas. |
 | `wbdata.py` | Contenido de la ventana de conocimientos. |
@@ -22,12 +23,12 @@ Cada página carga **un solo archivo de entrada** como módulo ES (`<script type
 solo lo que la página necesita:
 
 - `home.js`: portfolio.
-- `web.js`: desarrollo web (formulario, proyectos, planes).
+- `web.js`: servicios (formulario, proyectos, planes).
 - `basic.js`: avisos legales, gracias y 404.
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
 `nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro), `lang-switch.js`,
-`workbench.js`, `certs.js`, `projects.js`, `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
+`workbench.js`, `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeo de demo), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
 `shine.js`, `scroll-top.js` y `motion.js` (GSAP, que se carga después de `load`).
 
 `i18n.js` lee del HTML el diccionario del idioma (un bloque JSON con `id="i18n"`) y ofrece `tx(clave)`.
