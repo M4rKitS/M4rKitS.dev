@@ -207,7 +207,7 @@ def static_files(outdir, css_name, pages):
     texts = [open(p, encoding='utf-8').read() for _, _, p in pages] + [open(outdir + '/css/' + css_name, encoding='utf-8').read()]
     texts += [open(outdir + '/js/' + f, encoding='utf-8').read() for f in os.listdir(outdir + '/js')]
     for t in texts:
-        for m in re.finditer(r'/(img|fonts|vendor)/[A-Za-z0-9_./\-]+\.(?:png|jpg|jpeg|webp|svg|ico|avif|woff2|js)', t):
+        for m in re.finditer(r'/(img|fonts|vendor)/[A-Za-z0-9_./\-]+\.(?:png|jpg|jpeg|webp|svg|ico|avif|woff2|js|mp4)', t):
             used.add(m.group(0))
     used.add('/img/og-portfolio.png'); used.add('/img/og-portfolio-en.png')
     for f in os.listdir(SRC + '/img'):

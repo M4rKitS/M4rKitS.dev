@@ -4,9 +4,11 @@ import { initShine } from './shine.js';
 import { initScrollTop } from './scroll-top.js';
 import { initNav } from './nav.js';
 import { initTheme } from './theme.js';
+import { initDemo } from './demo.js';
 
 initLangSwitch();
 initShine();
 initScrollTop();
 initNav();
 initTheme();
+initDemo();

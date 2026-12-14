@@ -261,6 +261,25 @@ def _fig(src, w, h, alt, cls='', bar=True, eager=False, url='queveoahora.pages.d
     return '<figure class="pj-shot %s">%s<img src="%s" alt="%s" width="%d" height="%d" %s decoding="async"></figure>' % (cls, b, src, alt, w, h, load)
 
 
+# vídeo de demo de «¿Qué veo ahora?»: sin sonido y sin precarga, para que no pese hasta que se pulsa
+DEMO = {
+    'es': ('Míralo <em>en marcha</em>', 'Una demo sin sonido: busca «spiderman», recorre las recomendaciones, «Cómo decide» y «Esta noche».',
+           'Vídeo de demo de ¿Qué veo ahora?'),
+    'en': ('See it <em>in action</em>', 'A silent demo: it searches «spiderman», goes through the recommendations, «How it decides» and «Tonight».',
+           'Demo video of What should I watch?'),
+}
+
+
+def demo_html(lang):
+    """Vídeo grande y apaisado en el ordenador; en el móvil, la grabación vertical (src/js/demo.js elige)."""
+    h, p, label = DEMO[lang]
+    f = 'img/demo-qva-%s' % lang
+    attrs = 'class="pj-vid" controls muted playsinline preload="none" aria-label="%s"' % label
+    return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2><p>%s</p></div><div class="pj-w2">'
+            '<video %s data-d="%s.mp4" data-dp="%s-poster.webp" data-m="%s-movil.mp4" data-mp="%s-movil-poster.webp"></video>'
+            '<noscript><video %s poster="%s-poster.webp" src="%s.mp4"></video></noscript></div></section>') % (h, p, attrs, f, f, f, f, attrs, f, f)
+
+
 def detail_main(lang, home, home_projects):
     t = TXT[lang]
     url = 'queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev'
@@ -290,6 +309,7 @@ def detail_main(lang, home, home_projects):
         '<h1>%s</h1><p class="pj-sub">%s</p><p class="pj-lead">%s</p><p class="pj-ctx">%s</p>%s</div>'
         '<div class="pj-w2">%s</div>'
         '<ul class="pj-facts pj-w2">%s</ul></header>'
+        '%s'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><p>%s</p>%s<p>%s</p></section>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><ol class="pj-steps">%s</ol>'
         '<h3 class="pj-h3">%s</h3><ul class="pj-scale">%s</ul><p class="pj-note">%s</p></section>'
@@ -304,6 +324,7 @@ def detail_main(lang, home, home_projects):
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
         _fig(qimg('portada-1440.webp', lang), 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True, url=url), facts,
+        demo_html(lang),
         t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']), t['p_end'],
         t['m_h'], t['m_lead'], steps, t['scale_h'], scale, t['scale_note'],
         _fig(qimg('como-decide-1440.webp', lang), 1440, 900, t['decide_alt'], url=url),
@@ -693,6 +714,10 @@ html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 .pj-pal i{display:block;height:64px;border-radius:12px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(11,31,58,.1)}
 .pj-pal b{font-weight:600;color:var(--ink)}
 .pj-pal span{font:500 .85rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.pj-demo{text-align:center}
+.pj-vid{display:block;width:100%;height:auto;aspect-ratio:16/10;margin:22px auto 0;border-radius:20px;background:#0b0c10;box-shadow:0 40px 70px -40px rgba(11,31,58,.6),0 0 0 1px rgba(11,31,58,.08)}
+@media(max-width:700px){.pj-vid{width:min(88%,330px);aspect-ratio:600/1298;border:6px solid #0B1F3A;border-radius:34px}}
+html:not(.js) video[data-d]{display:none}
 .pj-credit{margin-top:28px !important;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem !important;color:var(--muted)}
 .pj-back{display:inline-block;margin-top:6px;color:var(--acc);font-weight:500;text-decoration:none}
 .pj-back:hover{text-decoration:underline;text-underline-offset:3px}
