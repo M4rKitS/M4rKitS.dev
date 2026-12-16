@@ -12,7 +12,7 @@ This is the source of my personal site. It has three parts:
 
 - **Portfolio** (`/`): who I am, what I have learned in the Full Stack master at Conquer Blocks, my projects, my certificates and where I am heading.
 - **Services** (`/services/`): the websites and web apps I build for businesses, projects you can try, how we work and a contact form.
-- **Project pages** (`/projects/`): [YaComí](https://m4rkits.dev/projects/yacomi/) and [What should I watch?](https://m4rkits.dev/projects/que-veo-ahora/), with the problem, the technical decisions and links to the live apps and their code.
+- **Project pages** (`/projects/`): [YaComí](https://m4rkits.dev/projects/yacomi/), [What should I watch?](https://m4rkits.dev/projects/que-veo-ahora/) and [Dashboard](https://m4rkits.dev/projects/dashboard/), with the problem, the technical decisions and links to the live apps and their code. Dashboard is a personal panel that only runs on my Mac, so it has a video tour instead of a live demo.
 
 English is the main language, at the root, and every page has its Spanish version under `/es/`. No framework and no dependencies to install: plain HTML, CSS and JavaScript, served as static files from Cloudflare Pages.
 
