@@ -25,9 +25,10 @@ URLS = {
     'gracias': ('/es/gracias/', '/thanks/'),
     'qva': ('/es/proyectos/que-veo-ahora/', '/projects/que-veo-ahora/'),
     'ycm': ('/es/proyectos/yacomi/', '/projects/yacomi/'),
+    'dsh': ('/es/proyectos/dashboard/', '/projects/dashboard/'),
 }
 TOKENS = [('web', '1-aire-web-development.html'), ('aviso', '1-aire-aviso-legal.html'), ('priv', '1-aire-privacidad.html'),
-          ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('qva', '1-aire-que-veo-ahora.html'), ('ycm', '1-aire-yacomi.html'), ('home', '1-aire.html')]
+          ('cook', '1-aire-cookies.html'), ('gracias', '1-aire-gracias.html'), ('qva', '1-aire-que-veo-ahora.html'), ('ycm', '1-aire-yacomi.html'), ('dsh', '1-aire-dashboard.html'), ('home', '1-aire.html')]
 
 # Textos que las propuestas llevan solo en castellano dentro del marcado (se traducen en las paginas en ingles)
 EN_LITERALS = [
@@ -49,7 +50,8 @@ EN_LITERALS = [
 OG_ALT = {'home': ('Marcos Rodríguez, desarrollador de software Full Stack', 'Marcos Rodríguez, Full Stack software developer'),
           'web': ('M4rKitS.dev, webs y apps para tu negocio', 'M4rKitS.dev, websites and web apps for your business'),
           'qva': ('¿Qué veo ahora?, recomendador de películas y series con Python', 'What should I watch?, a film and series recommender in Python'),
-          'ycm': ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')}
+          'ycm': ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app'),
+          'dsh': ('Dashboard, panel de control personal para un negocio freelance', 'Dashboard, a personal control panel for a freelance business')}
 
 JSONLD = {
     'home': lambda lang: {
@@ -82,6 +84,12 @@ JSONLD = {
         'url': SITE + URLS['ycm'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.YCM_REPO,
         'programmingLanguage': ['TypeScript', 'SQL'],
         'targetProduct': {'@type': 'WebApplication', 'name': 'YaComí', 'url': proyectos.ycm_demo(lang), 'inLanguage': ['en', 'es'], 'applicationCategory': 'HealthApplication', 'operatingSystem': 'Web'},
+        'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}},
+    'dsh': lambda lang: {
+        '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': 'Dashboard',
+        'description': 'Local control panel for a freelance web development business: clients, prospecting, projects, calendar, reminders and the Instagram content plan.' if lang == 'en' else 'Panel de control local para un negocio freelance de desarrollo web: clientes, prospección, proyectos, calendario, recordatorios y plan de contenido de Instagram.',
+        'url': SITE + URLS['dsh'][lang == 'en'], 'inLanguage': lang, 'codeRepository': proyectos.DSH_REPO,
+        'programmingLanguage': ['TypeScript', 'CSS'], 'runtimePlatform': 'macOS',
         'author': {'@type': 'Person', 'name': 'Marcos Rodríguez', 'url': SITE + '/'}}
 }
 
@@ -223,12 +231,12 @@ def static_files(outdir, css_name, pages):
         shutil.copy(src, dst)
     shutil.copy(SRC + '/img/favicon.ico', outdir + '/favicon.ico')
     # 2) sitemap con alternativas de idioma
-    idx = [k for k in ('home', 'web', 'ycm', 'qva', 'aviso', 'priv', 'cook')]
+    idx = [k for k in ('home', 'web', 'ycm', 'qva', 'dsh', 'aviso', 'priv', 'cook')]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for k in idx:
         es_u, en_u = SITE + URLS[k][0], SITE + URLS[k][1]
         for loc in (en_u, es_u):
-            pr = '1.0' if k == 'home' and loc == en_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k in ('qva', 'ycm') else '0.3')))
+            pr = '1.0' if k == 'home' and loc == en_u else ('0.9' if k == 'home' else ('0.8' if k == 'web' else ('0.7' if k in ('qva', 'ycm', 'dsh') else '0.3')))
             xml.append('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>'
                        '<xhtml:link rel="alternate" hreflang="es" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                        '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>' % (loc, LASTMOD.get(k, LASTMOD_DEFAULT), pr, es_u, en_u, en_u))
@@ -251,6 +259,7 @@ The site is in English (main) and Spanish (under /es/):
 - [Services](https://m4rkits.dev/services/): websites and web apps for small businesses, project examples, plans and a contact form.
 - [YaComí](https://m4rkits.dev/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado?lang=en), [code](https://github.com/M4rKitS/yacomi)).
 - [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/projects/que-veo-ahora/): a hybrid film and series recommender in Python (content similarity plus audience opinion) covering the streaming services of the US (111,603 titles) and Spain (44,914), with filtering by the services you have ([English site](https://queveoahora.pages.dev/en/), [Spanish site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [Dashboard](https://m4rkits.dev/projects/dashboard/): a personal control panel for his freelance business (clients, prospecting, projects, calendar, reminders and the Instagram content plan), built with React, TypeScript, Hono on Cloudflare Workers, D1 and Drizzle. It runs only on his Mac, so there is no live demo ([code](https://github.com/M4rKitS/Dashboard)).
 - [Portfolio in Spanish](https://m4rkits.dev/es/) and [services in Spanish](https://m4rkits.dev/es/servicios/).
 
 ## Links
@@ -289,7 +298,7 @@ HEADERS = """/*
 
 # Fecha de la última modificación de cada página (formato AAAA-MM-DD). Se actualiza al cambiar el contenido de esa página.
 LASTMOD_DEFAULT = '2026-11-05'
-LASTMOD = {'home': '2026-12-14', 'web': '2026-12-14', 'qva': '2026-12-14', 'ycm': '2026-12-14', 'aviso': '2026-12-14', 'priv': '2026-12-14', 'cook': '2026-12-14'}
+LASTMOD = {'home': '2026-12-16', 'web': '2026-12-16', 'qva': '2026-12-14', 'ycm': '2026-12-14', 'dsh': '2026-12-16', 'aviso': '2026-12-14', 'priv': '2026-12-14', 'cook': '2026-12-14'}
 
 # Direcciones antiguas (español en la raíz, inglés en /en/) hacia las nuevas. Las reglas concretas van antes que las generales.
 REDIRECTS = """https://m4rkits.pages.dev/* https://m4rkits.dev/:splat 301
@@ -343,7 +352,7 @@ def main(outdir):
         if lang == 'en':
             ES.update(common.EN)
         builders = [('home', d1.build_home), ('web', d1.build_web), ('aviso', lambda: d1.build_legal('aviso')),
-                    ('priv', lambda: d1.build_legal('priv')), ('cook', lambda: d1.build_legal('cook')), ('gracias', d1.build_gracias), ('qva', d1.build_proyecto), ('ycm', lambda: d1.build_proyecto('ycm'))]
+                    ('priv', lambda: d1.build_legal('priv')), ('cook', lambda: d1.build_legal('cook')), ('gracias', d1.build_gracias), ('qva', d1.build_proyecto), ('ycm', lambda: d1.build_proyecto('ycm')), ('dsh', lambda: d1.build_proyecto('dsh'))]
         for key, fn in builders:
             cap = fn()
             if lang == 'en' and key in ('aviso', 'priv', 'cook'):

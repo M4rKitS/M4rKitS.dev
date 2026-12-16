@@ -8,6 +8,7 @@ The site is in English (main) and Spanish (under /es/):
 - [Services](https://m4rkits.dev/services/): websites and web apps for small businesses, project examples, plans and a contact form.
 - [YaComí](https://m4rkits.dev/projects/yacomi/): a full-stack food diary web app (React, TypeScript, Supabase, Cloudflare Workers and Gemini AI) with a barcode scanner for Finnish supermarkets, rebuilt from an iOS app he made earlier ([demo, no sign-up](https://yacomi.m4rkits.dev/invitado?lang=en), [code](https://github.com/M4rKitS/yacomi)).
 - [What should I watch? (¿Qué veo ahora?)](https://m4rkits.dev/projects/que-veo-ahora/): a hybrid film and series recommender in Python (content similarity plus audience opinion) covering the streaming services of the US (111,603 titles) and Spain (44,914), with filtering by the services you have ([English site](https://queveoahora.pages.dev/en/), [Spanish site](https://queveoahora.pages.dev), [code](https://github.com/M4rKitS/recomendador-netflix)).
+- [Dashboard](https://m4rkits.dev/projects/dashboard/): a personal control panel for his freelance business (clients, prospecting, projects, calendar, reminders and the Instagram content plan), built with React, TypeScript, Hono on Cloudflare Workers, D1 and Drizzle. It runs only on his Mac, so there is no live demo ([code](https://github.com/M4rKitS/Dashboard)).
 - [Portfolio in Spanish](https://m4rkits.dev/es/) and [services in Spanish](https://m4rkits.dev/es/servicios/).
 
 ## Links

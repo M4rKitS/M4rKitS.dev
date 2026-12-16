@@ -1766,6 +1766,8 @@ PROJ_META = {
             ('¿Qué veo ahora?, recomendador de películas y series con Python', 'What should I watch?, a film and series recommender in Python')),
     'ycm': (proyectos.detail_ycm, ('https://m4rkits.dev/img/og-yacomi.jpg',) * 2,
             ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')),
+    'dsh': (proyectos.detail_dsh, ('https://m4rkits.dev/img/og-dashboard.jpg',) * 2,
+            ('Dashboard, panel de control personal para un negocio freelance', 'Dashboard, a personal control panel for a freelance business')),
 }
 
 

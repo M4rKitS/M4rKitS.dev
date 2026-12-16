@@ -21,6 +21,8 @@ def yimg(name, lang):
     return 'img/yacomi-%s%s' % ('en-' if lang == 'en' else '', name)
 YCM_APP = 'https://yacomi.m4rkits.dev'
 YCM_REPO = 'https://github.com/M4rKitS/yacomi'
+DSH = '1-aire-dashboard.html'   # se sustituye por /proyectos/dashboard/ o /projects/dashboard/
+DSH_REPO = 'https://github.com/M4rKitS/Dashboard'   # sin demo ni versión en línea: solo funciona en el Mac de Marcos
 # Con qué está hecho cada proyecto, por capas (sustituye a las etiquetas sueltas)
 LAYERS = {
     'qva': {'es': [('Motor', 'Sistema de recomendación híbrido con Python, pandas, numpy, NLTK y TF-IDF'),
@@ -35,6 +37,26 @@ LAYERS = {
             'en': [('Frontend', 'React 19, TypeScript and Vite, mobile-first and installable as an app (PWA)'),
                    ('Backend', 'Supabase (PostgreSQL) and Cloudflare Workers, with Gemini AI'),
                    ('Design', 'UX/UI and its own brand: logo, icons and palette')]},
+    'dsh': {'es': [('Interfaz', 'React 19, TypeScript y Vite, con CSS propio e instalable como app (PWA)'),
+                   ('API', 'Hono sobre Cloudflare Workers, en local'),
+                   ('Datos', 'D1 (SQLite) con Drizzle ORM y migraciones')],
+            'en': [('Interface', 'React 19, TypeScript and Vite, with its own CSS and installable as an app (PWA)'),
+                   ('API', 'Hono on Cloudflare Workers, running locally'),
+                   ('Data', 'D1 (SQLite) with Drizzle ORM and migrations')]},
+    'dsh_full': {'es': [('Interfaz', 'React 19, react-router y TypeScript, una vista por archivo'),
+                        ('Estilos', 'CSS propio con variables, sin librería de interfaz'),
+                        ('Compilación', 'Vite, con un solo comando para la web y la API'),
+                        ('API', 'Hono sobre Cloudflare Workers (workerd), en local'),
+                        ('Datos', 'Cloudflare D1 (SQLite) con Drizzle ORM y migraciones SQL versionadas'),
+                        ('Instalable', 'PWA, para tenerlo en el Dock como una app'),
+                        ('Servicio', 'LaunchAgent de macOS: arranca solo al iniciar sesión')],
+                  'en': [('Interface', 'React 19, react-router and TypeScript, one view per file'),
+                         ('Styling', 'Plain CSS with variables, no UI library'),
+                         ('Build', 'Vite, with one command for the web app and the API'),
+                         ('API', 'Hono on Cloudflare Workers (workerd), running locally'),
+                         ('Data', 'Cloudflare D1 (SQLite) with Drizzle ORM and versioned SQL migrations'),
+                         ('Installable', 'PWA, to keep it in the Dock like an app'),
+                         ('Service', 'A macOS LaunchAgent: it starts by itself when I log in')]},
     'own': {'es': [('Web', 'HTML, CSS y JavaScript en módulos'), ('Generador', 'Python, sin dependencias'), ('Publicación', 'Cloudflare Pages')],
             'en': [('Web', 'HTML, CSS and JavaScript modules'), ('Generator', 'Python, no dependencies'), ('Hosting', 'Cloudflare Pages')]},
     'tbh': {'es': [('Diseño', 'Identidad en verde salvia y formulario de contacto'), ('SEO', 'Blog para posicionar en Google y Google Analytics'),
@@ -65,6 +87,12 @@ ES.update({
     'qva_cta': 'Ver proyecto', 'qva_web': 'España', 'qva_web_en': 'EE. UU.', 'qva_code': 'GitHub',
     'mt_qva': '¿Qué veo ahora? · Recomendador de películas y series con Python | M4rKitS.dev',
     'md_qva': 'Recomendador híbrido en Python que busca en todas las plataformas de streaming de España o de EE. UU. los títulos más parecidos al que te gustó, te dice dónde verlos y por qué.',
+    'dsh_t': 'Dashboard', 'dsh_tag': 'Panel de control personal · app local',
+    'dsh_d': 'Mi negocio freelance en una sola pantalla: clientes, prospección, proyectos, calendario, recordatorios y el plan de Instagram.',
+    'dsh_d2': 'Un proyecto personal que uso a diario. Funciona solo en mi Mac, así que los datos de mis clientes no salen de mi ordenador.',
+    'dsh_cta': 'Ver proyecto', 'dsh_code': 'Ver código',
+    'mt_dsh': 'Dashboard · Panel de control personal con React y Cloudflare Workers | M4rKitS.dev',
+    'md_dsh': 'Panel de control local para llevar un negocio freelance: clientes, prospección, proyectos, calendario, recordatorios y el plan de Instagram. React, TypeScript, Hono, D1 y Drizzle. Funciona solo en mi Mac.',
 })
 EN.update({
     'tbh_t': 'TBH Strategy', 'tbh_tag': 'Social media consultancy website', 'tbh_cta': 'Visit website',
@@ -81,6 +109,12 @@ EN.update({
     'qva_cta': 'See project', 'qva_web': 'Spain', 'qva_web_en': 'USA', 'qva_code': 'GitHub',
     'mt_qva': 'What should I watch? · Film and series recommender in Python | M4rKitS.dev',
     'md_qva': 'Hybrid Python recommender that searches every streaming service in the US or Spain for the titles closest to the one you liked, and tells you where to watch them and why.',
+    'dsh_t': 'Dashboard', 'dsh_tag': 'Personal control panel · local app',
+    'dsh_d': 'My freelance business on a single screen: clients, prospecting, projects, calendar, reminders and the Instagram plan.',
+    'dsh_d2': 'A personal project I use every day. It runs only on my Mac, so my clients\' data never leaves my computer.',
+    'dsh_cta': 'See project', 'dsh_code': 'See the code',
+    'mt_dsh': 'Dashboard · Personal control panel built with React and Cloudflare Workers | M4rKitS.dev',
+    'md_dsh': 'A local control panel for running a freelance business: clients, prospecting, projects, calendar, reminders and the Instagram plan. React, TypeScript, Hono, D1 and Drizzle. It runs only on my Mac.',
 })
 
 
@@ -89,7 +123,7 @@ def _ext(href, label, cls, icon='ur', flag=None):
     return '<a class="%s" href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (cls, href, pic, label)
 
 
-def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, external=False):
+def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, external=False, dims=(1000, 625)):
     """Una tarjeta del montón. La barra (con el título del proyecto) es un botón que abre la tarjeta;
     el contenido se despliega debajo. Sin JavaScript (html sin la clase js) todas se ven abiertas."""
     mock_bar = ('<span class="mock-bar"><i></i><i></i><i></i><span>%s</span></span>' % url) if url else ''
@@ -114,9 +148,9 @@ def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, externa
         '<div class="pj-act"><a class="wk-cta" href="%s"%s><span>%%(%s_cta)s</span><i>%s</i></a>'
         '<span class="pj-lks">%s</span></div></div>'
         '<a class="wk-vis" href="%s"%s tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
-        '<img src="%s" alt="" width="1000" height="625" loading="lazy"></span></a>'
+        '<img src="%s" alt="" width="%d" height="%d" loading="lazy"></span></a>'
         '</div></div></div></article></li>') % (' is-open' if opened else '', 'true' if opened else 'false', pid, key, key, CHEV, peek, pid, href, ext, key, key, d2, rows, href, ext, key,
-                                                ic('ur', 18), links, href, ext, '' if url else ' pj-nobar', mock_bar, img)
+                                                ic('ur', 18), links, href, ext, '' if url else ' pj-nobar', mock_bar, img, dims[0], dims[1])
 
 
 # miniaturas de la vista previa (alto real 300 px, se muestran a 150; en el móvil, a 110)
@@ -127,6 +161,7 @@ THUMBS = {
                ('img/mini-yacomi-en-4.webp', 240, 300), ('img/mini-yacomi-en-5.webp', 480, 300)],
     'tbh': [('img/mini-tbh-1.webp', 480, 300), ('img/mini-tbh-2.webp', 240, 300), ('img/mini-tbh-3.webp', 480, 300),
             ('img/mini-tbh-4.webp', 480, 300), ('img/mini-tbh-5.webp', 480, 300)],
+    'dsh': [('img/mini-dashboard-%d.webp' % i, 480, 300) for i in range(1, 6)],
     'qva': [('img/mini-qva4-1.webp', 480, 300), ('img/mini-qva4-2.webp', 240, 300), ('img/mini-qva4-3.webp', 480, 300),
             ('img/mini-qva4-4.webp', 240, 300), ('img/mini-qva4-5.webp', 480, 300)],
     'qva_en': [('img/mini-qva4-en-1.webp', 480, 300), ('img/mini-qva4-en-2.webp', 240, 300), ('img/mini-qva4-en-3.webp', 480, 300),
@@ -148,10 +183,12 @@ def card_html(lang, page='home'):
         'qva': dict(href=QVA, key='qva', img=qimg('portada-1000.webp', lang), thumbs=THUMBS['qva_en' if lang == 'en' else 'qva'],
                     links=webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'),
                     url='queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev'),
+        'dsh': dict(href=DSH, key='dsh', img='img/dashboard-resumen.webp', dims=(800, 500), thumbs=THUMBS['dsh'], url='localhost',
+                    links=_ext(DSH_REPO, '%(dsh_code)s', 'pj-lk', 'gh')),
         'tbh': dict(href=TBH_WEB, key='tbh', img='img/tbh2-portada-1000.webp', thumbs=THUMBS['tbh'], url='tbhstrategy.com', external=True,
                     links=''),
     }
-    order = ('tbh', 'ycm', 'qva') if page == 'services' else ('ycm', 'qva')
+    order = ('tbh', 'ycm', 'qva', 'dsh') if page == 'services' else ('ycm', 'qva', 'dsh')
     html = '<ul class="wl pjl pj-stack">'
     for i, k in enumerate(order):
         c = dict(cards[k])
@@ -159,7 +196,7 @@ def card_html(lang, page='home'):
             c['who'] = ('who_l', 'who_client' if k == 'tbh' else 'who_own')
         html += _card(i + 1, lang=lang, **c)
     html += '</ul>'
-    keys = [k for k in ES if k.startswith(('qva_', 'ycm_', 'tbh_', 'who_'))]
+    keys = [k for k in ES if k.startswith(('qva_', 'ycm_', 'tbh_', 'dsh_', 'who_'))]
     return html % {k: ES[k] for k in keys}
 
 
@@ -555,6 +592,187 @@ def detail_ycm(lang, home, home_projects):
         t['r_h'], retos,
         t['s_h'], layers_html('ycm_full', lang, 'wk-ly pj-ly'), btns, t['credit'], home_projects, t['back'])
 
+
+# ---------------------------------------------------------------- Dashboard (panel de control personal)
+TXT_DSH = {
+    'es': dict(
+        crumb=('Portfolio', 'Proyectos'),
+        h1='Dashboard',
+        sub='Panel de control personal · app local',
+        lead='Mi negocio freelance de desarrollo web en una sola pantalla: clientes, prospección, proyectos, calendario, recordatorios y el plan de contenido de Instagram.',
+        ctx='Un proyecto personal que uso a diario, hecho de principio a fin por mí. Funciona solo en mi Mac: no hay versión en línea ni demo en vivo, y los datos de mis clientes no salen de mi ordenador. La interfaz está en castellano.',
+        code='Ver el código en GitHub',
+        hero_alt='Pantalla Resumen de Dashboard: cifras del negocio, tareas de la semana y próximos recordatorios, con datos de ejemplo',
+        facts=[('6', 'etapas de seguimiento'), ('7', 'secciones'), ('1', 'Worker para web y API'), ('100 %', 'local, en mi Mac')],
+        v_h='Un <em>recorrido</em> de 55 segundos',
+        v_p='Sin sonido y con datos de ejemplo: el resumen, una tarjeta que se arrastra entre etapas, la prospección y el calendario, una tarea de Instagram y la ficha de una publicación.',
+        v_label='Recorrido en vídeo por Dashboard, sin sonido',
+        p_h='Por qué lo <em>hice</em>',
+        p_body=['Cuando trabajas por tu cuenta, la información acaba repartida entre hojas de cálculo, notas, un calendario y tu cabeza. Quería tenerlo todo en un solo sitio, sin servicios de pago ni cuentas de terceros.',
+                'Lo hice a medida de cómo trabajo yo. Me responde a cinco preguntas:'],
+        p_list=['en qué punto está cada cliente o prospecto y cuál es el siguiente paso;',
+                'qué negocios no tienen web y a quién escribo hoy;',
+                'qué proyectos tengo entre manos;',
+                'qué fechas no puedo perder;',
+                'qué toca publicar hoy en Instagram.'],
+        s_h='Qué <em>incluye</em>',
+        s_lead='Siete secciones en el menú lateral. Todo se puede añadir, editar y borrar desde la propia pantalla.',
+        s_items=[('Resumen', 'Las cifras del negocio, las tareas de la semana y los próximos recordatorios.'),
+                 ('Seguimiento', 'Un tablero por etapas (prospecto, contactado, propuesta, cliente, en desarrollo y entregado) con tarjetas que se arrastran de una a otra.'),
+                 ('Prospección', 'Negocios sin web a los que ofrecer una demo: los que apunto yo y una lista de instaladores importada, con filtros y seguimiento de cada empresa.'),
+                 ('Proyectos', 'Clientes y proyectos propios, con su estado, tecnologías, repositorio y comentarios con fecha.'),
+                 ('Calendario y recordatorios', 'Una agenda mensual donde salen solos los próximos pasos con fecha de cada tarjeta. Los recordatorios admiten repetición y avisan con una notificación del Mac.'),
+                 ('Instagram', 'Qué publicar cada día, la ficha de cada publicación con vista previa, el texto con botón de copiar y las pegatinas de las historias.')],
+        seg_alt='Seguimiento: tablero con las etapas Prospecto, Contactado, Propuesta, Cliente y En desarrollo, con tarjetas de negocios de ejemplo',
+        pro_alt='Prospección: negocios de ejemplo con su tipo, su estado y el siguiente paso, con buscador y filtro por tipo de negocio',
+        i_h='El plan de Instagram, <em>sin salir del panel</em>',
+        i_lead='El plan de contenido vive en un archivo JSON que se actualiza cada semana; el panel lo lee y lo presenta:',
+        i_list=['<b>Hoy</b>: lo que toca hacer ese día, con casillas para ir marcando;',
+                '<b>Calendario</b> semanal y mensual con los Reels, carruseles e historias de cada día;',
+                '<b>La ficha de cada publicación</b>, con vista previa de las diapositivas, el texto con botón de copiar y las pegatinas de las historias;',
+                '<b>Decisiones</b> pendientes que respondo desde el propio panel.'],
+        i_end='No publica nada, no se conecta a Instagram y no pide contraseñas: las historias las subo a mano.',
+        fic_alt='Ficha de una publicación: tareas, paso a paso, pegatinas de las historias y vista previa de las diapositivas',
+        ical_alt='Instagram, calendario mensual con los Reels, carruseles e historias de cada día',
+        m_h='Pensado también para el <em>móvil</em>',
+        m_body='La interfaz se adapta al móvil, con botones grandes y el menú en un solo botón. Y se instala como app (PWA) para tenerla en el Dock.',
+        mob_alt='Dashboard en el móvil: la pantalla Hoy de Instagram, con el menú y las pestañas',
+        t_h='Decisiones técnicas',
+        t_items=[('Un solo Worker para la web y la API', 'Con <code>@cloudflare/vite-plugin</code>, el Worker de Hono y la app de React funcionan juntos, tanto en desarrollo como al compilar: un proceso y un puerto.'),
+                 ('La API solo acepta peticiones locales', 'Un middleware comprueba <code>Host</code> y <code>Origin</code>: solo <code>localhost</code>, <code>127.0.0.1</code> y <code>::1</code>. Así, otra web abierta en el navegador no puede leer mis datos.'),
+                 ('Leer archivos desde Node, no desde el Worker', 'El runtime de Workers no lee archivos. Para mostrar el plan de Instagram hay un plugin de Vite en Node, de solo lectura, con lista blanca de extensiones, comprobación de <code>realpath</code> para no salir de la carpeta permitida, soporte de <code>Range</code> para reproducir vídeo y la misma comprobación de Host y Origin.'),
+                 ('El contenido y lo que marco yo, por separado', 'El plan vive en un JSON; lo que marco (casillas, respuestas, resultados) va a la base de datos con el <code>id</code> estable de cada elemento. El JSON puede cambiar sin perder nada de lo marcado.'),
+                 ('Interfaz optimista que se deshace', 'Al marcar una casilla el cambio se ve al instante; si el guardado falla, se deshace y se avisa.'),
+                 ('Vocabulario compartido y validación en el servidor', 'Etapas, categorías y estados viven en un solo archivo que usan a la vez la API (para validar) y la web (para pintar). Cada <code>POST</code> y <code>PATCH</code> pasa por validadores que limpian el texto, comprueban fechas y rechazan valores fuera del vocabulario.'),
+                 ('Copias de seguridad automáticas', 'Se hace una copia cada vez que arranca el servicio (se guardan las últimas 30) y otra a mano con <code>npm run copia</code>.'),
+                 ('Un servicio que arranca solo', 'Un LaunchAgent de macOS inicia el panel al iniciar sesión y lo levanta si se cae. Un pequeño script revisa los recordatorios cada 30 segundos y muestra una notificación del Mac genérica, sin nombres de clientes.')],
+        g_h='Mis datos <em>no salen</em> de mi Mac',
+        g_lead='Es un panel de uso personal:',
+        g_list=['para un solo usuario en una sola máquina: sin servidor público, sin cuentas y sin sincronización entre dispositivos;',
+                'solo información del negocio: sin datos bancarios, gastos personales ni credenciales;',
+                'ni las claves ni los datos reales están en el repositorio;',
+                'las capturas y el vídeo de esta página usan datos de ejemplo inventados. Si clonas el repositorio, <code>npm run demo</code> lo arranca con esos mismos datos.'],
+        s2_h='Con qué está <em>hecho</em>',
+        credit='Todas las capturas y el vídeo usan datos de ejemplo inventados: negocios, personas y fechas que no existen.',
+        back='Volver al portfolio',
+    ),
+    'en': dict(
+        crumb=('Portfolio', 'Projects'),
+        h1='Dashboard',
+        sub='Personal control panel · local app',
+        lead='My freelance web development business on one screen: clients, prospecting, projects, calendar, reminders and the Instagram content plan.',
+        ctx='A personal project I use every day, built end to end by me. It runs only on my Mac: there is no online version or live demo, and my clients\' data never leaves my computer. The interface is in Spanish.',
+        code='See the code on GitHub',
+        hero_alt='The Overview screen of Dashboard: business figures, this week\'s tasks and upcoming reminders, with sample data',
+        facts=[('6', 'pipeline stages'), ('7', 'sections'), ('1', 'Worker for web and API'), ('100%', 'local, on my Mac')],
+        v_h='A <em>55-second</em> tour',
+        v_p='Silent, with sample data: the overview, a card dragged between stages, prospecting and the calendar, an Instagram task and a post\'s page.',
+        v_label='Video tour of Dashboard, without sound',
+        p_h='Why I <em>built</em> it',
+        p_body=['When you work for yourself, information ends up spread across spreadsheets, notes, a calendar and your head. I wanted everything in one place, with no paid services or third-party accounts.',
+                'I built it around the way I work. It answers five questions:'],
+        p_list=['where each client or prospect stands and what the next step is;',
+                'which businesses have no website and who I write to today;',
+                'which projects I have on the go;',
+                'which dates I cannot miss;',
+                'what to post on Instagram today.'],
+        s_h='What\'s <em>inside</em>',
+        s_lead='Seven sections in the side menu. Everything can be added, edited and deleted from the screen itself.',
+        s_items=[('Overview', 'Business figures, this week\'s tasks and upcoming reminders.'),
+                 ('Pipeline', 'A board by stage (prospect, contacted, proposal, client, in development and delivered) with cards you drag from one to the next.'),
+                 ('Prospecting', 'Businesses with no website to offer a demo to: the ones I note down myself and an imported list of installers, with filters and follow-up for each company.'),
+                 ('Projects', 'Clients and personal projects, with their status, tech stack, repository and dated comments.'),
+                 ('Calendar and reminders', 'A monthly agenda where each card\'s dated next steps show up by themselves. Reminders can repeat and alert me with a Mac notification.'),
+                 ('Instagram', 'What to post each day, a page for each post with a preview, the caption with a copy button and the stickers for the stories.')],
+        seg_alt='Pipeline: a board with the stages Prospect, Contacted, Proposal, Client and In development, with sample business cards',
+        pro_alt='Prospecting: sample businesses with their type, status and next step, with a search box and a business-type filter',
+        i_h='The Instagram plan, <em>without leaving the panel</em>',
+        i_lead='The content plan lives in a JSON file that is updated every week; the panel reads it and presents it:',
+        i_list=['<b>Today</b>: what to do that day, with checkboxes to tick off;',
+                'a weekly and monthly <b>calendar</b> with each day\'s Reels, carousels and stories;',
+                '<b>a page for each post</b>, with a preview of the slides, the caption with a copy button and the stickers for the stories;',
+                'pending <b>decisions</b> that I answer from the panel itself.'],
+        i_end='It publishes nothing, never connects to Instagram and never asks for passwords: I upload the stories by hand.',
+        fic_alt='A post\'s page: tasks, step by step, story stickers and a preview of the slides',
+        ical_alt='Instagram, monthly calendar with each day\'s Reels, carousels and stories',
+        m_h='Designed for <em>mobile</em> too',
+        m_body='The interface adapts to the phone, with big tap targets and the menu behind a single button. It also installs as an app (PWA) to keep it in the Dock.',
+        mob_alt='Dashboard on a phone: the Instagram Today screen, with the menu and the tabs',
+        t_h='Technical decisions',
+        t_items=[('One Worker for the web app and the API', 'With <code>@cloudflare/vite-plugin</code>, the Hono Worker and the React app run together, both in development and in the build: one process, one port.'),
+                 ('The API only accepts local requests', 'A middleware checks <code>Host</code> and <code>Origin</code>: only <code>localhost</code>, <code>127.0.0.1</code> and <code>::1</code>. That way, another website open in the browser cannot read my data.'),
+                 ('Reading files from Node, not from the Worker', 'The Workers runtime cannot read files. To show the Instagram plan there is a Vite plugin running in Node, read-only, with an extension allow-list, a <code>realpath</code> check so nothing outside the allowed folder can be read, <code>Range</code> support to play video and the same Host and Origin check.'),
+                 ('Content and my own marks, stored separately', 'The plan lives in a JSON file; what I mark (checkboxes, answers, results) goes into the database keyed by each element\'s stable <code>id</code>. The JSON can change without losing anything I have marked.'),
+                 ('Optimistic UI that rolls back', 'Ticking a checkbox shows the change instantly; if saving fails, it is undone and I am told.'),
+                 ('Shared vocabulary and server-side validation', 'Stages, categories and statuses live in one file used by the API (to validate) and the web app (to render) at once. Every <code>POST</code> and <code>PATCH</code> goes through validators that trim text, check dates and reject values outside the vocabulary.'),
+                 ('Automatic backups', 'A copy is made every time the service starts (the last 30 are kept), and another by hand with <code>npm run copia</code>.'),
+                 ('A service that starts by itself', 'A macOS LaunchAgent starts the panel when I log in and brings it back if it crashes. A small script checks the reminders every 30 seconds and shows a generic Mac notification, with no client names.')],
+        g_h='My data <em>stays</em> on my Mac',
+        g_lead='It is a panel for personal use:',
+        g_list=['for a single user on a single machine: no public server, no accounts and no syncing between devices;',
+                'business information only: no banking details, personal expenses or credentials;',
+                'neither keys nor real data are in the repository;',
+                'the screenshots and the video on this page use invented sample data. If you clone the repository, <code>npm run demo</code> starts it with that same data.'],
+        s2_h='What it is <em>built with</em>',
+        credit='Every screenshot and the video use invented sample data: businesses, people and dates that do not exist.',
+        back='Back to the portfolio',
+    ),
+}
+
+
+def dsh_video(lang):
+    """Vídeo de 16:10, sin sonido; con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
+    t = TXT_DSH[lang]
+    return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2><p>%s</p></div><div class="pj-w2">'
+            '<video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
+            'poster="img/demo-dashboard-poster.webp" src="img/demo-dashboard.mp4"></video></div></section>') % (t['v_h'], t['v_p'], t['v_label'])
+
+
+def detail_dsh(lang, home, home_projects):
+    t = TXT_DSH[lang]
+    facts = ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts'])
+    ul = lambda items: '<ul class="pj-ul">' + ''.join('<li>%s</li>' % x for x in items) + '</ul>'
+    items = ''.join('<li><h3>%s</h3><p>%s</p></li>' % r for r in t['s_items'])
+    titems = ''.join('<div class="pj-ti"><h3>%s</h3><p>%s</p></div>' % x for x in t['t_items'])
+    btn = ('<div class="pj-btns"><a class="gb" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span><i>%s</i></a></div>') % (
+        DSH_REPO, t['code'], ic('gh', 18))
+    url = 'localhost'
+    shot = lambda n, w, h, alt, **k: _fig('img/dashboard-%s.webp' % n, w, h, alt, url=url, **k)
+    return (
+        '<article class="pj-pg pj-dsh">'
+        '<header class="pj-hero"><div class="pj-w1">'
+        '<nav class="pj-bc" aria-label="Breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><a href="%s">%s</a></nav>'
+        '<h1>%s</h1><p class="pj-sub">%s</p><p class="pj-lead">%s</p><p class="pj-ctx">%s</p>%s</div>'
+        '<div class="pj-w2">%s</div>'
+        '<ul class="pj-facts pj-w2">%s</ul></header>'
+        '%s'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><p>%s</p>%s</section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><ul class="pj-rt">%s</ul></section>'
+        '<div class="pj-w2 pj-gal">%s%s</div>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s<p>%s</p></section>'
+        '<div class="pj-w2 pj-gal">%s%s</div>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p></section>'
+        '<div class="pj-w2 pj-gal"><div class="pj-phones">%s</div></div>'
+        '<section class="pj-s pj-w1"><div class="pj-tech"><h2>%s</h2>%s</div></section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s</section>'
+        '<section class="pj-s pj-w1"><h2>%s</h2>%s%s'
+        '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
+        '</article>') % (
+        home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btn,
+        shot('resumen', 800, 500, t['hero_alt'], cls='pj-hero-img', eager=True), facts,
+        dsh_video(lang),
+        t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']),
+        t['s_h'], t['s_lead'], items,
+        shot('seguimiento', 800, 500, t['seg_alt']), shot('prospeccion', 800, 500, t['pro_alt']),
+        t['i_h'], t['i_lead'], ul(t['i_list']), t['i_end'],
+        shot('instagram-ficha', 800, 500, t['fic_alt']), shot('instagram-calendario', 800, 500, t['ical_alt']),
+        t['m_h'], t['m_body'],
+        _fig('img/dashboard-movil-600.webp', 600, 1299, t['mob_alt'], 'pj-phone', False),
+        t['t_h'], titems,
+        t['g_h'], t['g_lead'], ul(t['g_list']),
+        t['s2_h'], layers_html('dsh_full', lang, 'wk-ly pj-ly'), btn, t['credit'], home_projects, t['back'])
+
+
 CSS = r"""
 /* montón de tarjetas solapadas: cada barra asoma con el título y, al pulsarla, esa tarjeta se abre */
 .pj-stack{--bh:60px;--ov:20px;gap:0}
@@ -718,6 +936,8 @@ html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 .pj-vid{display:block;width:100%;height:auto;aspect-ratio:16/10;margin:22px auto 0;border-radius:20px;background:#0b0c10;box-shadow:0 40px 70px -40px rgba(11,31,58,.6),0 0 0 1px rgba(11,31,58,.08)}
 @media(max-width:700px){.pj-vid{width:min(88%,330px);aspect-ratio:600/1298;border:6px solid #0B1F3A;border-radius:34px}}
 html:not(.js) video[data-d]{display:none}
+.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:20px}
+@media(max-width:700px){.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:16px}}
 .pj-credit{margin-top:28px !important;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem !important;color:var(--muted)}
 .pj-back{display:inline-block;margin-top:6px;color:var(--acc);font-weight:500;text-decoration:none}
 .pj-back:hover{text-decoration:underline;text-underline-offset:3px}
