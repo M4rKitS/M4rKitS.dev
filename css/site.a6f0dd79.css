@@ -200,6 +200,7 @@ html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 @media(max-width:700px){.pj-vid{width:min(88%,330px);aspect-ratio:600/1298;border:6px solid #0B1F3A;border-radius:34px}}
 html:not(.js) video[data-d]{display:none}
 .pj-dsh .pj-w1{max-width:960px}
+.pj-dsh .pj-hero h1{margin-left:-.05em}
 .pj-dsh .pj-demo{text-align:left}.pj-dsh .pj-demo h2{margin-bottom:26px}
 .pj-s p,.pj-s li,.pj-ctx,.pj-lead{text-wrap:balance}
 .pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:20px}
