@@ -603,7 +603,6 @@ TXT_DSH = {
         ctx='Un proyecto personal que uso a diario, hecho de principio a fin por mí. Funciona solo en mi Mac: no hay versión en línea ni demo en vivo, y los datos de mis clientes no salen de mi ordenador. La interfaz está en castellano.',
         code='Ver el código en GitHub',
         hero_alt='Pantalla Resumen de Dashboard: cifras del negocio, tareas de la semana y próximos recordatorios, con datos de ejemplo',
-        facts=[('6', 'etapas de seguimiento'), ('7', 'secciones'), ('1', 'Worker para web y API'), ('100 %', 'local, en mi Mac')],
         v_h='Un <em>recorrido</em> de un minuto',
         v_p='Con datos de ejemplo: el resumen, una tarjeta que se arrastra entre etapas, la prospección y el calendario, una tarea de Instagram y la ficha de una publicación. Empieza en silencio; activa el sonido si quieres la música de fondo.',
         v_label='Recorrido en vídeo por Dashboard, con música de fondo',
@@ -661,7 +660,6 @@ TXT_DSH = {
         ctx='A personal project I use every day, built end to end by me. It runs only on my Mac: there is no online version or live demo, and my clients\' data never leaves my computer. The interface is in Spanish.',
         code='See the code on GitHub',
         hero_alt='The Overview screen of Dashboard: business figures, this week\'s tasks and upcoming reminders, with sample data',
-        facts=[('6', 'pipeline stages'), ('7', 'sections'), ('1', 'Worker for web and API'), ('100%', 'local, on my Mac')],
         v_h='A <em>one-minute</em> tour',
         v_p='With sample data: the overview, a card dragged between stages, prospecting and the calendar, an Instagram task and a post\'s page. It starts silent; turn the sound on if you want the background music.',
         v_label='Video tour of Dashboard, with background music',
@@ -724,7 +722,6 @@ def dsh_video(lang):
 
 def detail_dsh(lang, home, home_projects):
     t = TXT_DSH[lang]
-    facts = ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts'])
     ul = lambda items: '<ul class="pj-ul">' + ''.join('<li>%s</li>' % x for x in items) + '</ul>'
     items = ''.join('<li><h3>%s</h3><p>%s</p></li>' % r for r in t['s_items'])
     titems = ''.join('<div class="pj-ti"><h3>%s</h3><p>%s</p></div>' % x for x in t['t_items'])
@@ -738,7 +735,7 @@ def detail_dsh(lang, home, home_projects):
         '<nav class="pj-bc" aria-label="Breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><a href="%s">%s</a></nav>'
         '<h1>%s</h1><p class="pj-sub">%s</p><p class="pj-lead">%s</p><p class="pj-ctx">%s</p>%s</div>'
         '<div class="pj-w2">%s</div>'
-        '<ul class="pj-facts pj-w2">%s</ul></header>'
+        '</header>'
         '%s'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><p>%s</p>%s</section>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><ul class="pj-rt">%s</ul></section>'
@@ -751,7 +748,7 @@ def detail_dsh(lang, home, home_projects):
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btn,
-        shot('resumen', 2560, 1600, t['hero_alt'], cls='pj-hero-img', eager=True), facts,
+        shot('resumen', 2560, 1600, t['hero_alt'], cls='pj-hero-img', eager=True),
         dsh_video(lang),
         t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']),
         t['s_h'], t['s_lead'], items,
