@@ -184,7 +184,7 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-rt h3{margin:0 0 8px;font-size:1.1rem;line-height:1.35;font-weight:600;color:var(--ink)}
 .pj-rt p{margin:0;font-size:.98rem;line-height:1.6}
 @media(min-width:700px){.pj-rt li:last-child:nth-child(odd){grid-column:1/-1}}
-.pj-d2{margin-top:8px !important;font-size:1rem !important;color:#566579 !important}
+.pj-d2{margin-top:8px !important;color:#566579 !important}
 html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 .pj-cream{background:#FFF6E8}
 .pj-pal{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
