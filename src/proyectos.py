@@ -598,7 +598,6 @@ TXT_DSH = {
         code='Ver el código en GitHub',
         hero_alt='Pantalla Resumen de Dashboard: cifras del negocio, tareas de la semana y próximos recordatorios, con datos de ejemplo',
         v_h='Un <em>recorrido</em> de un minuto',
-        v_p='Con datos de ejemplo: el resumen, una tarjeta que se arrastra entre etapas, la prospección y el calendario, una tarea de Instagram y la ficha de una publicación. Empieza en silencio; activa el sonido si quieres la música de fondo.',
         v_label='Recorrido en vídeo por Dashboard, con música de fondo',
         p_h='Por qué lo <em>hice</em>',
         p_body=['Cuando trabajas por tu cuenta, la información acaba repartida entre hojas de cálculo, notas, un calendario y tu cabeza. Quería tenerlo todo en un solo sitio, sin servicios de pago ni cuentas de terceros.',
@@ -655,7 +654,6 @@ TXT_DSH = {
         code='See the code on GitHub',
         hero_alt='The Overview screen of Dashboard: business figures, this week\'s tasks and upcoming reminders, with sample data',
         v_h='A <em>one-minute</em> tour',
-        v_p='With sample data: the overview, a card dragged between stages, prospecting and the calendar, an Instagram task and a post\'s page. It starts silent; turn the sound on if you want the background music.',
         v_label='Video tour of Dashboard, with background music',
         p_h='Why I <em>built</em> it',
         p_body=['When you work for yourself, information ends up spread across spreadsheets, notes, a calendar and your head. I wanted everything in one place, with no paid services or third-party accounts.',
@@ -709,9 +707,9 @@ TXT_DSH = {
 def dsh_video(lang):
     """Vídeo de 16:10 con música lofi de fondo (pista de Zephira Music); empieza en silencio (muted), con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
     t = TXT_DSH[lang]
-    return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2><p>%s</p></div><div class="pj-w2">'
+    return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2></div><div class="pj-w2">'
             '<video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
-            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-lofi.mp4"></video></div></section>') % (t['v_h'], t['v_p'], t['v_label'])
+            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-lofi.mp4"></video></div></section>') % (t['v_h'], t['v_label'])
 
 
 def detail_dsh(lang, home, home_projects):
@@ -854,6 +852,8 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-shot .mock-bar{display:flex}
 .pj-shot img{display:block;width:100%;height:auto}
 .pj-s{padding-top:clamp(48px,7vw,76px)}
+.pj-s>:last-child{margin-bottom:0}
+.pj-s h2,.pj-hero h1{text-wrap:balance}
 .pj-s h2{margin:0 0 16px;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;font-weight:600;color:var(--ink)}
 .pj-s p{margin:0 0 14px;font-size:1.06rem;line-height:1.7;color:var(--muted)}
 .pj-s b{font-weight:600;color:var(--ink)}
@@ -919,6 +919,7 @@ html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 @media(max-width:700px){.pj-vid{width:min(88%,330px);aspect-ratio:600/1298;border:6px solid #0B1F3A;border-radius:34px}}
 html:not(.js) video[data-d]{display:none}
 .pj-dsh .pj-w1{max-width:960px}
+.pj-dsh .pj-demo{text-align:left}.pj-dsh .pj-demo h2{margin-bottom:26px}
 .pj-s p,.pj-s li,.pj-ctx,.pj-lead{text-wrap:balance}
 .pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:20px}
 @media(max-width:700px){.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:16px}}
