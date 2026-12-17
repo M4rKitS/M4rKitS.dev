@@ -1,4 +1,5 @@
-/* Ventana de conocimientos: pestañas accesibles, cambio automático y teclado. */
+/* Ventana de conocimientos: pestañas accesibles, cambio automático y teclado.
+   Pestaña de Código: cuatro pasos (pseudocódigo, Python, objetos, HTML + CSS) que avanzan solos y se paran al pasar el ratón o al pulsar uno. */
 export function initWorkbench() {
   var wb = document.querySelector('[data-wb]');
   if (!wb) {
@@ -12,6 +13,9 @@ export function initWorkbench() {
     user = false,
     vis = false,
     reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function dur(i) {
+    return +(panels[i].getAttribute('data-dur') || DUR);
+  }
   wb.style.setProperty('--dur', DUR + 'ms');
   var pbox = wb.querySelector('.wb-panels');
   function fit() {
@@ -44,7 +48,9 @@ export function initWorkbench() {
       var dx = t.getBoundingClientRect().left - st.getBoundingClientRect().left - 16;
       st.scrollTo({ left: Math.max(0, st.scrollLeft + dx), behavior: 'smooth' });
     }
+    csManual = false;
     restart();
+    csSync();
   }
   function stop() {
     clearTimeout(timer);
@@ -55,12 +61,71 @@ export function initWorkbench() {
     if (user || reduce || !vis) {
       return;
     }
+    wb.style.setProperty('--dur', dur(cur) + 'ms');
     void wb.offsetWidth;
     wb.classList.add('auto');
     timer = setTimeout(function () {
       show((cur + 1) % tabs.length);
-    }, DUR);
+    }, dur(cur));
   }
+  var code = wb.querySelector('.wv-code'),
+    steps = code ? [].slice.call(code.querySelectorAll('.wv-st')) : [],
+    panes = code ? [].slice.call(code.querySelectorAll('.wv-cp')) : [],
+    cs = 0,
+    csT = null,
+    csManual = false,
+    hover = false,
+    STEP = 2500;
+  function csSet(n) {
+    cs = n;
+    steps.forEach(function (b, k) {
+      b.classList.remove('on');
+      b.setAttribute('aria-pressed', 'false');
+      if (k === n) {
+        void b.offsetWidth;
+        b.classList.add('on');
+        b.setAttribute('aria-pressed', 'true');
+      }
+    });
+    panes.forEach(function (p, k) {
+      p.classList.toggle('on', k === n);
+    });
+  }
+  function csSync() {
+    clearInterval(csT);
+    if (!code) {
+      return;
+    }
+    var here = panels[cur] && panels[cur].contains(code);
+    code.classList.toggle('still', reduce || csManual || hover || !vis || !here);
+    if (!here) {
+      csSet(0);
+    }
+    if (here && !reduce && !csManual && !hover && vis) {
+      code.style.setProperty('--sd', STEP + 'ms');
+      csSet(cs);
+      csT = setInterval(function () {
+        csSet((cs + 1) % steps.length);
+      }, STEP);
+    }
+  }
+  steps.forEach(function (b, k) {
+    b.addEventListener('click', function () {
+      csManual = true;
+      csSet(k);
+      csSync();
+    });
+  });
+  /* el halo de las tarjetas sigue al cursor */
+  wb.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.wv-fs,.wv-st');
+    if (!c) {
+      return;
+    }
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', e.clientX - r.left + 'px');
+    c.style.setProperty('--my', e.clientY - r.top + 'px');
+  });
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () {
       user = true;
@@ -104,10 +169,14 @@ export function initWorkbench() {
   wb.addEventListener('mouseenter', function () {
     wb.classList.add('paused');
     clearTimeout(timer);
+    hover = true;
+    csSync();
   });
   wb.addEventListener('mouseleave', function () {
     wb.classList.remove('paused');
     restart();
+    hover = false;
+    csSync();
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(
@@ -118,6 +187,7 @@ export function initWorkbench() {
         } else {
           stop();
         }
+        csSync();
       },
       { threshold: 0.35 },
     ).observe(wb);

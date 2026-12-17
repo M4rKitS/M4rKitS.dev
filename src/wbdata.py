@@ -144,6 +144,20 @@ _ia['items'] = [
     ('sk:sliders', ('Open Agent Manager', 'Open Agent Manager'), ('Gestor para lanzar, supervisar y coordinar varios agentes en paralelo desde un único panel.', 'Manager to launch, monitor and coordinate several agents in parallel from a single panel.')),
     ('sk:winai', ('Apps y webs con IA integrada', 'Apps and sites with built-in AI'), ('Integración de modelos de IA en webs y apps a través de sus API: chat, generación de contenido, clasificación y extracción de datos dentro del propio producto.', 'Integrating AI models into sites and apps through their APIs: chat, content generation, classification and data extraction inside the product itself.')),
 ]
+_SHORT = [
+    ('Agente de código en la terminal: lee todo el repositorio, edita archivos, ejecuta comandos y pruebas.', 'Terminal agent that reads the whole repo, edits files, runs commands and tests.'),
+    ('Orquesta varios agentes en paralelo en el editor, la terminal y el navegador.', 'Runs several agents in parallel across editor, terminal and browser.'),
+    ('Asistente de contexto largo para documentos y código, con instrucciones por proyecto.', 'Long-context assistant for documents and code, with project instructions.'),
+    ('Genera interfaces web y móviles desde texto o bocetos y las exporta a Figma o código.', 'Generates web and mobile interfaces from text or sketches; exports to Figma or code.'),
+    ('Protocolo abierto que conecta modelos con herramientas, datos y servicios.', 'Open protocol that connects models to external tools, data and services.'),
+    ('Asistente multimodal: texto, imágenes, voz y archivos, con GPT personalizados.', 'Multimodal assistant: text, images, voice and files, with custom GPTs.'),
+    ('Automatización por nodos: webhooks, API, horarios e IA dentro del flujo.', 'Node-based automation: webhooks, APIs, schedules and AI in the flow.'),
+    ('Respuestas con citas a partir de tus propias fuentes.', 'Answers grounded in your own sources, with citations.'),
+    ('Lanza, supervisa y coordina varios agentes desde un único panel.', 'Launch, monitor and coordinate several agents from one panel.'),
+    ('IA dentro del producto: chat, generación de contenido y extracción de datos.', 'AI inside the product: chat, content generation and data extraction.'),
+]
+assert len(_SHORT) == len(_ia['items'])
+_ia['items'] = [(sp, nm, sd) for (sp, nm, _), sd in zip(_ia['items'], _SHORT)]
 AREAS.remove(_ia)
 AREAS.insert(0, _ia)
 
@@ -166,3 +180,38 @@ KEYS_ES['wb_title'] = 'conocimientos'
 KEYS_EN['wb_title'] = 'knowledge'
 KEYS_ES['wb_learn'], KEYS_EN['wb_learn'] = 'Lo que he podido aprender', 'What I have been able to learn'
 KEYS_ES['wb_tools'], KEYS_EN['wb_tools'] = 'Herramientas', 'Tools'
+
+# Textos de las piezas visuales (src/wbviz.py)
+_WV = {
+    'wv_f1_t': ('Defino', 'I define'),
+    'wv_f1_d': ('Especificaciones precisas con un asistente conversacional; la estrategia, separada de los prompts de código.', 'Precise specifications with a conversational assistant; strategy kept apart from code prompts.'),
+    'wv_f2_t': ('El agente construye', 'The agent builds'),
+    'wv_f2_d': ('Flujo prompt-first con humano en el circuito, ampliado con mis propias skills y entradas reales.', 'Prompt-first workflow with a human in the loop, extended with my own skills and real inputs.'),
+    'wv_f3_t': ('Reviso', 'I review'),
+    'wv_f3_d': ('Capturas, pruebas y varias rondas. Compruebo si el agente editó el archivo o lo reescribió.', 'Screenshots, tests and several rounds. I check whether the agent edited the file or rewrote it.'),
+    'wv_f4_t': ('Publico', 'I ship'),
+    'wv_f4_d': ('Claves de API fuera del código, confirmación antes de cada comando y Git desde el primer día.', 'API keys out of the code, confirmation before every command and Git from day one.'),
+    'wv_step': ('Paso', 'Step'),
+    'wv_s0': ('Pseudocódigo', 'Pseudocode'),
+    'wv_s2': ('Objetos', 'Objects'),
+    'wv_r_flow': ('Diagrama de flujo', 'Flow'),
+    'wv_r_out': ('Salida', 'Output'),
+    'wv_r_cls': ('Clase y objeto', 'Class and object'),
+    'wv_r_web': ('En el navegador', 'In the browser'),
+    'wv_fc_start': ('Inicio', 'Start'),
+    'wv_fc_read': ('leer edad', 'read age'),
+    'wv_fc_q': ('edad ≥ 18 ?', 'age ≥ 18 ?'),
+    'wv_fc_yes': ('sí', 'yes'),
+    'wv_fc_no': ('no', 'no'),
+    'wv_fc_ok': ('permitido', 'granted'),
+    'wv_fc_ko': ('denegado', 'denied'),
+    'wv_cls_new': ('crea', 'creates'),
+    'wv_web_cap': ('La misma lógica, ya como página', 'The same logic, now as a page'),
+    'wv_p1_d': ('El repositorio es la fuente de verdad.', 'The repository is the source of truth.'),
+    'wv_p2_d': ('Despliega y gestiona desde la terminal.', 'Deploy and manage from the terminal.'),
+    'wv_p3_d': ('Compila y publica el sitio estático.', 'Builds and publishes the static site.'),
+    'wv_p4_t': ('En línea', 'Online'),
+    'wv_p4_d': ('El sitio, en vivo y al día.', 'The site, live and up to date.'),
+}
+for _k, (_es, _en) in _WV.items():
+    KEYS_ES[_k], KEYS_EN[_k] = _es, _en

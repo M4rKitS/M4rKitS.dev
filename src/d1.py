@@ -4,6 +4,7 @@ import re
 import re as _re
 from urllib.parse import quote as _quote
 from wbdata import AREAS
+import wbviz
 import proyectos
 
 ES['c9'] = 'SOLID y Bases de datos'
@@ -460,7 +461,6 @@ html{scroll-padding-top:128px}
 .wb-panels header h3{font-weight:700;font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.15;color:var(--ink)}
 .wb-panels header p{color:var(--muted);margin-top:6px;max-width:40em}
 .wb-panels header p.wbs{font-size:1.1rem;color:var(--ink);font-weight:500;margin-top:8px}
-.wb-panels header p.wbp{color:#3F566B;font-size:1.03rem;margin-top:10px;max-width:46em}
 .wbh{font:500 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;color:#5C6B80;margin-bottom:12px;display:flex;align-items:center;gap:12px}
 .wbh::after{content:"";flex:1;height:1px;background:var(--line)}
 .wbk{display:grid;gap:10px;grid-template-columns:1fr}
@@ -473,18 +473,6 @@ html{scroll-padding-top:128px}
 @keyframes wbrise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes wbck{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.wbk .ck{stroke-dashoffset:0;animation:none!important}.wbk li{animation:none!important}}
-.wbl{display:grid;gap:10px;grid-template-columns:1fr}
-@media(min-width:700px){.wbl{grid-template-columns:repeat(2,1fr)}}
-.wbl li{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:border-color .2s,transform .2s}
-.wbl li:hover{border-color:#C5D2EC;transform:translateY(-2px)}
-.wbl li i{flex:none;display:grid;place-items:center;width:30px;height:30px;color:var(--ink)}
-.wbl li i img{width:28px;height:28px;object-fit:contain}
-.wbl li i svg{width:24px;height:24px}
-.wbl li b{display:block;font-weight:600;font-size:1.02rem;line-height:1.25;color:var(--ink)}
-.wbl li span{display:block;color:var(--muted);font-size:.93rem;margin-top:3px}
-.wbc{margin-top:auto;display:flex;align-items:center;gap:6px;padding:13px 18px;border-radius:14px;background:#0B1F3A;color:#BFD0EA;overflow:hidden}
-.wbc code{font:400 .86rem ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wbc u{flex:none;width:7px;height:1.05em;background:#7DD3FC;animation:blink 1.1s steps(1) infinite}
 @media(max-width:899px){.wb-panels>section[hidden]{display:none}}
 @media(max-width:620px){.wb-panels>section{padding:22px 18px 20px}}
 /* ventana algo mas corta que la version inicial; la altura sigue a la pestana activa */
@@ -492,15 +480,10 @@ html{scroll-padding-top:128px}
 .wb-panels>section{align-self:start;gap:16px;padding:24px 28px 22px}
 .wb-panels header h3{font-size:clamp(1.45rem,2.6vw,1.9rem)}
 .wb-panels header p.wbs{font-size:1.06rem;line-height:1.45;margin-top:14px}
-.wb-panels header p.wbp{font-size:1rem;margin-top:18px}
 .wb-panels header{margin-bottom:6px}
 .wbh{margin-bottom:10px;font-size:.74rem}
 .wbk{gap:9px}
 .wbk li{padding:11px 15px;font-size:.96rem}
-.wbl{gap:8px}
-.wbl li{padding:12px 15px;gap:13px}
-.wbl li b{font-size:1rem}.wbl li span{font-size:.91rem;margin-top:3px}
-.wbc{padding:12px 18px}
 @media(max-width:899px){.wb-panels{height:auto!important}}
 @media(prefers-reduced-motion:reduce){.wb-panels>section:not([hidden]){animation:none}}
 /* cursiva con brillo tipo espejo: degradado oscuro y destello que recorre la palabra */
@@ -534,11 +517,8 @@ em.shine{animation:shine 1.9s cubic-bezier(.45,.05,.3,1) 1}
 .ftr li{margin:9px 0}
 .ftr h4{margin-bottom:16px}
 .cp{line-height:1.6}
-.wb-panels header p.wbp{line-height:1.68}
 .wb-panels header p.wbs{line-height:1.5}
 .wbk li{line-height:1.5}
-.wbl li span{line-height:1.5;margin-top:4px}
-.wbl li b{line-height:1.3}
 .lead{line-height:1.65}
 /* robustez en ingles y en Safari: nada de botones ni etiquetas partidos en dos lineas */
 .hdr{max-width:1260px}
@@ -866,9 +846,6 @@ a.cb:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius
 @media(max-width:759px){.center p.one{font-size:min(1.0625rem,4.7vw)}
 .hero .lead{font-size:.93rem;line-height:1.55;max-width:none;margin:22px -10px 0;text-wrap:balance}}
 /* tarjetas de codigo del panel: sin cortes con puntos suspensivos */
-.wbc{align-items:center}
-.wbc code{white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.5;min-width:0}
-@media(max-width:700px){.wbc code{font-size:min(.86rem,3.25vw)}}
 .wb-tabs{scroll-padding-inline:16px}
 /* barra de redes: mismo aspecto que en escritorio, colgando del borde izquierdo de la foto */
 @media(max-width:859px){.tb{left:-8px;top:calc((100vw - 84px) * 1.25 - 270px);bottom:auto;flex-direction:column;padding:8px;gap:8px;border-radius:24px}.tb a,.tb .off{width:44px;height:44px;border-radius:15px}}
@@ -995,7 +972,7 @@ html[data-theme=dark] .gb:hover,html[data-theme=dark] .dk:hover{background:#3A6D
 html[data-theme=dark] .gb:not(.plc .gb):hover,html[data-theme=dark] .gb:not(.plc .gb):focus-visible,html[data-theme=dark] .dk:hover,html[data-theme=dark] .dk:focus-visible,html[data-theme=dark] .cf-send:hover,html[data-theme=dark] .cf-send:focus-visible,html[data-theme=dark] .plc.p2 .gb:hover,html[data-theme=dark] .plc.p2 .gb:focus-visible{background:#2457E6;border-color:#2457E6;color:#0B1F3A;box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
 html[data-theme=dark] .cf-send:hover i,html[data-theme=dark] .plc.p2 .gb:hover i{background:#2457E6;color:#fff}
 html[data-theme=dark] .og{border-color:rgba(255,255,255,.3);color:#EAF1FF}
-html[data-theme=dark] .mq i,html[data-theme=dark] .mc .ico,html[data-theme=dark] .wbl li img{background:#EEF3FB}
+html[data-theme=dark] .mq i,html[data-theme=dark] .mc .ico,html[data-theme=dark] .wvt li img{background:#EEF3FB}
 html[data-theme=dark] .hero::before{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
 html[data-theme=dark] .hero::after{background:radial-gradient(30% 45% at 6% 30%,rgba(36,87,230,.22),transparent 70%),radial-gradient(30% 45% at 96% 20%,rgba(56,189,248,.18),transparent 70%),radial-gradient(28% 40% at 80% 62%,rgba(36,87,230,.14),transparent 70%)}
 html[data-theme=dark] .tb{background:#1B2A47}
@@ -1019,7 +996,6 @@ html[data-theme=dark] .wk-mock,html[data-theme=dark] .mock{box-shadow:0 40px 60p
 html[data-theme=dark] .ft-box{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 html[data-theme=dark] .cf-o,html[data-theme=dark] .pr em{background-image:none}
 html[data-theme=dark] ::selection{background:#2457E6;color:#fff}
-html[data-theme=dark] .wbc{background:#050B18;box-shadow:inset 0 0 0 1px rgba(125,211,252,.24);color:#CFE0F7}
 html[data-theme=dark] .b4{background:#050B18;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 html[data-theme=dark] .b4 .ed-bar i:nth-child(1){background:#FF6B6B}
 html[data-theme=dark] .b4 .ed-bar i:nth-child(2){background:#FFC857}
@@ -1252,18 +1228,22 @@ def know_html():
         tabs.append('<button type="button" role="tab" id="wbt%d" aria-controls="wbp%d" aria-selected="%s" tabindex="%d">'
                     '<small>%02d</small><b>%s</b><span class="ext">.%s</span></button>'
                     % (i, i, 'true' if on else 'false', 0 if on else -1, i + 1, T(k + '_tab'), a['ext']))
-        rows = ''.join('<li><i>%s</i><div><b>%s</b><span>%s</span></div></li>'
+        rows = ''.join('<li tabindex="0"><i>%s</i><b>%s</b><span>%s</span></li>'
                        % (icon(spec), T('%si%d_t' % (k, j)), T('%si%d_d' % (k, j))) for j, (spec, _, _) in enumerate(a['items']))
-        code = a['code'].replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
         chk = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
                'stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="ck" pathLength="1" d="M7.6 12.6l3 3 5.8-6.2"/></svg>')
         learn = ''.join('<li style="--i:%d">%s<span>%s</span></li>' % (j, chk, T('%sl%d' % (k, j))) for j in range(len(a['learn'])))
-        panels.append('<section role="tabpanel" id="wbp%d" aria-labelledby="wbt%d"%s><header><h3>%s</h3><p class="wbs">%s</p><p class="wbp">%s</p></header>'
-                      '<div><h4 class="wbh">%s</h4><ul class="wbk">%s</ul></div>'
-                      '<div><h4 class="wbh">%s</h4><ul class="wbl%s">%s</ul></div>'
-                      '<div class="wbc" aria-hidden="true"><code>%s</code><u></u></div></section>'
-                      % (i, i, '' if on else ' hidden', T(k + '_t'), T(k + '_d'), T(k + '_lead'),
-                         T(k + '_ll' if (k + '_ll') in ES else 'wb_learn'), learn, T(k + '_tl' if (k + '_tl') in ES else 'wb_tools'), ' many' if len(a['items']) > 5 else '', rows, code))
+        viz = wbviz.VIZ[i]()
+        if i == 0:  # la IA lleva su metodología como flujo: lleva título propio
+            viz = '<div><h4 class="wbh">%s</h4>%s</div>' % (T(k + '_ll'), viz)
+        else:
+            viz = '<div>%s</div>' % viz
+        tools = '<div><h4 class="wbh">%s</h4><ul class="wvt n%d">%s</ul></div>' % (
+            T(k + '_tl' if (k + '_tl') in ES else 'wb_tools'), len(a['items']), rows)
+        more = ('<div><h4 class="wbh">%s</h4><ul class="wbk">%s</ul></div>' % (T('wb_learn'), learn)) if i in wbviz.LEARN else ''
+        dur = ' data-dur="%d"' % wbviz.DUR[i] if i in wbviz.DUR else ''
+        panels.append('<section role="tabpanel" id="wbp%d" aria-labelledby="wbt%d"%s%s><header><h3>%s</h3><p class="wbs">%s</p></header>%s%s%s</section>'
+                      % (i, i, '' if on else ' hidden', dur, T(k + '_t'), T(k + '_d'), viz, tools, more))
     return ('<div class="wb" data-wb><div class="wb-bar" aria-hidden="true"><i></i><i></i><i></i><span>%s</span></div>'
             '<div class="wb-body"><div class="wb-tabs" role="tablist" aria-orientation="vertical">%s</div>'
             '<div class="wb-panels">%s</div></div></div>' % (T('wb_title'), ''.join(tabs), ''.join(panels)))
@@ -1640,7 +1620,7 @@ SIG = '<span class="sg"><img class="logo-l" src="img/logo-horizontal-claro.png" 
 
 
 def full_css():
-    lines = CSS.split('\n')
+    lines = (CSS + '\n' + wbviz.CSS + '\n' + wbviz.DARK).split('\n')
     manual = [l for l in lines if l.startswith('html[data-theme=dark]')]
     base = '\n'.join(l for l in lines if not l.startswith('html[data-theme=dark]'))
     return guard_hover(base + '\n' + dark_css(base) + '\n' + '\n'.join(manual))
