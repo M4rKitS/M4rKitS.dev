@@ -2,6 +2,7 @@
 """Proyectos propios del portfolio: tarjeta en la portada y página de detalle de cada proyecto (ES y EN).
 Todas las cifras salen del resumen del proyecto que dio Marcos; no se añade ninguna que no esté ahí."""
 from common import ES, EN, ic, GH
+from stack_icons import PATHS as _ICON
 
 QVA = '1-aire-que-veo-ahora.html'   # se sustituye por /proyectos/que-veo-ahora/ o /en/projects/que-veo-ahora/
 QVA_WEB = 'https://queveoahora.pages.dev'          # versión en castellano (Netflix España)
@@ -635,7 +636,7 @@ TXT_DSH = {
                  ('Vocabulario compartido y validación en el servidor', 'Etapas, categorías y estados viven en un solo archivo que usan a la vez la API (para validar) y la web (para pintar). Cada <code>POST</code> y <code>PATCH</code> pasa por validadores que limpian el texto, comprueban fechas y rechazan valores fuera del vocabulario.'),
                  ('Copias de seguridad automáticas', 'Se hace una copia cada vez que arranca el servicio (se guardan las últimas 30) y otra a mano con <code>npm run copia</code>.'),
                  ('Un servicio que arranca solo', 'Un LaunchAgent de macOS inicia el panel al iniciar sesión y lo levanta si se cae. Un pequeño script revisa los recordatorios cada 30 segundos y muestra una notificación del Mac genérica, sin nombres de clientes.')],
-        g_h='Mis datos <em>no salen</em> de mi Mac',
+        g_h='Todo se queda <em>en local</em>',
         g_lead='Es un panel de uso personal:',
         g_list=['para un solo usuario en una sola máquina: sin servidor público, sin cuentas y sin sincronización entre dispositivos;',
                 'solo información del negocio: sin datos bancarios, gastos personales ni credenciales;',
@@ -691,7 +692,7 @@ TXT_DSH = {
                  ('Shared vocabulary and server-side validation', 'Stages, categories and statuses live in one file used by the API (to validate) and the web app (to render) at once. Every <code>POST</code> and <code>PATCH</code> goes through validators that trim text, check dates and reject values outside the vocabulary.'),
                  ('Automatic backups', 'A copy is made every time the service starts (the last 30 are kept), and another by hand with <code>npm run copia</code>.'),
                  ('A service that starts by itself', 'A macOS LaunchAgent starts the panel when I log in and brings it back if it crashes. A small script checks the reminders every 30 seconds and shows a generic Mac notification, with no client names.')],
-        g_h='My data <em>stays</em> on my Mac',
+        g_h='Everything <em>stays local</em>',
         g_lead='It is a panel for personal use:',
         g_list=['for a single user on a single machine: no public server, no accounts and no syncing between devices;',
                 'business information only: no banking details, personal expenses or credentials;',
@@ -711,6 +712,59 @@ def dsh_video(lang):
             '<video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
             'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-lofi.mp4"></video></div></section>') % (t['v_h'], t['v_label'])
 
+
+# Diagrama de arquitectura de Dashboard: capas, tecnologías con su logo y las conexiones entre ellas.
+# clave -> (icono de stack_icons, color sobre fondo oscuro, nombre)
+_CH = {
+    'react': ('react', '#61DAFB', 'React 19'), 'ts': ('typescript', '#4A9BE8', 'TypeScript'),
+    'rr': ('reactrouter', '#F0585B', 'react-router'), 'css': ('css', '#A78BFA', 'CSS'),
+    'pwa': ('pwa', '#B79CFF', 'PWA'), 'hono': ('hono', '#FF8A3D', 'Hono'),
+    'cfw': ('cloudflareworkers', '#F9A03F', 'Cloudflare Workers'), 'node': ('nodedotjs', '#7BC66B', 'Node'),
+    'd1': ('cloudflare', '#F9A03F', 'Cloudflare D1'), 'sqlite': ('sqlite', '#4DB8F0', 'SQLite'),
+    'drz': ('drizzle', '#C5F74F', 'Drizzle ORM'), 'vite': ('vite', '#B07CFF', 'Vite'),
+}
+DSH_STACK = {
+    'es': {'lead': 'Tres capas y un solo comando para levantarlas.',
+           'vite': 'Un solo comando para la web y la API',
+           'layers': [
+               ('Interfaz', ['react', 'ts', 'rr', 'css', 'pwa'], 'Una vista por archivo, con CSS propio y variables, sin librería de interfaz. Instalable como app.', 'petición a /api · solo desde localhost'),
+               ('API', ['hono', 'cfw', 'node'], 'Valida y limpia todo lo que entra. El plan de Instagram lo lee un plugin de Node, de solo lectura.', 'consultas tipadas'),
+               ('Datos', ['d1', 'sqlite', 'drz'], 'Migraciones SQL versionadas.', None)],
+           'term_h': 'En la terminal', 'cmds': [('npm run demo', 'el panel con datos de ejemplo'), ('npm run copia', 'copia de seguridad a mano')],
+           'svc_h': 'Servicio local', 'svc': 'Arranca solo al iniciar sesión y se levanta si se cae.',
+           'alt': 'Arquitectura de Dashboard: interfaz en React, API en Hono sobre Cloudflare Workers y datos en D1 con Drizzle, todo compilado con Vite.'},
+    'en': {'lead': 'Three layers and one command to bring them up.',
+           'vite': 'One command for the web app and the API',
+           'layers': [
+               ('Interface', ['react', 'ts', 'rr', 'css', 'pwa'], 'One view per file, with plain CSS and variables and no UI library. Installable as an app.', 'request to /api · localhost only'),
+               ('API', ['hono', 'cfw', 'node'], 'It validates and cleans everything that comes in. The Instagram plan is read by a read-only Node plugin.', 'typed queries'),
+               ('Data', ['d1', 'sqlite', 'drz'], 'Versioned SQL migrations.', None)],
+           'term_h': 'In the terminal', 'cmds': [('npm run demo', 'the panel with sample data'), ('npm run copia', 'manual backup')],
+           'svc_h': 'Local service', 'svc': 'It starts by itself when I log in and comes back if it crashes.',
+           'alt': 'Dashboard architecture: a React interface, a Hono API on Cloudflare Workers and data in D1 with Drizzle, all built with Vite.'},
+}
+
+
+def _chip(k):
+    icon, col, name = _CH[k]
+    return ('<span class="pj-ch" style="--c:%s"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
+            '<path fill="currentColor" d="%s"/></svg><b>%s</b></span>') % (col, _ICON[icon], name)
+
+
+def dsh_stack(lang):
+    t = DSH_STACK[lang]
+    rows = ''
+    for name, chips, note, link in t['layers']:
+        rows += '<div class="pj-al"><h3>%s</h3><div class="pj-cs">%s</div><p>%s</p></div>' % (name, ''.join(_chip(c) for c in chips), note)
+        if link:
+            rows += '<div class="pj-ac" aria-hidden="true"><span>%s</span></div>' % link
+    cmds = ''.join('<span class="pj-cmd"><span class="pj-pr">$</span> <b>%s</b> <i># %s</i></span>' % c for c in t['cmds'])
+    return ('<div class="pj-w2"><div class="pj-arch" role="img" aria-label="%s">'
+            '<div class="pj-rail">%s<p>%s</p></div>'
+            '<div class="pj-lay">%s</div>'
+            '<div class="pj-foot"><div class="pj-term"><h3>%s</h3><code>%s</code></div>'
+            '<div class="pj-svc"><h3>%s</h3><p>%s</p></div></div>'
+            '</div></div>') % (t['alt'], _chip('vite'), t['vite'], rows, t['term_h'], cmds, t['svc_h'], t['svc'])
 
 def detail_dsh(lang, home, home_projects):
     t = TXT_DSH[lang]
@@ -736,8 +790,8 @@ def detail_dsh(lang, home, home_projects):
         '<div class="pj-w2 pj-gal">%s%s</div>'
         '<section class="pj-s pj-w1"><div class="pj-tech"><h2>%s</h2>%s</div></section>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s</section>'
-        '<section class="pj-s pj-w1"><h2>%s</h2>%s%s'
-        '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
+        '<section class="pj-s pj-stk"><div class="pj-w1"><h2>%s</h2><p>%s</p></div>%s<div class="pj-w1">%s'
+        '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></div></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btn,
         shot('resumen', 2560, 1600, t['hero_alt'], cls='pj-hero-img', eager=True),
@@ -749,7 +803,7 @@ def detail_dsh(lang, home, home_projects):
         shot('instagram-ficha', 2560, 1600, t['fic_alt']), shot('instagram-calendario', 2560, 1600, t['ical_alt']),
         t['t_h'], titems,
         t['g_h'], t['g_lead'], ul(t['g_list']),
-        t['s2_h'], layers_html('dsh_full', lang, 'wk-ly pj-ly'), btn, t['credit'], home_projects, t['back'])
+        t['s2_h'], DSH_STACK[lang]['lead'], dsh_stack(lang), btn, t['credit'], home_projects, t['back'])
 
 
 CSS = r"""
@@ -857,6 +911,36 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-s h2{margin:0 0 16px;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;font-weight:600;color:var(--ink)}
 .pj-s p{margin:0 0 14px;font-size:1.06rem;line-height:1.7;color:var(--muted)}
 .pj-s b{font-weight:600;color:var(--ink)}
+.pj-arch{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.4vw,22px);margin-top:clamp(26px,4vw,38px);padding:clamp(20px,3.4vw,34px);border-radius:26px;background:radial-gradient(900px 420px at 100% 0,rgba(79,140,255,.28),transparent 60%),linear-gradient(160deg,#16367F,#0B1F3A 72%);color:#fff;box-shadow:0 30px 60px -34px rgba(11,31,58,.7);overflow:hidden}
+.pj-arch h3{margin:0}
+.pj-ch{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--c,#fff);transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.pj-ch b{font-size:.98rem;font-weight:600;color:#fff;white-space:nowrap}
+.pj-ch:hover{transform:translateY(-3px);background:rgba(255,255,255,.13);border-color:var(--c,#fff)}
+.pj-rail{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(176,124,255,.22),rgba(176,124,255,.05));border:1px dashed rgba(176,124,255,.55)}
+.pj-rail p{margin:0;flex:1 1 220px;font-size:.98rem;line-height:1.5;color:#D9E3F8}
+.pj-lay{display:flex;flex-direction:column;min-width:0}
+.pj-al{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.pj-al h3{margin-bottom:12px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC}
+.pj-cs{display:flex;flex-wrap:wrap;gap:10px}
+.pj-al p{margin:14px 0 0;font-size:.98rem;line-height:1.55;color:#C9D6EC;text-wrap:pretty}
+.pj-ac{position:relative;height:56px;margin-left:34px;border-left:2px dashed rgba(125,211,252,.5)}
+.pj-ac span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:500 .84rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9DBBFF}
+.pj-ac::after{content:"";position:absolute;left:-6px;top:0;width:10px;height:10px;border-radius:50%;background:#7DD3FC;box-shadow:0 0 14px 2px rgba(125,211,252,.8);animation:pj-flow 2.4s linear infinite}
+@keyframes pj-flow{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(50px);opacity:0}}
+.pj-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.pj-term,.pj-svc{padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.12)}
+.pj-term{background:rgba(2,8,22,.55)}
+.pj-svc{background:rgba(255,255,255,.05)}
+.pj-term h3,.pj-svc h3{margin-bottom:10px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC}
+.pj-arch .pj-term code{display:block;padding:0;border-radius:0;background:none;font:500 .92rem/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:#C9D6EC;overflow-x:auto}
+.pj-cmd{display:block;white-space:nowrap}
+.pj-arch .pj-term code b{color:#fff;font-weight:600}.pj-arch .pj-term code i{font-style:normal;color:#7C8DB0}.pj-pr{color:#5EEAD4}
+.pj-svc p{margin:0;font-size:.98rem;line-height:1.55;color:#C9D6EC}
+.pj-stk .pj-credit{margin-top:22px}
+@media(max-width:800px){.pj-foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.pj-cmd{white-space:normal}.pj-arch .pj-term code i{display:block;padding-left:1.4em;line-height:1.5;margin-bottom:6px}}
+@media(max-width:480px){.pj-ac span{font-size:.78rem}.pj-ch b{font-size:.92rem}.pj-ch{padding:9px 12px 9px 10px}}
+@media(prefers-reduced-motion:reduce){.pj-ac::after{animation:none;opacity:1;top:calc(50% - 5px)}.pj-ch{transition:none}}
 .pj-s code,.pj-tech code{font:500 .9em/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;border-radius:6px;background:rgba(36,87,230,.08);color:var(--ink)}
 .pj-ul{list-style:disc;margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;color:var(--muted);font-size:1.06rem;line-height:1.6}
 .pj-ul li::marker{color:var(--acc)}

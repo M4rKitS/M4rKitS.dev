@@ -138,6 +138,36 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-s h2{margin:0 0 16px;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;font-weight:600;color:var(--ink)}
 .pj-s p{margin:0 0 14px;font-size:1.06rem;line-height:1.7;color:var(--muted)}
 .pj-s b{font-weight:600;color:var(--ink)}
+.pj-arch{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.4vw,22px);margin-top:clamp(26px,4vw,38px);padding:clamp(20px,3.4vw,34px);border-radius:26px;background:radial-gradient(900px 420px at 100% 0,rgba(79,140,255,.28),transparent 60%),linear-gradient(160deg,#16367F,#0B1F3A 72%);color:#fff;box-shadow:0 30px 60px -34px rgba(11,31,58,.7);overflow:hidden}
+.pj-arch h3{margin:0}
+.pj-ch{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--c,#fff);transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.pj-ch b{font-size:.98rem;font-weight:600;color:#fff;white-space:nowrap}
+.pj-ch:hover{transform:translateY(-3px);background:rgba(255,255,255,.13);border-color:var(--c,#fff)}
+.pj-rail{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(176,124,255,.22),rgba(176,124,255,.05));border:1px dashed rgba(176,124,255,.55)}
+.pj-rail p{margin:0;flex:1 1 220px;font-size:.98rem;line-height:1.5;color:#D9E3F8}
+.pj-lay{display:flex;flex-direction:column;min-width:0}
+.pj-al{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.pj-al h3{margin-bottom:12px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC}
+.pj-cs{display:flex;flex-wrap:wrap;gap:10px}
+.pj-al p{margin:14px 0 0;font-size:.98rem;line-height:1.55;color:#C9D6EC;text-wrap:pretty}
+.pj-ac{position:relative;height:56px;margin-left:34px;border-left:2px dashed rgba(125,211,252,.5)}
+.pj-ac span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font:500 .84rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9DBBFF}
+.pj-ac::after{content:"";position:absolute;left:-6px;top:0;width:10px;height:10px;border-radius:50%;background:#7DD3FC;box-shadow:0 0 14px 2px rgba(125,211,252,.8);animation:pj-flow 2.4s linear infinite}
+@keyframes pj-flow{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(50px);opacity:0}}
+.pj-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.pj-term,.pj-svc{padding:18px 20px;border-radius:18px;border:1px solid rgba(255,255,255,.12)}
+.pj-term{background:rgba(2,8,22,.55)}
+.pj-svc{background:rgba(255,255,255,.05)}
+.pj-term h3,.pj-svc h3{margin-bottom:10px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7DD3FC}
+.pj-arch .pj-term code{display:block;padding:0;border-radius:0;background:none;font:500 .92rem/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:#C9D6EC;overflow-x:auto}
+.pj-cmd{display:block;white-space:nowrap}
+.pj-arch .pj-term code b{color:#fff;font-weight:600}.pj-arch .pj-term code i{font-style:normal;color:#7C8DB0}.pj-pr{color:#5EEAD4}
+.pj-svc p{margin:0;font-size:.98rem;line-height:1.55;color:#C9D6EC}
+.pj-stk .pj-credit{margin-top:22px}
+@media(max-width:800px){.pj-foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.pj-cmd{white-space:normal}.pj-arch .pj-term code i{display:block;padding-left:1.4em;line-height:1.5;margin-bottom:6px}}
+@media(max-width:480px){.pj-ac span{font-size:.78rem}.pj-ch b{font-size:.92rem}.pj-ch{padding:9px 12px 9px 10px}}
+@media(prefers-reduced-motion:reduce){.pj-ac::after{animation:none;opacity:1;top:calc(50% - 5px)}.pj-ch{transition:none}}
 .pj-s code,.pj-tech code{font:500 .9em/1 ui-monospace,SFMono-Regular,Menlo,monospace;padding:2px 6px;border-radius:6px;background:rgba(36,87,230,.08);color:var(--ink)}
 .pj-ul{list-style:disc;margin:0 0 16px;padding-left:1.2em;display:grid;gap:8px;color:var(--muted);font-size:1.06rem;line-height:1.6}
 .pj-ul li::marker{color:var(--acc)}
