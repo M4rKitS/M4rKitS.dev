@@ -12,7 +12,8 @@ Las páginas HTML de la raíz del repositorio **se generan desde aquí**. Esta c
 | `proyectos.py` | Tarjetas y páginas de los proyectos (YaComí, ¿Qué veo ahora? y Dashboard), con sus textos y los vídeos de demo. |
 | `common.py` | Textos en español e inglés (`ES` y `EN`), iconos y utilidades. |
 | `legal.py` | Aviso legal, política de privacidad y de cookies, en los dos idiomas. |
-| `wbdata.py` | Contenido de la ventana de conocimientos. |
+| `wbdata.py` | Contenido de la ventana de conocimientos (áreas, herramientas y sus textos en los dos idiomas). |
+| `wbviz.py` | Piezas visuales de esa ventana (flujo de trabajo, grafo de Git, editor de código en cuatro pasos, esquema de tablas y recorrido de publicación) y su CSS. |
 | `motion.py` | CSS de la capa de movimiento. |
 | `fonts.css` | `@font-face` de las tipografías, que se sirven desde la propia web. |
 | `js/` | JavaScript, un módulo por función (ver abajo). |
@@ -28,7 +29,7 @@ solo lo que la página necesita:
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
 `nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro), `lang-switch.js`,
-`workbench.js`, `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, sin sonido), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
+`workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
 `shine.js`, `scroll-top.js` y `motion.js` (GSAP, que se carga después de `load`).
 
 `i18n.js` lee del HTML el diccionario del idioma (un bloque JSON con `id="i18n"`) y ofrece `tx(clave)`.

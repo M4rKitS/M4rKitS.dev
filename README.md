@@ -23,6 +23,7 @@ English is the main language, at the root, and every page has its Spanish versio
 - **Privacy by design**: no advertising or tracking cookies, fonts served from the site itself and visit statistics with Cloudflare Web Analytics (cookieless).
 - **Demo video** with a desktop and a mobile recording: each screen gets its own, and nothing is downloaded until the visitor presses play.
 - **Dashboard video tour** that starts by itself when it comes into view and stops when it leaves, with background music at half volume and its own mute button (no volume slider). If the browser blocks sound until the visitor interacts, it starts muted and the first tap or key press turns the sound on.
+- **Knowledge window** ("What I have learned, by area"): six areas, each with its own visual instead of paragraphs: the AI workflow as a four-step flow, a Git branch graph, a small code editor that walks from pseudocode to Python, objects and a rendered page, a table diagram for data and the path from repository to Cloudflare. Tool cards reveal their description on hover. It changes tab by itself and pauses when the pointer is over it.
 - **Certificate viewer**: each certificate with an image opens in a window, with the technology logo in the title bar. The images (WebP) are only downloaded when one is opened.
 - **Legal pages** in both languages: legal notice, privacy policy and cookie policy.
 - **Contact form** with [EmailJS](https://www.emailjs.com/): a notification for me, an automatic reply for the visitor and a thank-you page.
