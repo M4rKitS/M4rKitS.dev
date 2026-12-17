@@ -210,7 +210,6 @@ TXT = {
         ctx='Proyecto de portfolio del módulo de Python Avanzado del Máster Full Stack de Conquer Blocks.',
         open='Abrir la web', other='Versión en inglés', code='Ver el código en GitHub',
         hero_alt='Portada de ¿Qué veo ahora?: una pared de carteles, el selector de idioma con banderas, el buscador y sugerencias para empezar',
-        facts=[('44.914', 'títulos en España'), ('111.603', 'títulos en EE. UU.'), ('42', 'pruebas unitarias'), ('Día 1', 'se actualiza solo')],
         p_h='El <em>problema</em>',
         p_body=['Todos hemos pasado veinte minutos saltando de una plataforma a otra sin decidirnos por nada. Esta app parte de algo que ya sabes, una película o serie que te gustó, y busca en los catálogos reales y actuales las que más se le parecen: 44.914 títulos en 10 plataformas de España y 111.603 en 12 de EE. UU., más de 150.000 en total', 'Marcas las plataformas que tienes y solo te recomienda lo que puedes ver. Cada recomendación llega con:'],
         p_list=['la <b>más parecida</b> en grande y diez más;', 'un <b>porcentaje de afinidad</b>, con una escala que explica qué significa;', 'los <b>motivos concretos</b>: mismo director, actores en común, temas o géneros compartidos;', 'si <b>👥 el público también la recomienda</b>, y su <b>nota ★</b>;', '<b>en qué plataformas está</b>;', 'una <b>ficha</b> con sinopsis y reparto.'],
@@ -251,7 +250,6 @@ TXT = {
         ctx='Portfolio project for the Advanced Python module of the Full Stack Master at Conquer Blocks.',
         open='Open the site', other='Spanish version', code='See the code on GitHub',
         hero_alt='Home page of What should I watch?: a wall of posters, the language switcher with flags, the search box and suggestions to start with',
-        facts=[('111,603', 'titles in the US'), ('44,914', 'titles in Spain'), ('42', 'unit tests'), ('Day 1', 'monthly auto-update')],
         p_h='The <em>problem</em>',
         p_body=['We have all spent twenty minutes jumping from one streaming service to another without picking anything. This app starts from something you already know, a film or series you liked, and searches the real, current catalogues for the closest ones: 111,603 titles across 12 services in the US and 44,914 across 10 in Spain, more than 150,000 in all.', 'You tick the services you have and it only recommends what you can watch. Every recommendation comes with:'],
         p_list=['the <b>closest match</b> shown large, plus ten more;', 'an <b>affinity percentage</b>, with a scale that explains what it means;', 'the <b>specific reasons</b>: same director, shared actors, shared themes or genres;', 'whether the <b>👥 audience also recommends it</b>, and its <b>★ rating</b>;', '<b>which services it is on</b>;', 'a <b>detail card</b> with synopsis and cast.'],
@@ -321,7 +319,6 @@ def detail_main(lang, home, home_projects):
     t = TXT[lang]
     url = 'queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev'
     tags = layers_html('qva', lang, 'wk-ly pj-ly')
-    facts = ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts'])
     steps = ''.join('<li><span class="pj-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, h, p) for i, (h, p) in enumerate(t['steps']))
     scale = ''.join('<li class="s%d"><b>%s</b><span>%s</span>%s</li>' % (i, a, b, ('<small>%s</small>' % c) if c else '') for i, (a, b, c) in enumerate(t['scale']))
     wmax = 3.0
@@ -345,7 +342,7 @@ def detail_main(lang, home, home_projects):
         '<nav class="pj-bc" aria-label="Breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><a href="%s">%s</a></nav>'
         '<h1>%s</h1><p class="pj-sub">%s</p><p class="pj-lead">%s</p><p class="pj-ctx">%s</p>%s</div>'
         '<div class="pj-w2">%s</div>'
-        '<ul class="pj-facts pj-w2">%s</ul></header>'
+        '</header>'
         '%s'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><p>%s</p>%s<p>%s</p></section>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><ol class="pj-steps">%s</ol>'
@@ -360,7 +357,7 @@ def detail_main(lang, home, home_projects):
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
-        _fig(qimg('portada-1440.webp', lang), 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True, url=url), facts,
+        _fig(qimg('portada-1440.webp', lang), 1440, 900, t['hero_alt'], 'pj-hero-img', eager=True, url=url),
         demo_html(lang),
         t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']), t['p_end'],
         t['m_h'], t['m_lead'], steps, t['scale_h'], scale, t['scale_note'],
@@ -409,7 +406,6 @@ TXT_YCM = {
         ctx='Proyecto personal hecho por mí de principio a fin: producto, UX/UI, marca, frontend, backend, base de datos, despliegue y documentación. La app está en inglés y español, y la demo abre en modo invitado, sin registro y con un mes de datos de ejemplo.',
         open='Probar demo', code='Ver código',
         hero_alt='Tres pantallas de YaComí en el móvil: Progreso, Hoy y el escáner de códigos de barras',
-        facts=[('1.064', 'comidas migradas de iOS'), ('6', 'formas de apuntar una comida'), ('4', 'servicios integrados'), ('0 €', 'al mes de mantenimiento')],
         p_h='El <em>problema</em>',
         p_body=['Antes llevaba mis comidas con una app nativa de iOS que hice yo en SwiftUI y SwiftData. Solo funcionaba en mi iPhone, sin sincronización y sin versión para ordenador.',
                 'Decidí rehacerla desde cero como web app y revisar el producto entero: replanteé las secciones y añadí funciones nuevas en lugar de copiar la de iOS.',
@@ -478,7 +474,6 @@ TXT_YCM = {
         ctx='«YaComí» means «I already ate». A personal project I built end to end: product, UX/UI, brand, frontend, backend, database, deployment and documentation. The app is available in English and Spanish, and the demo opens in guest mode, with no sign-up and a month of sample data.',
         open='Try the demo', code='See the code',
         hero_alt='Three YaComí screens on a phone: Progress, Today and the barcode scanner',
-        facts=[('1,064', 'meals migrated from iOS'), ('6', 'ways to log a meal'), ('4', 'integrated services'), ('€0', 'a month to run')],
         p_h='The <em>problem</em>',
         p_body=['I used to log my meals with a native iOS app I built myself in SwiftUI and SwiftData. It only worked on my iPhone, with no sync and no desktop version.',
                 'I decided to rebuild it from scratch as a web app and rethink the whole product: I redesigned the sections and added new features instead of copying the iOS app.',
@@ -544,7 +539,6 @@ TXT_YCM = {
 
 def detail_ycm(lang, home, home_projects):
     t = TXT_YCM[lang]
-    facts = ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts'])
     steps = ''.join('<li><span class="pj-n">%d</span><h3>%s</h3><p>%s</p></li>' % (i + 1, h, p) for i, (h, p) in enumerate(t['steps']))
     ul = lambda items: '<ul class="pj-ul">' + ''.join('<li>%s</li>' % x for x in items) + '</ul>'
     ol = '<ol class="pj-ol">' + ''.join('<li><span>%s</span></li>' % x for x in t['g_steps']) + '</ol>'
@@ -561,7 +555,7 @@ def detail_ycm(lang, home, home_projects):
         '<nav class="pj-bc" aria-label="Breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><a href="%s">%s</a></nav>'
         '<h1>%s</h1><p class="pj-sub">%s</p><p class="pj-lead">%s</p><p class="pj-ctx">%s</p>%s</div>'
         '<div class="pj-w2">%s</div>'
-        '<ul class="pj-facts pj-w2">%s</ul></header>'
+        '</header>'
         '<section class="pj-s pj-w1"><h2>%s</h2>%s%s</section>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p><ol class="pj-steps">%s</ol></section>'
         '<div class="pj-w2 pj-gal">%s</div>'
@@ -577,7 +571,7 @@ def detail_ycm(lang, home, home_projects):
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btns,
-        _fig(yimg('portada-1440.webp', lang), 1440, 810, t['hero_alt'], 'pj-hero-img pj-cream', bar=False, eager=True), facts,
+        _fig(yimg('portada-1440.webp', lang), 1440, 810, t['hero_alt'], 'pj-hero-img pj-cream', bar=False, eager=True),
         t['p_h'], ''.join('<p>%s</p>' % x for x in t['p_body']), ul(t['p_list']),
         t['u_h'], t['u_lead'], steps,
         _fig(yimg('escritorio-hoy-1440.webp', lang), 1440, 900, t['hoy_alt'], url=url),
@@ -713,11 +707,11 @@ TXT_DSH = {
 
 
 def dsh_video(lang):
-    """Vídeo de 16:10 con música lofi de fondo; empieza en silencio (muted), con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
+    """Vídeo de 16:10 con música lofi de fondo (pista de Zephira Music); empieza en silencio (muted), con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
     t = TXT_DSH[lang]
     return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2><p>%s</p></div><div class="pj-w2">'
             '<video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
-            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-hd.mp4"></video></div></section>') % (t['v_h'], t['v_p'], t['v_label'])
+            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-lofi.mp4"></video></div></section>') % (t['v_h'], t['v_p'], t['v_label'])
 
 
 def detail_dsh(lang, home, home_projects):
@@ -859,13 +853,6 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 .pj-shot{margin:0;overflow:hidden;border-radius:20px;background:#0b0c10;box-shadow:0 40px 70px -40px rgba(11,31,58,.6),0 0 0 1px rgba(11,31,58,.08)}
 .pj-shot .mock-bar{display:flex}
 .pj-shot img{display:block;width:100%;height:auto}
-.pj-facts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;margin-bottom:0}
-@media(min-width:800px){.pj-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.pj-facts li{display:grid;align-content:center;gap:4px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.pj-facts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){.pj-facts{grid-template-columns:1fr;gap:8px}.pj-facts li{grid-template-columns:5.4em 1fr;align-items:baseline;gap:12px;padding:12px 16px}}
-.pj-facts b{font-size:1.6rem;font-weight:600;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
-.pj-facts span{font-size:.92rem;line-height:1.4;color:var(--muted)}
 .pj-s{padding-top:clamp(48px,7vw,76px)}
 .pj-s h2{margin:0 0 16px;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;font-weight:600;color:var(--ink)}
 .pj-s p{margin:0 0 14px;font-size:1.06rem;line-height:1.7;color:var(--muted)}
