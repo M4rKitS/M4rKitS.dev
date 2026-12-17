@@ -1,7 +1,7 @@
 /* Vídeos de demo de un proyecto.
    - El de «¿Qué veo ahora?» (data-d): la grabación de escritorio en pantallas anchas y la de móvil en el teléfono.
      Nada se descarga hasta que se pulsa reproducir (preload="none"); solo la imagen de portada.
-   - El de Dashboard (data-auto): sin sonido, en bucle y con controles. Arranca solo cuando se ve en pantalla
+   - El de Dashboard (data-auto): empieza en silencio (los navegadores no dejan autoplay con sonido), con música de fondo que se activa en los controles, en bucle. Arranca solo cuando se ve en pantalla
      y se para al salir de ella; si lo paras tú, no lo vuelve a arrancar. Con «reducir movimiento» no arranca solo. */
 export function initDemo() {
   var v = document.querySelector('video[data-d]');

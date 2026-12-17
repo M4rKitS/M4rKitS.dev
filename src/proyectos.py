@@ -604,9 +604,9 @@ TXT_DSH = {
         code='Ver el código en GitHub',
         hero_alt='Pantalla Resumen de Dashboard: cifras del negocio, tareas de la semana y próximos recordatorios, con datos de ejemplo',
         facts=[('6', 'etapas de seguimiento'), ('7', 'secciones'), ('1', 'Worker para web y API'), ('100 %', 'local, en mi Mac')],
-        v_h='Un <em>recorrido</em> de 55 segundos',
-        v_p='Sin sonido y con datos de ejemplo: el resumen, una tarjeta que se arrastra entre etapas, la prospección y el calendario, una tarea de Instagram y la ficha de una publicación.',
-        v_label='Recorrido en vídeo por Dashboard, sin sonido',
+        v_h='Un <em>recorrido</em> de un minuto',
+        v_p='Con datos de ejemplo: el resumen, una tarjeta que se arrastra entre etapas, la prospección y el calendario, una tarea de Instagram y la ficha de una publicación. Empieza en silencio; activa el sonido si quieres la música de fondo.',
+        v_label='Recorrido en vídeo por Dashboard, con música de fondo',
         p_h='Por qué lo <em>hice</em>',
         p_body=['Cuando trabajas por tu cuenta, la información acaba repartida entre hojas de cálculo, notas, un calendario y tu cabeza. Quería tenerlo todo en un solo sitio, sin servicios de pago ni cuentas de terceros.',
                 'Lo hice a medida de cómo trabajo yo. Me responde a cinco preguntas:'],
@@ -662,9 +662,9 @@ TXT_DSH = {
         code='See the code on GitHub',
         hero_alt='The Overview screen of Dashboard: business figures, this week\'s tasks and upcoming reminders, with sample data',
         facts=[('6', 'pipeline stages'), ('7', 'sections'), ('1', 'Worker for web and API'), ('100%', 'local, on my Mac')],
-        v_h='A <em>55-second</em> tour',
-        v_p='Silent, with sample data: the overview, a card dragged between stages, prospecting and the calendar, an Instagram task and a post\'s page.',
-        v_label='Video tour of Dashboard, without sound',
+        v_h='A <em>one-minute</em> tour',
+        v_p='With sample data: the overview, a card dragged between stages, prospecting and the calendar, an Instagram task and a post\'s page. It starts silent; turn the sound on if you want the background music.',
+        v_label='Video tour of Dashboard, with background music',
         p_h='Why I <em>built</em> it',
         p_body=['When you work for yourself, information ends up spread across spreadsheets, notes, a calendar and your head. I wanted everything in one place, with no paid services or third-party accounts.',
                 'I built it around the way I work. It answers five questions:'],
@@ -715,11 +715,11 @@ TXT_DSH = {
 
 
 def dsh_video(lang):
-    """Vídeo de 16:10, sin sonido; con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
+    """Vídeo de 16:10 con música lofi de fondo; empieza en silencio (muted), con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
     t = TXT_DSH[lang]
     return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2><p>%s</p></div><div class="pj-w2">'
             '<video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
-            'poster="img/demo-dashboard-poster.webp" src="img/demo-dashboard.mp4"></video></div></section>') % (t['v_h'], t['v_p'], t['v_label'])
+            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-hd.mp4"></video></div></section>') % (t['v_h'], t['v_p'], t['v_label'])
 
 
 def detail_dsh(lang, home, home_projects):
@@ -911,6 +911,14 @@ html[data-theme=dark] .wk-ly .r>span{color:var(--muted)}
 @media(min-width:700px){.pj-rt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pj-rt li{position:relative;padding:22px 22px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .pj-rt li::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#2457E6,#38BDF8)}
+.pj-rt li{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s}
+.pj-rt li::before{transition:height .35s cubic-bezier(.2,.7,.2,1)}
+.pj-rt li::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 0 0,rgba(36,87,230,.1),transparent 62%);transition:opacity .45s}
+.pj-rt li>*{position:relative;z-index:1}
+.pj-rt h3{transition:color .3s}
+@media(hover:hover){.pj-rt li:hover{transform:translateY(-5px);border-color:rgba(36,87,230,.38);box-shadow:0 24px 36px -24px rgba(11,31,58,.5)}.pj-rt li:hover::before{height:5px}.pj-rt li:hover::after{opacity:1}.pj-rt li:hover h3{color:#2457E6}
+html[data-theme=dark] .pj-rt li:hover{border-color:rgba(106,150,255,.5);box-shadow:0 24px 36px -24px rgba(0,0,0,.75)}html[data-theme=dark] .pj-rt li:hover h3{color:#9DBBFF}}
+@media(prefers-reduced-motion:reduce){.pj-rt li,.pj-rt li::before,.pj-rt li::after,.pj-rt h3{transition:none}.pj-rt li:hover{transform:none}}
 .pj-rt h3{margin:0 0 8px;font-size:1.1rem;line-height:1.35;font-weight:600;color:var(--ink)}
 .pj-rt p{margin:0;font-size:.98rem;line-height:1.6}
 @media(min-width:700px){.pj-rt li:last-child:nth-child(odd){grid-column:1/-1}}
