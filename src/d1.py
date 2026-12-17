@@ -803,6 +803,8 @@ em{padding:.18em .16em .36em .16em;margin:0 -.16em}
 @media(prefers-reduced-motion:reduce){.og::before,.cf-wa::before,.up::before,.tb a::before{transition:none}.og:hover::after,.cf-wa:hover::after,.up:hover::after,.tb a:hover::after{animation:none}.og:hover,.cf-wa:hover,.up:hover,.tb a:hover{transform:none}}
 /* botones oscuros: el mismo barrido que los blancos, a la inversa (entra una pasada clara y el texto pasa a oscuro) */
 .gb:not(.plc .gb),.dk,.cf-send,.plc.p2 .gb{position:relative;overflow:hidden;isolation:isolate;--c1:#fff;--c2:#E3EBFD}
+.gb:not(.plc .gb),.plc.p2 .gb{border-width:1.5px}
+.dk,.cf-send{border:1.5px solid transparent}
 .gb:not(.plc .gb)::before,.dk::before,.cf-send::before,.plc.p2 .gb::before{content:"";position:absolute;top:0;bottom:0;left:0;right:auto;inset:0 auto 0 0;width:250%;z-index:-1;background:linear-gradient(100deg,var(--c1) 0,var(--c2) 40%);-webkit-mask-image:linear-gradient(100deg,#000 56%,transparent 100%);mask-image:linear-gradient(100deg,#000 56%,transparent 100%);transform:translateX(-100%);transition:transform .7s cubic-bezier(.22,.7,.2,1)}
 .gb:not(.plc .gb):hover::before,.gb:not(.plc .gb):focus-visible::before,.dk:hover::before,.dk:focus-visible::before,.cf-send:hover::before,.cf-send:focus-visible::before,.plc.p2 .gb:hover::before,.plc.p2 .gb:focus-visible::before{transform:translateX(0)}
 .gb:not(.plc .gb)::after,.dk::after,.cf-send::after,.plc.p2 .gb::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-40%;width:28%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(36,87,230,.28),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
@@ -990,7 +992,7 @@ html[data-theme=dark] em{background-image:linear-gradient(104deg,transparent 0 4
 html[data-theme=dark] .dk,html[data-theme=dark] .gb,html[data-theme=dark] .cf-send,html[data-theme=dark] .bw-ext,html[data-theme=dark] .mcta,html[data-theme=dark] .b3 .go,html[data-theme=dark] .wk-cta i,html[data-theme=dark] .plc.p3 .gb i,html[data-theme=dark] .cf-chips input:checked+span{background:#2457E6;border-color:#2457E6;color:#fff}
 html[data-theme=dark] .up svg{background:#2457E6}
 html[data-theme=dark] .gb:hover,html[data-theme=dark] .dk:hover{background:#3A6DF0;border-color:#3A6DF0}
-html[data-theme=dark] .gb:not(.plc .gb):hover,html[data-theme=dark] .gb:not(.plc .gb):focus-visible,html[data-theme=dark] .dk:hover,html[data-theme=dark] .dk:focus-visible,html[data-theme=dark] .cf-send:hover,html[data-theme=dark] .cf-send:focus-visible,html[data-theme=dark] .plc.p2 .gb:hover,html[data-theme=dark] .plc.p2 .gb:focus-visible{background:#2457E6;border-color:#2457E6;color:#0B1F3A}
+html[data-theme=dark] .gb:not(.plc .gb):hover,html[data-theme=dark] .gb:not(.plc .gb):focus-visible,html[data-theme=dark] .dk:hover,html[data-theme=dark] .dk:focus-visible,html[data-theme=dark] .cf-send:hover,html[data-theme=dark] .cf-send:focus-visible,html[data-theme=dark] .plc.p2 .gb:hover,html[data-theme=dark] .plc.p2 .gb:focus-visible{background:#2457E6;border-color:#2457E6;color:#0B1F3A;box-shadow:0 18px 30px -14px rgba(0,0,0,.6)}
 html[data-theme=dark] .cf-send:hover i,html[data-theme=dark] .plc.p2 .gb:hover i{background:#2457E6;color:#fff}
 html[data-theme=dark] .og{border-color:rgba(255,255,255,.3);color:#EAF1FF}
 html[data-theme=dark] .mq i,html[data-theme=dark] .mc .ico,html[data-theme=dark] .wbl li img{background:#EEF3FB}
