@@ -706,11 +706,11 @@ TXT_DSH = {
 
 
 def dsh_video(lang):
-    """Vídeo de 16:10 con música lofi de fondo (pista de Zephira Music); empieza en silencio (muted), con JavaScript arranca solo al verse y en bucle (src/js/demo.js)."""
+    """Vídeo de 16:10 con música lofi de fondo (pista de Zephira Music); con JavaScript arranca solo al verse, en bucle y con el sonido activo a la mitad de volumen; botón propio de silenciar (src/js/demo.js)."""
     t = TXT_DSH[lang]
     return ('<section class="pj-s pj-demo"><div class="pj-w1"><h2>%s</h2></div><div class="pj-w2">'
-            '<video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
-            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-lofi.mp4"></video></div></section>') % (t['v_h'], t['v_label'])
+            '<div class="pj-vw"><video class="pj-vid pj-vid-w" controls muted loop playsinline preload="none" data-auto aria-label="%s" '
+            'poster="img/demo-dashboard-hd-poster.webp" src="img/demo-dashboard-lofi.mp4"></video></div></div></section>') % (t['v_h'], t['v_label'])
 
 
 # Diagrama de arquitectura de Dashboard: capas, tecnologías con su logo y las conexiones entre ellas.
@@ -1006,7 +1006,13 @@ html:not(.js) video[data-d]{display:none}
 .pj-dsh .pj-hero h1{margin-left:-.05em}
 .pj-dsh .pj-demo{text-align:left}.pj-dsh .pj-demo h2{margin-bottom:26px}
 .pj-s p,.pj-s li,.pj-ctx,.pj-lead{text-wrap:balance}
-.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:20px}
+.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:20px}.pj-vw{position:relative}
+.pj-vid-w::-webkit-media-controls-volume-slider,.pj-vid-w::-webkit-media-controls-mute-button,.pj-vid-w::-webkit-media-controls-volume-control-container{display:none}
+.pj-mute{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(11,31,58,.72);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.pj-mute:hover{background:rgba(11,31,58,.92);transform:scale(1.06)}
+.pj-mute:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pj-mute svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pj-mute .off{display:none}.pj-mute[aria-pressed=true] .on{display:none}.pj-mute[aria-pressed=true] .off{display:block}
 @media(max-width:700px){.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:16px}}
 .pj-credit{margin-top:28px !important;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem !important;color:var(--muted)}
 .pj-back{display:inline-block;margin-top:6px;color:var(--acc);font-weight:500;text-decoration:none}
