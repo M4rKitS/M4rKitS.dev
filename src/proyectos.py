@@ -161,7 +161,7 @@ THUMBS = {
                ('img/mini-yacomi-en-4.webp', 240, 300), ('img/mini-yacomi-en-5.webp', 480, 300)],
     'tbh': [('img/mini-tbh-1.webp', 480, 300), ('img/mini-tbh-2.webp', 240, 300), ('img/mini-tbh-3.webp', 480, 300),
             ('img/mini-tbh-4.webp', 480, 300), ('img/mini-tbh-5.webp', 480, 300)],
-    'dsh': [('img/mini-dashboard-%d.webp' % i, 480, 300) for i in range(1, 6)],
+    'dsh': [('img/mini-dashboard-hd-%d.webp' % i, 480, 300) for i in range(1, 6)],
     'qva': [('img/mini-qva4-1.webp', 480, 300), ('img/mini-qva4-2.webp', 240, 300), ('img/mini-qva4-3.webp', 480, 300),
             ('img/mini-qva4-4.webp', 240, 300), ('img/mini-qva4-5.webp', 480, 300)],
     'qva_en': [('img/mini-qva4-en-1.webp', 480, 300), ('img/mini-qva4-en-2.webp', 240, 300), ('img/mini-qva4-en-3.webp', 480, 300),
@@ -183,7 +183,7 @@ def card_html(lang, page='home'):
         'qva': dict(href=QVA, key='qva', img=qimg('portada-1000.webp', lang), thumbs=THUMBS['qva_en' if lang == 'en' else 'qva'],
                     links=webs + _ext(QVA_REPO, '%(qva_code)s', 'pj-lk', 'gh'),
                     url='queveoahora.pages.dev/en/' if lang == 'en' else 'queveoahora.pages.dev'),
-        'dsh': dict(href=DSH, key='dsh', img='img/dashboard-resumen.webp', dims=(800, 500), thumbs=THUMBS['dsh'], url='localhost',
+        'dsh': dict(href=DSH, key='dsh', img='img/dashboard-portada-1000.webp', dims=(1000, 625), thumbs=THUMBS['dsh'], url='localhost',
                     links=_ext(DSH_REPO, '%(dsh_code)s', 'pj-lk', 'gh')),
         'tbh': dict(href=TBH_WEB, key='tbh', img='img/tbh2-portada-1000.webp', thumbs=THUMBS['tbh'], url='tbhstrategy.com', external=True,
                     links=''),
@@ -634,9 +634,6 @@ TXT_DSH = {
         i_end='No publica nada, no se conecta a Instagram y no pide contraseñas: las historias las subo a mano.',
         fic_alt='Ficha de una publicación: tareas, paso a paso, pegatinas de las historias y vista previa de las diapositivas',
         ical_alt='Instagram, calendario mensual con los Reels, carruseles e historias de cada día',
-        m_h='Pensado también para el <em>móvil</em>',
-        m_body='La interfaz se adapta al móvil, con botones grandes y el menú en un solo botón. Y se instala como app (PWA) para tenerla en el Dock.',
-        mob_alt='Dashboard en el móvil: la pantalla Hoy de Instagram, con el menú y las pestañas',
         t_h='Decisiones técnicas',
         t_items=[('Un solo Worker para la web y la API', 'Con <code>@cloudflare/vite-plugin</code>, el Worker de Hono y la app de React funcionan juntos, tanto en desarrollo como al compilar: un proceso y un puerto.'),
                  ('La API solo acepta peticiones locales', 'Un middleware comprueba <code>Host</code> y <code>Origin</code>: solo <code>localhost</code>, <code>127.0.0.1</code> y <code>::1</code>. Así, otra web abierta en el navegador no puede leer mis datos.'),
@@ -695,9 +692,6 @@ TXT_DSH = {
         i_end='It publishes nothing, never connects to Instagram and never asks for passwords: I upload the stories by hand.',
         fic_alt='A post\'s page: tasks, step by step, story stickers and a preview of the slides',
         ical_alt='Instagram, monthly calendar with each day\'s Reels, carousels and stories',
-        m_h='Designed for <em>mobile</em> too',
-        m_body='The interface adapts to the phone, with big tap targets and the menu behind a single button. It also installs as an app (PWA) to keep it in the Dock.',
-        mob_alt='Dashboard on a phone: the Instagram Today screen, with the menu and the tabs',
         t_h='Technical decisions',
         t_items=[('One Worker for the web app and the API', 'With <code>@cloudflare/vite-plugin</code>, the Hono Worker and the React app run together, both in development and in the build: one process, one port.'),
                  ('The API only accepts local requests', 'A middleware checks <code>Host</code> and <code>Origin</code>: only <code>localhost</code>, <code>127.0.0.1</code> and <code>::1</code>. That way, another website open in the browser cannot read my data.'),
@@ -737,7 +731,7 @@ def detail_dsh(lang, home, home_projects):
     btn = ('<div class="pj-btns"><a class="gb" href="%s" target="_blank" rel="noopener noreferrer"><span>%s</span><i>%s</i></a></div>') % (
         DSH_REPO, t['code'], ic('gh', 18))
     url = 'localhost'
-    shot = lambda n, w, h, alt, **k: _fig('img/dashboard-%s.webp' % n, w, h, alt, url=url, **k)
+    shot = lambda n, w, h, alt, **k: _fig('img/dashboard-%s-hd.webp' % n, w, h, alt, url=url, **k)
     return (
         '<article class="pj-pg pj-dsh">'
         '<header class="pj-hero"><div class="pj-w1">'
@@ -751,23 +745,19 @@ def detail_dsh(lang, home, home_projects):
         '<div class="pj-w2 pj-gal">%s%s</div>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s<p>%s</p></section>'
         '<div class="pj-w2 pj-gal">%s%s</div>'
-        '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p></section>'
-        '<div class="pj-w2 pj-gal"><div class="pj-phones">%s</div></div>'
         '<section class="pj-s pj-w1"><div class="pj-tech"><h2>%s</h2>%s</div></section>'
         '<section class="pj-s pj-w1"><h2>%s</h2><p>%s</p>%s</section>'
         '<section class="pj-s pj-w1"><h2>%s</h2>%s%s'
         '<p class="pj-credit">%s</p><a class="pj-back" href="%s">%s</a></section>'
         '</article>') % (
         home, t['crumb'][0], home_projects, t['crumb'][1], t['h1'], t['sub'], t['lead'], t['ctx'], btn,
-        shot('resumen', 800, 500, t['hero_alt'], cls='pj-hero-img', eager=True), facts,
+        shot('resumen', 2560, 1600, t['hero_alt'], cls='pj-hero-img', eager=True), facts,
         dsh_video(lang),
         t['p_h'], t['p_body'][0], t['p_body'][1], ul(t['p_list']),
         t['s_h'], t['s_lead'], items,
-        shot('seguimiento', 800, 500, t['seg_alt']), shot('prospeccion', 800, 500, t['pro_alt']),
+        shot('seguimiento', 2560, 1600, t['seg_alt']), shot('prospeccion', 2560, 1600, t['pro_alt']),
         t['i_h'], t['i_lead'], ul(t['i_list']), t['i_end'],
-        shot('instagram-ficha', 800, 500, t['fic_alt']), shot('instagram-calendario', 800, 500, t['ical_alt']),
-        t['m_h'], t['m_body'],
-        _fig('img/dashboard-movil-600.webp', 600, 1299, t['mob_alt'], 'pj-phone', False),
+        shot('instagram-ficha', 2560, 1600, t['fic_alt']), shot('instagram-calendario', 2560, 1600, t['ical_alt']),
         t['t_h'], titems,
         t['g_h'], t['g_lead'], ul(t['g_list']),
         t['s2_h'], layers_html('dsh_full', lang, 'wk-ly pj-ly'), btn, t['credit'], home_projects, t['back'])
@@ -936,6 +926,8 @@ html[data-theme=dark] .pj-d2{color:var(--muted) !important}
 .pj-vid{display:block;width:100%;height:auto;aspect-ratio:16/10;margin:22px auto 0;border-radius:20px;background:#0b0c10;box-shadow:0 40px 70px -40px rgba(11,31,58,.6),0 0 0 1px rgba(11,31,58,.08)}
 @media(max-width:700px){.pj-vid{width:min(88%,330px);aspect-ratio:600/1298;border:6px solid #0B1F3A;border-radius:34px}}
 html:not(.js) video[data-d]{display:none}
+.pj-dsh .pj-w1{max-width:960px}
+.pj-s p,.pj-s li,.pj-ctx,.pj-lead{text-wrap:balance}
 .pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:20px}
 @media(max-width:700px){.pj-vid-w{width:100%;aspect-ratio:16/10;border:0;border-radius:16px}}
 .pj-credit{margin-top:28px !important;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem !important;color:var(--muted)}

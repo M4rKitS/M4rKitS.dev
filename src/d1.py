@@ -801,6 +801,18 @@ em{padding:.18em .16em .36em .16em;margin:0 -.16em}
 .tb a svg{transition:color .3s .2s,transform .4s cubic-bezier(.2,.7,.2,1)}
 .tb a:hover svg{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){.og::before,.cf-wa::before,.up::before,.tb a::before{transition:none}.og:hover::after,.cf-wa:hover::after,.up:hover::after,.tb a:hover::after{animation:none}.og:hover,.cf-wa:hover,.up:hover,.tb a:hover{transform:none}}
+/* botones oscuros: el mismo barrido que los blancos, a la inversa (entra una pasada clara y el texto pasa a oscuro) */
+.gb:not(.plc .gb),.dk,.cf-send,.plc.p2 .gb{position:relative;overflow:hidden;isolation:isolate;--c1:#fff;--c2:#E3EBFD}
+.gb:not(.plc .gb)::before,.dk::before,.cf-send::before,.plc.p2 .gb::before{content:"";position:absolute;top:0;bottom:0;left:0;right:auto;inset:0 auto 0 0;width:250%;z-index:-1;background:linear-gradient(100deg,var(--c1) 0,var(--c2) 40%);-webkit-mask-image:linear-gradient(100deg,#000 56%,transparent 100%);mask-image:linear-gradient(100deg,#000 56%,transparent 100%);transform:translateX(-100%);transition:transform .7s cubic-bezier(.22,.7,.2,1)}
+.gb:not(.plc .gb):hover::before,.gb:not(.plc .gb):focus-visible::before,.dk:hover::before,.dk:focus-visible::before,.cf-send:hover::before,.cf-send:focus-visible::before,.plc.p2 .gb:hover::before,.plc.p2 .gb:focus-visible::before{transform:translateX(0)}
+.gb:not(.plc .gb)::after,.dk::after,.cf-send::after,.plc.p2 .gb::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-40%;width:28%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(36,87,230,.28),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
+.gb:not(.plc .gb):hover::after,.dk:hover::after,.cf-send:hover::after,.plc.p2 .gb:hover::after{opacity:1;animation:gbshine .9s .15s ease-out}
+.gb:not(.plc .gb),.dk,.cf-send,.plc.p2 .gb{transition:color .3s .2s,border-color .3s .1s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.gb:not(.plc .gb):hover,.gb:not(.plc .gb):focus-visible,.dk:hover,.dk:focus-visible,.cf-send:hover,.cf-send:focus-visible,.plc.p2 .gb:hover,.plc.p2 .gb:focus-visible{color:#0B1F3A;background:var(--ink);border-color:var(--ink);box-shadow:0 18px 30px -14px rgba(11,31,58,.6);transform:translateY(-2px)}
+.gb:not(.plc .gb)>span,.dk>span,.cf-send>span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.gb:not(.plc .gb):hover>span,.dk:hover>span,.cf-send:hover>span{transform:translateX(4px)}
+.cf-send:hover i,.cf-send:focus-visible i,.plc.p2 .gb:hover i,.plc.p2 .gb:focus-visible i{background:#0B1F3A;color:#fff}
+@media(prefers-reduced-motion:reduce){.gb:not(.plc .gb)::before,.dk::before,.cf-send::before,.plc.p2 .gb::before{transition:none}.gb:not(.plc .gb):hover::after,.dk:hover::after,.cf-send:hover::after,.plc.p2 .gb:hover::after{animation:none}.gb:not(.plc .gb):hover,.dk:hover,.cf-send:hover,.plc.p2 .gb:hover{transform:none}}
 /* etiqueta del hero: que no toque el borde en movil */
 @media(max-width:520px){.hero .pl{white-space:normal;max-width:calc(100% - 40px);padding:9px 18px;font-size:.88rem;line-height:1.35;text-align:center;text-wrap:balance;border-radius:26px}}
 /* parrafo del hero: dos lineas en pantallas anchas */
@@ -978,6 +990,8 @@ html[data-theme=dark] em{background-image:linear-gradient(104deg,transparent 0 4
 html[data-theme=dark] .dk,html[data-theme=dark] .gb,html[data-theme=dark] .cf-send,html[data-theme=dark] .bw-ext,html[data-theme=dark] .mcta,html[data-theme=dark] .b3 .go,html[data-theme=dark] .wk-cta i,html[data-theme=dark] .plc.p3 .gb i,html[data-theme=dark] .cf-chips input:checked+span{background:#2457E6;border-color:#2457E6;color:#fff}
 html[data-theme=dark] .up svg{background:#2457E6}
 html[data-theme=dark] .gb:hover,html[data-theme=dark] .dk:hover{background:#3A6DF0;border-color:#3A6DF0}
+html[data-theme=dark] .gb:not(.plc .gb):hover,html[data-theme=dark] .gb:not(.plc .gb):focus-visible,html[data-theme=dark] .dk:hover,html[data-theme=dark] .dk:focus-visible,html[data-theme=dark] .cf-send:hover,html[data-theme=dark] .cf-send:focus-visible,html[data-theme=dark] .plc.p2 .gb:hover,html[data-theme=dark] .plc.p2 .gb:focus-visible{background:#2457E6;border-color:#2457E6;color:#0B1F3A}
+html[data-theme=dark] .cf-send:hover i,html[data-theme=dark] .plc.p2 .gb:hover i{background:#2457E6;color:#fff}
 html[data-theme=dark] .og{border-color:rgba(255,255,255,.3);color:#EAF1FF}
 html[data-theme=dark] .mq i,html[data-theme=dark] .mc .ico,html[data-theme=dark] .wbl li img{background:#EEF3FB}
 html[data-theme=dark] .hero::before{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
@@ -1766,7 +1780,7 @@ PROJ_META = {
             ('¿Qué veo ahora?, recomendador de películas y series con Python', 'What should I watch?, a film and series recommender in Python')),
     'ycm': (proyectos.detail_ycm, ('https://m4rkits.dev/img/og-yacomi.jpg',) * 2,
             ('YaComí, diario de comidas: web app full stack', 'YaComí, a full-stack food diary web app')),
-    'dsh': (proyectos.detail_dsh, ('https://m4rkits.dev/img/og-dashboard.jpg',) * 2,
+    'dsh': (proyectos.detail_dsh, ('https://m4rkits.dev/img/og-dashboard-2.jpg',) * 2,
             ('Dashboard, panel de control personal para un negocio freelance', 'Dashboard, a personal control panel for a freelance business')),
 }
 
