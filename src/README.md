@@ -13,6 +13,7 @@ Las páginas HTML de la raíz del repositorio **se generan desde aquí**. Esta c
 | `common.py` | Textos en español e inglés (`ES` y `EN`), iconos y utilidades. |
 | `legal.py` | Aviso legal, política de privacidad y de cookies, en los dos idiomas. |
 | `wbdata.py` | Contenido de la ventana de conocimientos (áreas, herramientas y sus textos en los dos idiomas). |
+| `svviz.py` | Página de servicios: cabecera con trabajo real, «Lo que construyo» (paneles que se abren) y «Cómo trabajamos» (carril de cuatro pasos con una demo por paso). Textos en `STR` (claves `sv_*`), clases `sv-*`. |
 | `wbviz.py` | Piezas visuales de esa ventana (flujo de trabajo, grafo de Git, editor de código en cuatro pasos, esquema de tablas y recorrido de publicación) y su CSS. |
 | `motion.py` | CSS de la capa de movimiento. |
 | `fonts.css` | `@font-face` de las tipografías, que se sirven desde la propia web. |
@@ -24,7 +25,7 @@ Cada página carga **un solo archivo de entrada** como módulo ES (`<script type
 solo lo que la página necesita:
 
 - `home.js`: portfolio.
-- `web.js`: servicios (formulario, proyectos, planes).
+- `web.js`: servicios (formulario, proyectos, planes y `services.js`: paneles que se abren y demos de «Cómo trabajamos»).
 - `basic.js`: avisos legales, gracias y 404.
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
