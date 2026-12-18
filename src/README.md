@@ -14,6 +14,7 @@ Las páginas HTML de la raíz del repositorio **se generan desde aquí**. Esta c
 | `legal.py` | Aviso legal, política de privacidad y de cookies, en los dos idiomas. |
 | `wbdata.py` | Contenido de la ventana de conocimientos (áreas, herramientas y sus textos en los dos idiomas). |
 | `svviz.py` | Página de servicios: cabecera con trabajo real, «Lo que construyo» (paneles que se abren) y «Cómo trabajamos» (carril de cuatro pasos con una demo por paso). Textos en `STR` (claves `sv_*`), clases `sv-*`. |
+| `mzviz.py` | Sección «Medido, no prometido» del inicio: notas de Lighthouse, peso de la carga, camino de un cambio hasta la web y garantías. Textos en `STR` (claves `mz_*`), clases `mz-*`. Las cifras viven en `MED` y se actualizan midiendo de nuevo la web publicada. |
 | `wbviz.py` | Piezas visuales de esa ventana (flujo de trabajo, grafo de Git, editor de código en cuatro pasos, esquema de tablas y recorrido de publicación) y su CSS. |
 | `motion.py` | CSS de la capa de movimiento. |
 | `fonts.css` | `@font-face` de las tipografías, que se sirven desde la propia web. |
@@ -30,7 +31,7 @@ solo lo que la página necesita:
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
 `nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro), `lang-switch.js`,
-`workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
+`measure.js` (sección «Medido, no prometido»: notas, barras y recorrido), `workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
 `shine.js`, `scroll-top.js` y `motion.js` (GSAP, que se carga después de `load`).
 
 `i18n.js` lee del HTML el diccionario del idioma (un bloque JSON con `id="i18n"`) y ofrece `tx(clave)`.
