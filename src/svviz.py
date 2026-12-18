@@ -254,7 +254,8 @@ CSS = r'''
 .sv-pn .sv-tl-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#fff,var(--acc2))}
 .sv-pn .sv-tl-bar{display:none}
 @keyframes svfillbar{to{width:100%}}
-.sv-v1f{left:0;top:30px;width:100%}
+.sv-pn .sv-fr{left:0;width:100%;top:0;bottom:0;margin:auto 0;height:fit-content}
+.sv-pn .sv-tx{align-self:center}
 .sv-pn .sv-ph{position:absolute;width:165px;height:340px;opacity:0}
 .sv-pn.sv-on .sv-ph{animation:svrise .8s .45s cubic-bezier(.2,.8,.3,1) both}
 .sv-pn.sv-on .sv-ph.sv-p2{animation-delay:.65s}
