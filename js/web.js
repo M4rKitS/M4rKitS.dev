@@ -1,15 +1,15 @@
 /* Servicios (/services/ y /es/servicios/). */
-import { initLangSwitch } from './lang-switch.js?v=3b8af4ef';
-import { initShine } from './shine.js?v=3b8af4ef';
-import { initWorkbench } from './workbench.js?v=3b8af4ef';
-import { initScrollTop } from './scroll-top.js?v=3b8af4ef';
-import { initNav } from './nav.js?v=3b8af4ef';
-import { initContactForm } from './contact-form.js?v=3b8af4ef';
-import { initStack } from './stack.js?v=3b8af4ef';
-import { initPlanHighlight } from './plans.js?v=3b8af4ef';
-import { initTheme } from './theme.js?v=3b8af4ef';
-import { initMotion } from './motion.js?v=3b8af4ef';
-import { initServices } from './services.js?v=3b8af4ef';
+import { initLangSwitch } from './lang-switch.js?v=a73d213e';
+import { initShine } from './shine.js?v=a73d213e';
+import { initWorkbench } from './workbench.js?v=a73d213e';
+import { initScrollTop } from './scroll-top.js?v=a73d213e';
+import { initNav } from './nav.js?v=a73d213e';
+import { initContactForm } from './contact-form.js?v=a73d213e';
+import { initStack } from './stack.js?v=a73d213e';
+import { initPlanHighlight } from './plans.js?v=a73d213e';
+import { initTheme } from './theme.js?v=a73d213e';
+import { initMotion } from './motion.js?v=a73d213e';
+import { initServices } from './services.js?v=a73d213e';
 
 initLangSwitch();
 initShine();

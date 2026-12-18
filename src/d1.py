@@ -956,6 +956,20 @@ p{text-wrap:pretty}
 .th-t{display:none}
 .logo-d{display:none!important}
 .th-anim,.th-anim *{transition:background-color .45s ease,color .45s ease,border-color .45s ease!important}
+/* transiciones entre páginas y cambio de tema con revelado circular (navegadores con View Transitions) */
+@view-transition{navigation:auto}
+.hdr{view-transition-name:hdr}
+::view-transition-old(root){animation:vtout .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vtin .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(14px)}}
+::view-transition-group(hdr){animation-duration:.3s}
+html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-theme::view-transition-old(root){z-index:1}
+html.vt-theme::view-transition-new(root){z-index:2;animation:vtreveal 1.5s cubic-bezier(.55,.05,.3,1) both}
+@keyframes vtreveal{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}to{clip-path:circle(150vmax at var(--vx,50%) var(--vy,0))}}
+html.vt-theme .th-anim,html.vt-theme .th-anim *{transition:none!important}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 html[data-theme=dark]{color-scheme:dark;--ink:#EAF1FF;--muted:#9FB2CF;--line:rgba(255,255,255,.12);--card:#0F1A30;--acc:#5B8DFF;--acc2:#38BDF8;--pastel:linear-gradient(#0F1A30,#0F1A30);--rb:linear-gradient(#2457E6,#2457E6)}
 html[data-theme=dark] body{background:#050A16;color:var(--ink)}
 html[data-theme=dark] .frame{background:#0A1226;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -40px rgba(0,0,0,.8)}

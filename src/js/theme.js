@@ -47,7 +47,24 @@ export function initTheme() {
   document.querySelectorAll('.th').forEach(function (b) {
     b.addEventListener('click', function (e) {
       e.stopPropagation();
-      set(cur() === 'dark' ? 'light' : 'dark', true);
+      var next = cur() === 'dark' ? 'light' : 'dark';
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || reduce) {
+        set(next, true);
+        return;
+      }
+      // el cambio se revela como un círculo que crece desde el botón
+      var r = b.getBoundingClientRect();
+      root.style.setProperty('--vx', (e.clientX || r.left + r.width / 2) + 'px');
+      root.style.setProperty('--vy', (e.clientY || r.top + r.height / 2) + 'px');
+      root.classList.add('vt-theme');
+      var tr = document.startViewTransition(function () {
+        set(next, true);
+      });
+      tr.finished.then(
+        function () { root.classList.remove('vt-theme'); },
+        function () { root.classList.remove('vt-theme'); }
+      );
     });
   });
   document.addEventListener('click', function (e) {
