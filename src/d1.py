@@ -6,6 +6,7 @@ from urllib.parse import quote as _quote
 from wbdata import AREAS
 import wbviz
 import svviz
+import mzviz
 import proyectos
 
 ES['c9'] = 'SOLID y Bases de datos'
@@ -1104,7 +1105,7 @@ SERV = {
     'md_web': ('Websites and web apps for small businesses, in English and Spanish: clear, fast and carefully built. Tell me about your project.',
                'Webs y apps web para pequeños negocios, en inglés y español: claras, rápidas y bien cuidadas. Cuéntame tu proyecto.'),
 }
-for _k, (_en, _es) in list(SERV.items()) + list(svviz.STR.items()):
+for _k, (_en, _es) in list(SERV.items()) + list(svviz.STR.items()) + list(mzviz.STR.items()):
     EN[_k] = _en
     ES[_k] = _es
 
@@ -1384,6 +1385,7 @@ def values():
         tags=''.join('<li>%s</li>' % T('tag%d' % i) for i in (1, 2, 3)),
         webp=WEBP, home=HOME))
     d.update(DEVICO)
+    d.update(mz=mzviz.section())
     d.update(sv_hero=svviz.hero(ONLY_LANG), sv_show=svviz.showcase(ONLY_LANG), sv_how=svviz.how())
     d.update(mq=marquee_html(), know=know_html(), pj=proyectos.card_html(ONLY_LANG), pj_web=proyectos.card_html(ONLY_LANG, 'services'), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
     return d
@@ -1597,7 +1599,7 @@ SIG = '<span class="sg"><img class="logo-l" src="img/logo-horizontal-claro.png" 
 
 
 def full_css():
-    lines = (CSS + '\n' + wbviz.CSS + '\n' + wbviz.DARK + '\n' + svviz.CSS + '\n' + svviz.DARK).split('\n')
+    lines = (CSS + '\n' + wbviz.CSS + '\n' + wbviz.DARK + '\n' + svviz.CSS + '\n' + svviz.DARK + '\n' + mzviz.CSS + '\n' + mzviz.DARK).split('\n')
     manual = [l for l in lines if l.startswith('html[data-theme=dark]')]
     base = '\n'.join(l for l in lines if not l.startswith('html[data-theme=dark]'))
     return guard_hover(base + '\n' + dark_css(base) + '\n' + '\n'.join(manual))
@@ -1631,6 +1633,8 @@ def build_home():
 
 <section class="sec" id="proyectos"><div class="wrap center"><h2 class="h2">%(pj_title)s</h2></div>
 %(pj)s</section>
+
+<section class="sec" id="medido"><div class="wrap">%(mz)s</div></section>
 
 <section class="sec"><div class="gh"><h2 class="h2">%(g_title)s</h2></div>
 <div class="goal"><div class="ph"><img src="%(f3)s" alt="%(a3)s" width="1024" height="1536" loading="lazy"></div><div class="gc"><h3>%(g_card)s</h3><p>%(g_text)s</p><p>%(g_text2)s</p>""" + SIG + """</div></div></section>

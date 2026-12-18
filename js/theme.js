@@ -1,5 +1,5 @@
 /* Modo claro y oscuro, recordado en localStorage (clave prop_theme). */
-import { tx } from './i18n.js?v=0a754bca';
+import { tx } from './i18n.js?v=3b8af4ef';
 export function initTheme() {
   var root = document.documentElement;
   function cur() {

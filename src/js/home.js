@@ -9,6 +9,7 @@ import { initCerts } from './certs.js';
 import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
 import { initStack } from './stack.js';
+import { initMeasure } from './measure.js';
 
 initLangSwitch();
 initShine();
@@ -20,3 +21,4 @@ initCerts();
 initTheme();
 initMotion();
 initStack();
+initMeasure();

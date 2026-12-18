@@ -1,14 +1,15 @@
 /* Portfolio (/ y /en/). Cada función solo actúa si encuentra su elemento en la página. */
-import { initLangSwitch } from './lang-switch.js?v=0a754bca';
-import { initShine } from './shine.js?v=0a754bca';
-import { initWorkbench } from './workbench.js?v=0a754bca';
-import { initScrollTop } from './scroll-top.js?v=0a754bca';
-import { initNav } from './nav.js?v=0a754bca';
-import { initCardHighlight } from './cards.js?v=0a754bca';
-import { initCerts } from './certs.js?v=0a754bca';
-import { initTheme } from './theme.js?v=0a754bca';
-import { initMotion } from './motion.js?v=0a754bca';
-import { initStack } from './stack.js?v=0a754bca';
+import { initLangSwitch } from './lang-switch.js?v=3b8af4ef';
+import { initShine } from './shine.js?v=3b8af4ef';
+import { initWorkbench } from './workbench.js?v=3b8af4ef';
+import { initScrollTop } from './scroll-top.js?v=3b8af4ef';
+import { initNav } from './nav.js?v=3b8af4ef';
+import { initCardHighlight } from './cards.js?v=3b8af4ef';
+import { initCerts } from './certs.js?v=3b8af4ef';
+import { initTheme } from './theme.js?v=3b8af4ef';
+import { initMotion } from './motion.js?v=3b8af4ef';
+import { initStack } from './stack.js?v=3b8af4ef';
+import { initMeasure } from './measure.js?v=3b8af4ef';
 
 initLangSwitch();
 initShine();
@@ -20,3 +21,4 @@ initCerts();
 initTheme();
 initMotion();
 initStack();
+initMeasure();

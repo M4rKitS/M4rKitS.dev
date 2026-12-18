@@ -1,10 +1,10 @@
 /* Páginas sencillas: avisos legales, gracias y 404. */
-import { initLangSwitch } from './lang-switch.js?v=0a754bca';
-import { initShine } from './shine.js?v=0a754bca';
-import { initScrollTop } from './scroll-top.js?v=0a754bca';
-import { initNav } from './nav.js?v=0a754bca';
-import { initTheme } from './theme.js?v=0a754bca';
-import { initDemo } from './demo.js?v=0a754bca';
+import { initLangSwitch } from './lang-switch.js?v=3b8af4ef';
+import { initShine } from './shine.js?v=3b8af4ef';
+import { initScrollTop } from './scroll-top.js?v=3b8af4ef';
+import { initNav } from './nav.js?v=3b8af4ef';
+import { initTheme } from './theme.js?v=3b8af4ef';
+import { initDemo } from './demo.js?v=3b8af4ef';
 
 initLangSwitch();
 initShine();
