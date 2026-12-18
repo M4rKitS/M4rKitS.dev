@@ -390,7 +390,9 @@ CSS = r'''
 .sv-hh{max-width:1160px;margin:0 auto}
 .sv-htx,.sv-sw{min-width:0}
 .sv-cta .gb,.sv-cta .og{flex:none}
-.sv-sc{margin:34px 0 0}
+.sv-sc{margin:34px 0 0;height:520px}
+.sv-pn .sv-tx ul{margin-bottom:16px;gap:7px}
+.sv-pn .sv-ex{padding-top:30px;padding-bottom:30px}
 .sv-lk{display:flex;gap:10px;flex-wrap:wrap}
 .sv-pn .sv-cl b{white-space:nowrap}
 .sv-ip .sv-px+.sv-px img{top:24px;height:calc(100% - 24px)}
