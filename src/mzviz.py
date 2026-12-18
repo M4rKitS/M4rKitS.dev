@@ -8,7 +8,7 @@ import re
 from common import T
 
 # Mediciones reales (Lighthouse 13.9.0 sobre la web publicada). kib = peso transferido; res = KiB por tipo de recurso.
-MED = json.loads('{"home-mobile":{"p":99,"a":100,"b":100,"s":100,"fcp":1.16,"lcp":2.01,"tbt":2,"cls":0.0,"kib":409,"req":51,"tp":4,"res":{"img":162,"font":105,"js":86,"css":33,"page":23}},"home-desktop":{"p":100,"a":100,"b":100,"s":100,"fcp":0.38,"lcp":0.76,"tbt":0,"cls":0.0,"kib":538,"req":66,"tp":4,"res":{"img":290,"font":105,"js":86,"css":33,"page":23}},"services-mobile":{"p":100,"a":100,"b":100,"s":100,"fcp":1.17,"lcp":1.17,"tbt":0,"cls":0.013,"kib":683,"req":48,"tp":4,"res":{"img":432,"font":105,"js":91,"css":33,"page":21}},"services-desktop":{"p":99,"a":100,"b":100,"s":100,"fcp":0.36,"lcp":0.83,"tbt":0,"cls":0.0,"kib":819,"req":59,"tp":4,"res":{"img":568,"font":105,"js":92,"css":33,"page":21}}}')
+MED = json.loads('{"home-mobile":{"p":99,"a":100,"b":100,"s":100,"fcp":1.23,"lcp":2.16,"tbt":24,"cls":0.0,"kib":408,"req":51,"tp":4,"res":{"img":161,"font":105,"js":86,"css":33,"page":22}},"home-desktop":{"p":100,"a":100,"b":100,"s":100,"fcp":0.31,"lcp":0.59,"tbt":0,"cls":0.0,"kib":535,"req":67,"tp":4,"res":{"img":285,"font":105,"js":85,"css":35,"page":25}},"services-mobile":{"p":100,"a":100,"b":100,"s":100,"fcp":1.39,"lcp":1.39,"tbt":0,"cls":0,"kib":685,"req":48,"tp":4,"res":{"img":432,"font":105,"js":91,"css":35,"page":21}},"services-desktop":{"p":99,"a":100,"b":100,"s":100,"fcp":0.41,"lcp":0.85,"tbt":0,"cls":0.0,"kib":822,"req":59,"tp":4,"res":{"img":568,"font":105,"js":91,"css":35,"page":22}}}')
 
 STR = {
     'mz_title': ('Measured, not <em>promised</em>', 'Medido, no <em>prometido</em>'),
