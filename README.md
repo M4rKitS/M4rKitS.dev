@@ -19,7 +19,7 @@ English is the main language, at the root, and every page has its Spanish versio
 ## Features
 
 - **Bilingual with real URLs**: each page declares its `hreflang` alternates and a canonical address, the sitemap lists both versions and old addresses redirect permanently.
-- **Light and dark mode**, remembered in the browser.
+- **Light and dark mode**, remembered in the browser. The change is revealed as a circle that grows from the button, and moving between pages fades the content while the header stays still (browsers with View Transitions; others get a normal switch, and reduced motion turns both off).
 - **Privacy by design**: no advertising or tracking cookies, fonts served from the site itself and visit statistics with Cloudflare Web Analytics (cookieless).
 - **Demo video** with a desktop and a mobile recording: each screen gets its own, and nothing is downloaded until the visitor presses play.
 - **Dashboard video tour** that starts by itself when it comes into view and stops when it leaves, with background music at half volume and its own mute button (no volume slider). If the browser blocks sound until the visitor interacts, it starts muted and the first tap or key press turns the sound on.

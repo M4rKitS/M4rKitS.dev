@@ -30,7 +30,7 @@ solo lo que la página necesita:
 - `basic.js`: avisos legales, gracias y 404.
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
-`nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro), `lang-switch.js`,
+`nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro, con revelado circular mediante View Transitions; el CSS de esas transiciones está en `d1.py`), `lang-switch.js`,
 `measure.js` (sección «Medido, no prometido»: notas, barras y recorrido), `workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
 `shine.js`, `scroll-top.js` y `motion.js` (GSAP, que se carga después de `load`).
 
