@@ -5,6 +5,7 @@ import re as _re
 from urllib.parse import quote as _quote
 from wbdata import AREAS
 import wbviz
+import svviz
 import proyectos
 
 ES['c9'] = 'SOLID y Bases de datos'
@@ -1064,20 +1065,7 @@ button.cc:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
 .cd-ico i.wide{width:44px}
 .cd-ico i.wide img{width:32px;height:20px}
 .gb:focus-visible,.dk:focus-visible,.og:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-/* servicios: qué hago y cómo trabajamos */
-.svc,.how{list-style:none;max-width:1040px;margin:34px auto 0;padding:0 20px;display:grid;gap:18px}
-.svc{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.svc>li{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 28px}
-.svc h3{margin:0 0 10px;font-size:1.6rem;font-weight:600;color:var(--acc)}
-.svc p{margin:0 0 18px;color:var(--muted);font-size:1.05rem;line-height:1.6}
-.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.svc ul li{display:flex;gap:10px;align-items:center;color:var(--ink)}
-.svc ul svg{flex:none;width:18px;height:18px;color:var(--acc)}
-.how{counter-reset:how;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.how li{counter-increment:how;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
-.how li::before{content:counter(how);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#2457E6,#38BDF8);color:#fff;font-weight:600}
-.how h3{margin:14px 0 6px;font-size:1.15rem;font-weight:600;color:var(--ink)}
-.how p{margin:0;color:var(--muted);line-height:1.6}
+/* servicios: ver svviz.py */
 """
 
 
@@ -1087,20 +1075,8 @@ SERV = {
     'n_web': ('Services', 'Servicios'),
     'btn_web': ('Websites and apps for your business', 'Webs y apps para tu negocio'),
     'w_h1': ('Websites and web apps for your <em>business</em>', 'Webs y apps para tu <em>negocio</em>'),
-    'w_lead': ('Tell me what you need, we plan it together and I deliver a website or web app ready to use, in English or Spanish.',
-               'Me cuentas lo que necesitas, lo planteamos juntos y te entrego una web o una app lista para usar, en inglés o en español.'),
     'w_btn1': ('See projects', 'Ver proyectos'), 'w_btn2': ('Tell me your idea', 'Cuéntame tu idea'),
-    'sv_title': ('What I <em>do</em>', 'Qué <em>hago</em>'),
-    'sv1_t': ('Websites', 'Webs'),
-    'sv1_d': ('Sites that explain what you do and bring you enquiries: fast, comfortable on a phone and ready to show up on Google.',
-              'Webs que explican lo que haces y te traen contactos: rápidas, cómodas en el móvil y preparadas para aparecer en Google.'),
-    'sv1_f1': ('One page or several', 'Una página o varias'), 'sv1_f2': ('Copy and design included', 'Diseño y textos incluidos'),
-    'sv1_f3': ('SEO basics and analytics', 'SEO básico y analítica'),
-    'sv2_t': ('Web apps', 'Apps web'),
-    'sv2_d': ('Tools that work like an app, straight from the browser, without going through an app store.',
-              'Herramientas que funcionan como una app desde el navegador, sin pasar por ninguna tienda de aplicaciones.'),
-    'sv2_f1': ('Installable on any phone', 'Se instalan en cualquier móvil'), 'sv2_f2': ('User accounts and database', 'Usuarios y base de datos'),
-    'sv2_f3': ('AI and external services when they help', 'IA y servicios externos cuando aportan'),
+    'sv_title': ('What I <em>build</em> for you', 'Lo que <em>construyo</em> para ti'),
     'pr_title': ('Projects you can <em>try</em>', 'Proyectos que puedes <em>probar</em>'),
     'hw_title': ('How we <em>work</em>', 'Cómo <em>trabajamos</em>'),
     'hw1_t': ('We talk', 'Hablamos'), 'hw1_d': ('You tell me what you need and what it is for.', 'Me cuentas qué necesitas y para qué.'),
@@ -1128,7 +1104,7 @@ SERV = {
     'md_web': ('Websites and web apps for small businesses, in English and Spanish: clear, fast and carefully built. Tell me about your project.',
                'Webs y apps web para pequeños negocios, en inglés y español: claras, rápidas y bien cuidadas. Cuéntame tu proyecto.'),
 }
-for _k, (_en, _es) in SERV.items():
+for _k, (_en, _es) in list(SERV.items()) + list(svviz.STR.items()):
     EN[_k] = _en
     ES[_k] = _es
 
@@ -1408,6 +1384,7 @@ def values():
         tags=''.join('<li>%s</li>' % T('tag%d' % i) for i in (1, 2, 3)),
         webp=WEBP, home=HOME))
     d.update(DEVICO)
+    d.update(sv_hero=svviz.hero(ONLY_LANG), sv_show=svviz.showcase(ONLY_LANG), sv_how=svviz.how())
     d.update(mq=marquee_html(), know=know_html(), pj=proyectos.card_html(ONLY_LANG), pj_web=proyectos.card_html(ONLY_LANG, 'services'), own_ly=proyectos.layers_html('own', ONLY_LANG), tbh_ly=proyectos.layers_html('tbh', ONLY_LANG))
     return d
 
@@ -1620,7 +1597,7 @@ SIG = '<span class="sg"><img class="logo-l" src="img/logo-horizontal-claro.png" 
 
 
 def full_css():
-    lines = (CSS + '\n' + wbviz.CSS + '\n' + wbviz.DARK).split('\n')
+    lines = (CSS + '\n' + wbviz.CSS + '\n' + wbviz.DARK + '\n' + svviz.CSS + '\n' + svviz.DARK).split('\n')
     manual = [l for l in lines if l.startswith('html[data-theme=dark]')]
     base = '\n'.join(l for l in lines if not l.startswith('html[data-theme=dark]'))
     return guard_hover(base + '\n' + dark_css(base) + '\n' + '\n'.join(manual))
@@ -1672,23 +1649,14 @@ def build_home():
 
 def build_web():
     main = """
-<section class="hero hero-b" id="web"><div class="wrap">
-<h1 class="h1">%(w_h1)s</h1>
-<p class="lead">%(w_lead)s</p>
-<div class="cta"><a class="gb" href="#planes">%(w_btn1)s</a><a class="og" href="#contacto">%(w_btn2)s</a></div>
-</div></section>
+<section class="hero hero-b sv-hero" id="web">%(sv_hero)s</section>
 
-<section class="sec" id="servicios" style="padding-top:44px"><div class="center wrap"><h2 class="h2">%(sv_title)s</h2></div>
-<ul class="svc">
-<li><h3>%(sv1_t)s</h3><p>%(sv1_d)s</p><ul><li>%(ick)s<span>%(sv1_f1)s</span></li><li>%(ick)s<span>%(sv1_f2)s</span></li><li>%(ick)s<span>%(sv1_f3)s</span></li></ul></li>
-<li><h3>%(sv2_t)s</h3><p>%(sv2_d)s</p><ul><li>%(ick)s<span>%(sv2_f1)s</span></li><li>%(ick)s<span>%(sv2_f2)s</span></li><li>%(ick)s<span>%(sv2_f3)s</span></li></ul></li>
-</ul></section>
+<section class="sec" id="servicios" style="padding-top:44px"><div class="center wrap"><h2 class="h2">%(sv_title)s</h2></div>%(sv_show)s</section>
 
 <section class="sec" id="proyectos"><div class="center wrap"><h2 class="h2">%(pr_title)s</h2></div>
 %(pj_web)s</section>
 
-<section class="sec" id="como"><div class="center wrap"><h2 class="h2">%(hw_title)s</h2></div>
-<ol class="how"><li><h3>%(hw1_t)s</h3><p>%(hw1_d)s</p></li><li><h3>%(hw2_t)s</h3><p>%(hw2_d)s</p></li><li><h3>%(hw3_t)s</h3><p>%(hw3_d)s</p></li><li><h3>%(hw4_t)s</h3><p>%(hw4_d)s</p></li></ol></section>
+<section class="sec" id="como">%(sv_how)s</section>
 
 <section class="sec" id="planes"><div class="pbox"><div class="center"><h2 class="h2">%(p_title)s</h2></div>
 <div class="plans">%(plans)s</div><p class="note">%(p_note)s</p><p class="exl">%(p_extras)s</p><div class="ex">%(ex)s</div></div></section>

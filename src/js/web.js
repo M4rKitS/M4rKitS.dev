@@ -9,6 +9,7 @@ import { initStack } from './stack.js';
 import { initPlanHighlight } from './plans.js';
 import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
+import { initServices } from './services.js';
 
 initLangSwitch();
 initShine();
@@ -18,5 +19,6 @@ initNav();
 initContactForm();
 initStack();
 initPlanHighlight();
+initServices();
 initTheme();
 initMotion();
