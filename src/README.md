@@ -31,7 +31,7 @@ solo lo que la página necesita:
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
 `nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro, con revelado circular mediante View Transitions; el CSS de esas transiciones está en `d1.py`), `lang-switch.js`,
-`measure.js` (sección «Medido, no prometido»: notas, barras y recorrido), `workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
+`measure.js` (sección «Medido, no prometido»: notas, barras y recorrido), `workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `project-media.js` (el proyecto abierto se reproduce solo en su marco: vídeo de la demo o pasada de capturas; qué reproduce cada uno lo dice `media_attr()` en `proyectos.py`), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
 `shine.js`, `scroll-top.js` y `motion.js` (GSAP, que se carga después de `load`).
 
 `i18n.js` lee del HTML el diccionario del idioma (un bloque JSON con `id="i18n"`) y ofrece `tx(clave)`.
