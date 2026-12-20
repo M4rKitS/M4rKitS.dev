@@ -11,7 +11,7 @@ Las páginas HTML de la raíz del repositorio **se generan desde aquí**. Esta c
 | `d1.py` | Diseño: CSS y marcado de cada sección. |
 | `proyectos.py` | Tarjetas y páginas de los proyectos (YaComí, ¿Qué veo ahora? y Dashboard), con sus textos y los vídeos de demo. |
 | `common.py` | Textos en español e inglés (`ES` y `EN`), iconos y utilidades. |
-| `legal.py` | Aviso legal, política de privacidad y de cookies, en los dos idiomas. |
+| `legal.py` | Aviso legal, política de privacidad y de cookies, en los dos idiomas. Revisados el 2026-12-20 contra lo que hace la web (ver `UPDATED` al principio del archivo): al cambiar qué guarda o qué carga la web, actualiza aquí el texto y la fecha. |
 | `wbdata.py` | Contenido de la ventana de conocimientos (áreas, herramientas y sus textos en los dos idiomas). |
 | `svviz.py` | Página de servicios: cabecera con trabajo real, «Lo que construyo» (paneles que se abren) y «Cómo trabajamos» (carril de cuatro pasos con una demo por paso). Textos en `STR` (claves `sv_*`), clases `sv-*`. |
 | `mzviz.py` | Sección «Medido, no prometido» del inicio: notas de Lighthouse, peso de la carga, camino de un cambio hasta la web y garantías. Textos en `STR` (claves `mz_*`), clases `mz-*`. Las cifras viven en `MED` y se actualizan midiendo de nuevo la web publicada. |
