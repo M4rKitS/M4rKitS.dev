@@ -10,6 +10,7 @@ import { initPlanHighlight } from './plans.js';
 import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
 import { initServices } from './services.js';
+import { initProjectMedia } from './project-media.js';
 
 initLangSwitch();
 initShine();
@@ -18,6 +19,7 @@ initScrollTop();
 initNav();
 initContactForm();
 initStack();
+initProjectMedia();
 initPlanHighlight();
 initServices();
 initTheme();

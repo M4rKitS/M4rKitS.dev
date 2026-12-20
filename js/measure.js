@@ -1,7 +1,7 @@
 /* Inicio: sección «Medido, no prometido». Pinta las notas, las barras y el peso a partir de las mediciones
    que vienen en el propio HTML (data-m), cambia entre móvil/escritorio e inicio/servicios y recorre el camino
    de un cambio hasta la web. Estilos: mzviz.py. */
-import { tx, lang } from './i18n.js?v=a73d213e';
+import { tx, lang } from './i18n.js?v=e3975f52';
 
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LIMITS = { fcp: 1.8, lcp: 2.5, tbt: 200, cls: 0.1 }; // lo que Google da por «bueno»

@@ -10,6 +10,7 @@ import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
 import { initStack } from './stack.js';
 import { initMeasure } from './measure.js';
+import { initProjectMedia } from './project-media.js';
 
 initLangSwitch();
 initShine();
@@ -21,4 +22,5 @@ initCerts();
 initTheme();
 initMotion();
 initStack();
+initProjectMedia();
 initMeasure();

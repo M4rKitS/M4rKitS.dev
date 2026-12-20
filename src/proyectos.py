@@ -124,7 +124,7 @@ def _ext(href, label, cls, icon='ur', flag=None):
     return '<a class="%s" href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>' % (cls, href, pic, label)
 
 
-def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, external=False, dims=(1000, 625)):
+def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, external=False, dims=(1000, 625), media=''):
     """Una tarjeta del montón. La barra (con el título del proyecto) es un botón que abre la tarjeta;
     el contenido se despliega debajo. Sin JavaScript (html sin la clase js) todas se ven abiertas."""
     mock_bar = ('<span class="mock-bar"><i></i><i></i><i></i><span>%s</span></span>' % url) if url else ''
@@ -148,10 +148,10 @@ def _card(n, href, key, lang, img, links, url=None, thumbs=(), who=None, externa
         '%s</h3>%s'
         '<div class="pj-act"><a class="wk-cta" href="%s"%s><span>%%(%s_cta)s</span><i>%s</i></a>'
         '<span class="pj-lks">%s</span></div></div>'
-        '<a class="wk-vis" href="%s"%s tabindex="-1" aria-hidden="true"><span class="wk-mock%s">%s'
-        '<img src="%s" alt="" width="%d" height="%d" loading="lazy"></span></a>'
+        '<div class="pj-vw"><a class="wk-vis" href="%s"%s tabindex="-1" aria-hidden="true"><span class="wk-mock%s"%s>%s'
+        '<img src="%s" alt="" width="%d" height="%d" loading="lazy"></span></a></div>'
         '</div></div></div></article></li>') % (' is-open' if opened else '', 'true' if opened else 'false', pid, key, key, CHEV, peek, pid, href, ext, key, key, d2, rows, href, ext, key,
-                                                ic('ur', 18), links, href, ext, '' if url else ' pj-nobar', mock_bar, img, dims[0], dims[1])
+                                                ic('ur', 18), links, href, ext, '' if url else ' pj-nobar', media, mock_bar, img, dims[0], dims[1])
 
 
 # miniaturas de la vista previa (alto real 300 px, se muestran a 150; en el móvil, a 110)
@@ -169,6 +169,18 @@ THUMBS = {
                ('img/mini-qva4-en-4.webp', 240, 300), ('img/mini-qva4-en-5.webp', 480, 300)],
 }
 CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+
+
+def media_attr(key, lang):
+    """Qué se reproduce solo en el marco de un proyecto abierto (lo lee project-media.js): el vídeo de la demo,
+    o, si no hay vídeo, una pasada de capturas reales. Los vídeos no se descargan hasta que la tarjeta se ve."""
+    if key == 'qva':
+        return ' data-vid="/img/demo-qva-%s.mp4"' % lang
+    if key == 'dsh':
+        return ' data-vid="/img/demo-dashboard-lofi.mp4"'
+    if key == 'ycm':
+        return ' data-slides="/%s,/%s"' % (yimg('escritorio-hoy-1440.webp', lang), yimg('escritorio-progreso-1440.webp', lang))
+    return ''
 
 
 def card_html(lang, page='home'):
@@ -195,7 +207,7 @@ def card_html(lang, page='home'):
         c = dict(cards[k])
         if page == 'services':
             c['who'] = ('who_l', 'who_client' if k == 'tbh' else 'who_own')
-        html += _card(i + 1, lang=lang, **c)
+        html += _card(i + 1, lang=lang, media=media_attr(k, lang), **c)
     html += '</ul>'
     keys = [k for k in ES if k.startswith(('qva_', 'ycm_', 'tbh_', 'dsh_', 'who_'))]
     return html % {k: ES[k] for k in keys}
@@ -1021,4 +1033,20 @@ html[data-theme=dark] .pj-lk{color:var(--ink);background:rgba(255,255,255,.05);b
 html[data-theme=dark] .pj-lk:hover{color:#7DD3FC;border-color:#7DD3FC;background:rgba(255,255,255,.08)}
 html[data-theme=dark] .pj-n{background:var(--acc)}
 html[data-theme=dark] .pj-phone{border-color:#1E2A44;background:#1E2A44}
+/* proyecto abierto que se reproduce solo (project-media.js): vídeo o pasada de capturas dentro del marco */
+.pj-vw{position:relative;display:grid;min-width:0}
+@media(max-width:699px){.pj-vw{order:-1}}
+.pv{position:relative;display:block;width:100%;overflow:hidden}
+.pv img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pv video,.pv .pv-s{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s ease;background:rgb(255,255,255)}
+.pv video.on,.pv .pv-s.on{opacity:1}
+.pv-p{position:absolute;left:0;bottom:0;z-index:3;height:3px;width:0;background:linear-gradient(90deg,rgb(36,87,230),rgb(56,189,248))}
+.pv-b{position:absolute;right:calc(clamp(18px,3vw,36px) + 14px);bottom:calc(clamp(18px,3vw,36px) + 14px);z-index:4;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(11,31,58,.72);color:rgb(255,255,255);cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s,background .25s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pj-vw:hover .pv-b,.pv-b:focus-visible{opacity:1;transform:none}
+.pv-b:hover{background:rgb(36,87,230)}
+.pv-b:focus-visible{outline:2px solid rgb(56,189,248);outline-offset:2px}
+.pv-b svg{width:15px;height:15px;fill:currentColor}
+.pv-b .pl{display:none}.pj-vw.paused .pv-b .pl{display:block}.pj-vw.paused .pv-b .pa{display:none}
+@media(max-width:699px){.pv-b{right:calc(22px + 12px);bottom:12px}}
+@media(hover:none){.pv-b{opacity:1;transform:none}}
 """
