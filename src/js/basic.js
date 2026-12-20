@@ -5,6 +5,7 @@ import { initScrollTop } from './scroll-top.js';
 import { initNav } from './nav.js';
 import { initTheme } from './theme.js';
 import { initDemo } from './demo.js';
+import { initChristmas } from './christmas.js';
 
 initLangSwitch();
 initShine();
@@ -12,3 +13,4 @@ initScrollTop();
 initNav();
 initTheme();
 initDemo();
+initChristmas();

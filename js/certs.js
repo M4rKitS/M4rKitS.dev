@@ -1,5 +1,5 @@
 /* Visor de certificados: al pulsar una tarjeta se abre una ventana con la imagen. */
-import { tx } from './i18n.js?v=e3975f52';
+import { tx } from './i18n.js?v=bc360128';
 export function initCerts() {
   var dlg = document.getElementById('cd');
   if (!dlg || typeof dlg.showModal !== 'function') {

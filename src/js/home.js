@@ -11,6 +11,7 @@ import { initMotion } from './motion.js';
 import { initStack } from './stack.js';
 import { initMeasure } from './measure.js';
 import { initProjectMedia } from './project-media.js';
+import { initChristmas } from './christmas.js';
 
 initLangSwitch();
 initShine();
@@ -24,3 +25,4 @@ initMotion();
 initStack();
 initProjectMedia();
 initMeasure();
+initChristmas();

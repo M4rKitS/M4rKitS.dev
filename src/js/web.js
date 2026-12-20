@@ -11,6 +11,7 @@ import { initTheme } from './theme.js';
 import { initMotion } from './motion.js';
 import { initServices } from './services.js';
 import { initProjectMedia } from './project-media.js';
+import { initChristmas } from './christmas.js';
 
 initLangSwitch();
 initShine();
@@ -23,4 +24,5 @@ initProjectMedia();
 initPlanHighlight();
 initServices();
 initTheme();
+initChristmas();
 initMotion();
