@@ -17,6 +17,7 @@ Las páginas HTML de la raíz del repositorio **se generan desde aquí**. Esta c
 | `mzviz.py` | Sección «Medido, no prometido» del inicio: notas de Lighthouse, peso de la carga, camino de un cambio hasta la web y garantías. Textos en `STR` (claves `mz_*`), clases `mz-*`. Las cifras viven en `MED` y se actualizan midiendo de nuevo la web publicada. |
 | `wbviz.py` | Piezas visuales de esa ventana (flujo de trabajo, grafo de Git, editor de código en cuatro pasos, esquema de tablas y recorrido de publicación) y su CSS. |
 | `motion.py` | CSS de la capa de movimiento. |
+| `navidad.py` | CSS de la decoración de Navidad (gorro, postes y capas de nieve). Todo cuelga de la clase `xmas`; la lógica está en `js/christmas.js`. |
 | `fonts.css` | `@font-face` de las tipografías, que se sirven desde la propia web. |
 | `js/` | JavaScript, un módulo por función (ver abajo). |
 
@@ -31,7 +32,7 @@ solo lo que la página necesita:
 
 Cada módulo exporta una función `init…()` que solo actúa si encuentra su elemento en la página:
 `nav.js` (menú, sección activa y enlaces ancla), `theme.js` (modo claro y oscuro, con revelado circular mediante View Transitions; el CSS de esas transiciones está en `d1.py`), `lang-switch.js`,
-`measure.js` (sección «Medido, no prometido»: notas, barras y recorrido), `workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `project-media.js` (el proyecto abierto se reproduce solo en su marco: vídeo de la demo o pasada de capturas; qué reproduce cada uno lo dice `media_attr()` en `proyectos.py`), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
+`measure.js` (sección «Medido, no prometido»: notas, barras y recorrido), `workbench.js` (ventana de conocimientos: pestañas, cambio automático y los cuatro pasos de la pestaña de Código), `certs.js`, `stack.js` (tarjetas de proyectos), `christmas.js` (decoración de Navidad: del 1 de diciembre al 6 de enero pone la clase `xmas` en `<html>`, el gorro sobre el logotipo, los dos postes de `img/navidad/` en el inicio y la nieve, en dos lienzos pequeños; con `?navidad=1` se ve fuera de fecha y se apaga sola el 7 de enero; ya está importado desde `home.js`, `web.js` y `basic.js`), `project-media.js` (el proyecto abierto se reproduce solo en su marco: vídeo de la demo o pasada de capturas; qué reproduce cada uno lo dice `media_attr()` en `proyectos.py`), `demo.js` (vídeos de demo; el de Dashboard arranca solo al verse, con sonido a media voz y un botón de silenciar), `contact-form.js` (EmailJS y WhatsApp), `cards.js`, `plans.js`,
 `shine.js`, `scroll-top.js` y `motion.js` (GSAP, que se carga después de `load`).
 
 `i18n.js` lee del HTML el diccionario del idioma (un bloque JSON con `id="i18n"`) y ofrece `tx(clave)`.
