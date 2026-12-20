@@ -1,6 +1,6 @@
 /* Servicios: paneles «Lo que construyo» (se abren solos, al pasar el ratón o al pulsar, y se inclinan)
    y «Cómo trabajamos» (cuatro pasos, cada uno con una demo que se puede tocar). Estilos: svviz.py. */
-import { tx } from './i18n.js?v=bc360128';
+import { tx } from './i18n.js?v=13f60dac';
 
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia && window.matchMedia('(hover: hover)').matches;

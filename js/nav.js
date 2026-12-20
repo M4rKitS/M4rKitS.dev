@@ -1,5 +1,5 @@
 /* Cabecera y navegación: menú móvil, aviso de sección activa y aterrizaje exacto en los enlaces #ancla. */
-import { tx } from './i18n.js?v=bc360128';
+import { tx } from './i18n.js?v=13f60dac';
 export function initNav() {
   var hdr = document.querySelector('.hdr'),
     spyFn = null;

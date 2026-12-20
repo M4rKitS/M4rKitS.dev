@@ -62,7 +62,7 @@ function addSnow() {
   D.body.appendChild(cv);
   var cx = cv.getContext('2d');
   var W = 0, Hh = 0, dpr = Math.min(1.5, devicePixelRatio || 1), fl = [], raf = 0, lastDraw = 0;
-  var SIZES = [3, 4, 5, 6.5, 8.5], sprites = {};
+  var SIZES = [2.5, 3, 3.5, 4.5, 5.5], sprites = {}; // copos pequeños: no tapan el contenido
 
   function isDark() { return H.getAttribute('data-theme') === 'dark'; }
 
@@ -90,9 +90,9 @@ function addSnow() {
   }
 
   function mk(any) {
-    var z = Math.random(), si = Math.min(SIZES.length - 1, Math.floor(z * SIZES.length));
-    return { x: Math.random() * W, y: any ? Math.random() * Hh : -14, py: -14, r: SIZES[si], v: 14 + z * 30, a: .55 + z * .45,
-      ph: Math.random() * 6.28, sw: 8 + z * 20, w: .4 + Math.random() * .7, rot: Math.random() * 6.28, rs: (Math.random() - .5) * .9 };
+    var z = Math.random(), si = Math.min(SIZES.length - 1, Math.floor(z * z * SIZES.length)); // los grandes son raros
+    return { x: Math.random() * W, y: any ? Math.random() * Hh : -14, py: -14, r: SIZES[si], v: 9 + z * 15, a: .5 + z * .4,
+      ph: Math.random() * 6.28, sw: 6 + z * 14, w: .3 + Math.random() * .5, rot: Math.random() * 6.28, rs: (Math.random() - .5) * .6 };
   }
 
   // Montón de nieve sobre el menú: lienzo propio, pequeño
@@ -173,7 +173,7 @@ function addSnow() {
     for (i = 0; i < fl.length; i++) {
       f = fl[i]; f.py = f.y; f.y += f.v * dt; f.ph += f.w * dt; f.rot += f.rs * dt;
       x = f.x + Math.sin(f.ph) * f.sw;
-      if (hdr && f.py < hy && f.y >= hy && x > hx0 + 12 && x < hx1 - 12 && Math.random() < .3) { deposit(x, 9 + f.r * 1.6); fl[i] = mk(false); continue; }
+      if (hdr && f.py < hy && f.y >= hy && x > hx0 + 12 && x < hx1 - 12 && Math.random() < .3) { deposit(x, 18 + f.r * 2.5); fl[i] = mk(false); continue; }
       if (f.y > Hh + 12) { fl[i] = mk(false); continue; }
       sp = sprite(f.r, dk);
       cx.globalAlpha = f.a;
