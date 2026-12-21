@@ -453,4 +453,5 @@ CSS = r'''
 
 DARK = r'''
 html[data-theme=dark] .sv-why .sv-ic{background:linear-gradient(135deg,#16367F,#2457E6)}
+html[data-theme=dark] .sv-hw .h2 em,html[data-theme=dark] .sv-hw .sv-ttl em{background-image:linear-gradient(90deg,#fff,#8DD4FF);-webkit-background-clip:text;background-clip:text}
 '''

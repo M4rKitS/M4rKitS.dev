@@ -155,4 +155,4 @@ CSS = r'''
 # Colores fijos: el modo oscuro automático no debe tocarlos (el panel es oscuro en los dos modos).
 CSS = re.sub(r'#([0-9a-fA-F]{6})\b', lambda m: 'rgb(%d,%d,%d)' % tuple(int(m.group(1)[i:i + 2], 16) for i in (0, 2, 4)), CSS)
 CSS = CSS.replace('#fff', 'rgb(255,255,255)').replace('#000', 'rgb(0,0,0)')
-DARK = ''
+DARK = 'html[data-theme=dark] .mz-ttl em{background-image:linear-gradient(90deg,#fff,#8DD4FF);-webkit-background-clip:text;background-clip:text}'
