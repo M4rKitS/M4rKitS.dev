@@ -14,6 +14,6 @@ html[data-theme=dark].xmas .hero::after{background:radial-gradient(30% 45% at 8%
 .xm-signs{display:flex;justify-content:center;align-items:flex-end;gap:0;width:min(940px,94vw);margin:18px auto 0}
 .xm-s{flex:1 1 0;min-width:0}
 .xm-s img{display:block;width:100%;height:auto}
-@media(max-width:699px){.xm-signs{width:min(400px,96vw)}.xm-s2{display:none}}
+@media(max-width:699px){.xm-signs{width:min(400px,100%)}.xm-s2{display:none}}
 .xm-s2 img{width:93%;margin:0 auto}
 """
